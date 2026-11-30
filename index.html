@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conrad Brousseau | Design, Illustration &amp; Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+  <!-- Decorative vertical dotted flourishes on left and right margins -->
+  <div class="side-rail left" data-flourish="rail-left" aria-hidden="true"></div>
+  <div class="side-rail right" data-flourish="rail-right" aria-hidden="true"></div>
+
+  <!-- Top Utility Bar -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-id" data-view-target="home">
+        <span class="brand-name">Conrad Brousseau</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-tag">Portfolio Website</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-tab active" data-view-target="home">Work</button>
+        <a href="#gallery" class="nav-jump" data-jump-home="#gallery">Gallery</a>
+        <button type="button" class="nav-tab" data-view-target="about">About</button>
+        <button type="button" class="nav-tab" data-view-target="contact">Contact</button>
+        <button type="button" class="nav-tab" data-view-target="coding">Coding</button>
+        <button type="button" class="nav-tab" data-view-target="resume">Resume</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HOME VIEW (HERO + GALLERY) ==================== -->
+    <div id="view-home" class="page-view active">
+      <!-- Centered Title Section -->
+      <section id="title" class="title-hero">
+        <div class="flourish-wide" data-flourish="crown" aria-hidden="true"></div>
+
+        <div class="title-center">
+          <p class="location-tag">New York, NY</p>
+          <h1 class="main-title">Conrad Brousseau</h1>
+          <div class="blue-bar" aria-hidden="true"></div>
+          <p class="discipline-line">
+            Graphic design, logos, brand identity, illustration, architectural drawing, portraiture, web &amp; interaction design
+          </p>
+
+          <div class="title-links">
+            <a href="#gallery" class="btn-blue">Artwork &amp; Design</a>
+            <button type="button" class="btn-white" data-view-target="about">About Me</button>
+            <button type="button" class="btn-white" data-view-target="contact">Contact</button>
+            <button type="button" class="btn-white" data-view-target="coding">Coding Projects</button>
+            <button type="button" class="btn-white" data-view-target="resume">Resume</button>
+          </div>
+        </div>
+
+        <div class="flourish-wide" data-flourish="scroll-wide" aria-hidden="true"></div>
+      </section>
+
+      <!-- Chronological Artwork & Design Gallery -->
+      <section id="gallery" class="section contact-section">
+        <div class="section-head">
+          <h2>Artwork &amp; Design</h2>
+          <p class="section-sub">Chronological archive of illustrations, architectural drawings, logos, posters, and brand design</p>
+          <div class="flourish-divider" data-flourish="scroll-wide" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery-controls">
+          <div class="filter-group" role="tablist" aria-label="Filter gallery">
+            <button class="filter-btn active" data-filter="all" type="button">All Work (16)</button>
+            <button class="filter-btn" data-filter="artwork" type="button">Artwork (7)</button>
+            <button class="filter-btn" data-filter="design" type="button">Design (9)</button>
+          </div>
+
+          <button id="sort-toggle" class="sort-btn" type="button">
+            Newest First (Nov 2026 &rarr; May 2024)
+          </button>
+        </div>
+
+        <p class="gallery-note">Click any piece to view it full-size, switch between series variants, or read about how it was made</p>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </section>
+    </div>
+
+    <!-- ==================== ABOUT TAB VIEW ==================== -->
+    <div id="view-about" class="page-view">
+      <section id="about" class="section subpage-section contact-section">
+        <div class="subpage-top">
+          <button type="button" class="back-btn" data-view-target="home">&larr; Back to Artwork &amp; Design</button>
+        </div>
+
+        <div class="section-head">
+          <h2>About Me</h2>
+          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-body">
+          <p class="about-lead">
+            I am a graphic designer and illustrator first and foremost, though I also work across web design, advertising, and architectural drawing. Two-dimensional visual media is my main focus, and I am especially drawn to the visual and storytelling side of branding, marketing, and creative direction.
+          </p>
+          <p class="about-text">
+            I grew up training in traditional drawing and oil painting, earned a 5 on AP Art in high school, and attended pre-college art programs at UCLA and MICA. Today, I am an independent designer studying Communication Design at Parsons School of Design (expected graduation 2029).
+          </p>
+
+          <div class="title-links">
+            <button type="button" class="btn-blue" data-view-target="contact">Get in Touch &rarr;</button>
+            <button type="button" class="btn-white" data-view-target="resume">View Resume</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CONTACT TAB VIEW ==================== -->
+    <div id="view-contact" class="page-view">
+      <section id="contact" class="section subpage-section contact-section">
+        <div class="subpage-top">
+          <button type="button" class="back-btn" data-view-target="home">&larr; Back to Artwork &amp; Design</button>
+        </div>
+
+        <div class="section-head">
+          <h2>Contact &amp; Links</h2>
+          <p class="section-sub">Reach out for commissions, design work, collaborations, or inquiries</p>
+          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-body">
+          <div class="contact-box">
+            <a href="mailto:brouc233@newschool.edu" class="contact-line">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">brouc233@newschool.edu</span>
+            </a>
+            <a href="tel:+16504315776" class="contact-line">
+              <span class="contact-label">Phone</span>
+              <span class="contact-value">(650) 431-5776</span>
+            </a>
+            <a href="https://www.instagram.com/designbyhadocean/" target="_blank" rel="noopener noreferrer" class="contact-line">
+              <span class="contact-label">Art Instagram</span>
+              <span class="contact-value">@designbyhadocean &nearr;</span>
+            </a>
+            <a href="https://www.linkedin.com/in/conrad-brousseau-75434236b/" target="_blank" rel="noopener noreferrer" class="contact-line">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">Conrad Brousseau &nearr;</span>
+            </a>
+            <a href="https://app.joinhandshake.com/" target="_blank" rel="noopener noreferrer" class="contact-line">
+              <span class="contact-label">Handshake</span>
+              <span class="contact-value">Student Profile &nearr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CODING TAB VIEW ==================== -->
+    <div id="view-coding" class="page-view">
+      <section id="coding" class="section subpage-section contact-section">
+        <div class="subpage-top">
+          <button type="button" class="back-btn" data-view-target="home">&larr; Back to Artwork &amp; Design</button>
+        </div>
+
+        <div class="section-head">
+          <h2>Coding &amp; Interactive Web</h2>
+          <p class="section-sub">Websites, digital exhibitions, and browser instruments built with HTML, CSS, JavaScript, and p5.js</p>
+          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
+        </div>
+
+        <div class="coding-list">
+          <a href="https://brouc233-ui.github.io/Conrad---Project-09---INT-REC/" target="_blank" rel="noopener noreferrer" class="coding-item">
+            <span class="coding-corner tl" data-flourish="corner" aria-hidden="true"></span>
+            <span class="coding-corner br" data-flourish="corner" aria-hidden="true"></span>
+            <div class="coding-tag">Interactive Instrument &middot; p5.js</div>
+            <h3>Starry Night Keyboard</h3>
+            <p>An interactive browser piano where typing on your QWERTY keyboard plays synthesized notes and fills a night sky with three-tone blue pixel stars and constellations.</p>
+            <span class="coding-link">Open Website &nearr;</span>
+          </a>
+
+          <a href="https://brouc233-ui.github.io/f26.int.rec.project08.tidesoftime.conradbrousseau/" target="_blank" rel="noopener noreferrer" class="coding-item">
+            <span class="coding-corner tl" data-flourish="corner" aria-hidden="true"></span>
+            <span class="coding-corner br" data-flourish="corner" aria-hidden="true"></span>
+            <div class="coding-tag">Generative Clock &middot; Web</div>
+            <h3>
