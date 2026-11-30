@@ -11,7 +11,7 @@
   --blue-light: #7ab8ff;
   --blue-mid: #1d6fe8;
   --blue-dark: #0b2e6b;
-  --turquoise-soft: rgba(45, 212, 191, 0.32);
+  --turquoise-soft: rgba(45, 212, 191, 0.34);
   --line: #dbe7fb;
   --line-strong: #9cc4ff;
   --max-w: 1120px;
@@ -60,7 +60,7 @@ button {
   transform: translateY(-50%);
   z-index: 5;
   pointer-events: none;
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 .side-rail.left {
