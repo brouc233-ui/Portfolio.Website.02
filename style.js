@@ -183,6 +183,13 @@ const WORKS = [
    Dot-Matrix Filigree & Orbital Star Flourish Generator
    ========================================================= */
 
+function mirrorHorizontal(halfRows) {
+  return halfRows.map((leftHalf) => {
+    const rightHalf = leftHalf.split("").reverse().join("");
+    return leftHalf + rightHalf;
+  });
+}
+
 function buildDotLayer(pattern, color, dotSize = 2, gapSize = 2, className = "base") {
   const rows = pattern.length;
   const cols = pattern[0].length;
@@ -215,11 +222,11 @@ function createLayeredFlourish(pattern, orientation = "horizontal", dotSize = 2,
 
   // Semi-transparent light blue offset layer
   stack.appendChild(
-    buildDotLayer(pattern, "rgba(122, 184, 255, 0.56)", dotSize, gapSize, "echo-light")
+    buildDotLayer(pattern, "rgba(122, 184, 255, 0.58)", dotSize, gapSize, "echo-light")
   );
   // Semi-transparent turquoise offset layer
   stack.appendChild(
-    buildDotLayer(pattern, "rgba(45, 212, 191, 0.48)", dotSize, gapSize, "echo-turq")
+    buildDotLayer(pattern, "rgba(45, 212, 191, 0.52)", dotSize, gapSize, "echo-turq")
   );
   // Crisp monochrome medium-blue primary layer
   stack.appendChild(
@@ -229,51 +236,51 @@ function createLayeredFlourish(pattern, orientation = "horizontal", dotSize = 2,
   return stack;
 }
 
-// Dot-matrix patterns traced directly from the S-scroll filigree & orbital star sketches
+// Symmetrical center crossbars (mirrored left-to-right) & full-height side filigree
 const FLOURISH_PATTERNS = {
-  // Orbital Saturn-ring + four-point sparkle crossbar (Screenshot 2)
-  crown: [
-    "000000000000000000001000000000000000000000000000000000000000",
-    "000000000000000000001000000000000000000000000000000000000000",
-    "000000000000000000011100000000000000000000000000111111100000",
-    "000000000000000000001000000000000000000000111111000000011000",
-    "000000000000000000011100000000000000111111000000111110001000",
-    "000000000000000100011100010000111111000001111111000100011000",
-    "000000000000000110111110110011000001111110000000001110110000",
-    "000011111111111111111111111111111111111111111111111111000000",
-    "001100000000000110111110110011111110000000000000001110000000",
-    "010001111111111100011100000000000000000000100000000100000000",
-    "010110000000000000001000000000000000000001110000100000000000",
-    "001100000000000000001000000000000000000000100001110000000000",
-    "000000000000000000001000000000000000000000000000100000000000"
-  ],
-  // Horizontal double-line baroque S-scroll crossbar (Screenshot 3)
-  "scroll-wide": [
-    "000000000000000011111111111111000000000000000000000000000000",
-    "000000111110001100000000000000110000111110000000000000000000",
-    "000011000001110011111000111110001111000001100001111110000000",
-    "001100111100001100001101100001100000111100011110000001100000",
-    "010011000011001011101001011101001100000011000001111000010000",
-    "010100111001001010101001010101001001110001001100000110010000",
-    "001100101001000111110000111110001001010011001011100100110000",
-    "000011011011000000000000000000001101101100000111111001100000",
-    "000000111100000000000000000000000011110000000000000110000000"
-  ],
-  // Compact spiral vortex medallion (Screenshot 3 detail)
-  medallion: [
-    "0000001111111000000",
-    "0000110000000110000",
-    "0011001111110001100",
-    "0100110000001100010",
-    "1001001111100010001",
-    "1010010000010010001",
-    "1010010111010010001",
-    "1010010101010010001",
-    "1001001110010001010",
-    "0100110000110011100",
-    "0011001111001100000",
-    "0000110000110000000"
-  ],
+  // Symmetrical double-winged orbital star & sparkle crossbar
+  crown: mirrorHorizontal([
+    "000000000000000000000000000001",
+    "000000000000000000000000000001",
+    "000001111110000000000000000011",
+    "000110000001111000000000000001",
+    "001000111110000111100000000011",
+    "010011000001111000011110001011",
+    "010100111110000111100001101111",
+    "001111111111111111111111111111",
+    "000011111111111111111111101111",
+    "000000001000000000000000001011",
+    "000000011100010000000000000001",
+    "000000001000111000000000000001",
+    "000000000000010000000000000001"
+  ]),
+  // Symmetrical double-line baroque S-scroll crossbar
+  "scroll-wide": mirrorHorizontal([
+    "000000000000000001111111111111",
+    "000000011111000110000000000000",
+    "000001100000111001111100011111",
+    "000110011110000110000110110000",
+    "001001100001100101110100101110",
+    "001010011100100101010100101010",
+    "000110010100100011111000011111",
+    "000001101101100000000000000000",
+    "000000011110000000000000000000"
+  ]),
+  // Symmetrical spiral medallion
+  medallion: mirrorHorizontal([
+    "0000001111",
+    "0000110000",
+    "0011001111",
+    "0100110000",
+    "1001001111",
+    "1010010000",
+    "1010010111",
+    "1010010101",
+    "1001001110",
+    "0100110000",
+    "0011001111",
+    "0000110000"
+  ]),
   // Corner scroll bracket
   corner: [
     "111111111110",
@@ -287,7 +294,7 @@ const FLOURISH_PATTERNS = {
     "110000000000",
     "100000000000"
   ],
-  // Vertical double-line S-curve filigree rail (Screenshot 1)
+  // Larger vertical double-line S-curve filigree rail
   "rail-left": [
     "000011000000000000",
     "000101000000000000",
@@ -340,9 +347,18 @@ function mountFlourishes() {
     if (!pattern) return;
     const isVertical = type === "rail-left" || type === "rail-right";
     el.innerHTML = "";
-    el.appendChild(
-      createLayeredFlourish(pattern, isVertical ? "vertical" : "horizontal", 2, 2)
-    );
+
+    if (isVertical) {
+      // Repeat the scroll unit cleanly to fill the full height of the viewport
+      const unitHeight = pattern.length * 5;
+      const availableHeight = Math.max(window.innerHeight - 92, unitHeight);
+      const repeats = Math.max(3, Math.ceil(availableHeight / unitHeight));
+      for (let i = 0; i < repeats; i++) {
+        el.appendChild(createLayeredFlourish(pattern, "vertical", 3, 2));
+      }
+    } else {
+      el.appendChild(createLayeredFlourish(pattern, "horizontal", 2, 2));
+    }
   });
 }
 
@@ -507,6 +523,7 @@ function closeModal() {
 document.addEventListener("DOMContentLoaded", () => {
   mountFlourishes();
   renderGallery();
+  window.addEventListener("resize", mountFlourishes);
 
   // View navigation buttons
   document.querySelectorAll("[data-view-target]").forEach((btn) => {
