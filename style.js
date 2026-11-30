@@ -6,8 +6,8 @@ const WORKS = [
     sortKey: 202612,
     date: 'November 2026',
     medium: 'Band Identity & Mark Design',
-    cover: 'MLNW.Logo.png',
-    variants: [{ label: 'Primary Logo', src: 'MLNW.Logo.png' }],
+    cover: 'MLNW.Logo.jpeg',
+    variants: [{ label: 'Primary Logo', src: 'MLNW.Logo.jpeg' }],
     description:
       'Band logo designed for MLNW (Make Love Not War) in a stark black-and-blue palette. The mark centers on a Buddha head marked with "MLNW" across the forehead and framed by swirling psychedelic smoke, flanked above and below by peace symbols formed out of snapped AK-47 rifles.'
   },
