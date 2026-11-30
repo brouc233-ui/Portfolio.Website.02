@@ -9,7 +9,7 @@ const WORKS = [
     category: "design",
     categoryLabel: "Design",
     date: "November 2026",
-    sortOrder: 16,
+    sortOrder: 12,
     medium: "Logo & Brand Identity · Vector Design",
     description:
       "Geometric monogram and identity mark designed for MLNW. Built around crisp linear geometry, balanced negative space, and modular letterforms that scale cleanly across digital platforms, print collateral, and apparel.",
@@ -22,8 +22,8 @@ const WORKS = [
     title: "c0dergirl (3 Editions)",
     category: "design",
     categoryLabel: "Design",
-    date: "October 2026",
-    sortOrder: 15,
+    date: "November 2026",
+    sortOrder: 11,
     medium: "Typography & Digital Identity Series",
     description:
       "Y2K-inspired digital graphic series blending terminal culture, leetspeak typography, and stark monochromatic contrast across three variants: Black on White, Pure Black, and Full Color.",
@@ -34,12 +34,26 @@ const WORKS = [
     ]
   },
   {
+    id: "soma",
+    title: "SOMA",
+    category: "design",
+    categoryLabel: "Design",
+    date: "November 2026",
+    sortOrder: 10,
+    medium: "Visual Identity & Graphic Design",
+    description:
+      "Atmospheric graphic composition centered around deep cobalt and oceanic blue tones, pairing fluid visual rhythm with restrained typographic structure.",
+    variants: [
+      { label: "Primary", src: "somablue.jpeg" }
+    ]
+  },
+  {
     id: "orange-sunshine",
     title: "Orange Sunshine (5 Colorways)",
     category: "design",
     categoryLabel: "Design",
-    date: "September 2026",
-    sortOrder: 14,
+    date: "October 2026",
+    sortOrder: 9,
     medium: "Brand Identity & Apparel Graphic Series · Illustrator",
     description:
       "Multi-colorway graphic series exploring warmth, retro typography, and high-contrast color blocking across five editions: Pink, Orange, Light Blue, Dark Blue, and White.",
@@ -52,55 +66,12 @@ const WORKS = [
     ]
   },
   {
-    id: "somablue",
-    title: "Somablue",
-    category: "design",
-    categoryLabel: "Design",
-    date: "August 2026",
-    sortOrder: 13,
-    medium: "Visual Identity & Graphic Design",
-    description:
-      "Atmospheric graphic composition centered around deep cobalt and oceanic blue tones, pairing fluid visual rhythm with restrained typographic structure.",
-    variants: [
-      { label: "Primary", src: "somablue.jpeg" }
-    ]
-  },
-  {
-    id: "internet-map",
-    title: "Internet Map",
-    category: "design",
-    categoryLabel: "Design",
-    date: "April 2026",
-    sortOrder: 12,
-    medium: "Information Design & Cartography · Digital",
-    description:
-      "Speculative cartography visualizing digital networks, hyperlinked spaces, and online subcultures as an interconnected geographic terrain.",
-    variants: [
-      { label: "Full Map", src: "internetmap.jpg" }
-    ]
-  },
-  {
-    id: "pybay-2025",
-    title: "PyBay 2025 Conference Graphics",
-    category: "design",
-    categoryLabel: "Design",
-    date: "September 2025",
-    sortOrder: 11,
-    medium: "Event Branding, Merch & Social Media System",
-    description:
-      "Official promotional graphics, merchandise artwork, and social media visual assets produced for PyBay, the San Francisco Bay Area Python conference.",
-    variants: [
-      { label: "Main Poster", src: "pybay2025.1.JPG" },
-      { label: "Promo Graphic", src: "pybay2025.2.JPG" }
-    ]
-  },
-  {
     id: "in-ur-dreams",
     title: "In Ur Dreams",
     category: "artwork",
     categoryLabel: "Artwork",
-    date: "July 2025",
-    sortOrder: 10,
+    date: "October 2026",
+    sortOrder: 8,
     medium: "Digital Illustration",
     description:
       "Surreal figurative illustration exploring dream logic, saturated color relationships, and expressive character silhouettes.",
@@ -109,45 +80,17 @@ const WORKS = [
     ]
   },
   {
-    id: "monuments-of-worship",
-    title: "Monuments of Worship",
-    category: "artwork",
-    categoryLabel: "Artwork",
-    date: "May 2025",
-    sortOrder: 9,
-    medium: "Architectural & Conceptual Drawing",
-    description:
-      "Large-scale architectural study examining monumental form, sacred geometry, and dramatic light across towering structural elevations.",
-    variants: [
-      { label: "Artwork", src: "monumentsofworship.JPG" }
-    ]
-  },
-  {
-    id: "escapism",
-    title: "Escapism",
-    category: "artwork",
-    categoryLabel: "Artwork",
-    date: "April 2025",
-    sortOrder: 8,
-    medium: "Mixed Media & Illustration",
-    description:
-      "Narrative illustration investigating solitude, imagination, and psychological retreat through layered perspective and atmospheric shading.",
-    variants: [
-      { label: "Artwork", src: "escapism.JPG" }
-    ]
-  },
-  {
-    id: "got-a-light",
-    title: "Got a Light?",
-    category: "artwork",
-    categoryLabel: "Artwork",
-    date: "March 2025",
+    id: "internet-map",
+    title: "Internet Map",
+    category: "design",
+    categoryLabel: "Design",
+    date: "September 2026",
     sortOrder: 7,
-    medium: "Portraiture & Chiaroscuro Study",
+    medium: "Information Design & Cartography · Digital",
     description:
-      "High-contrast portrait study focused on dramatic point-source illumination, shadow modeling, and intimate facial expression.",
+      "Speculative cartography visualizing digital networks, hyperlinked spaces, and online subcultures as an interconnected geographic terrain.",
     variants: [
-      { label: "Artwork", src: "gotalight.JPG" }
+      { label: "Full Map", src: "internetmap.jpg" }
     ]
   },
   {
@@ -155,7 +98,7 @@ const WORKS = [
     title: "Cathedral",
     category: "artwork",
     categoryLabel: "Artwork",
-    date: "February 2025",
+    date: "July 2025",
     sortOrder: 6,
     medium: "Architectural Drawing",
     description:
@@ -165,73 +108,73 @@ const WORKS = [
     ]
   },
   {
-    id: "cream",
-    title: "Cream",
-    category: "design",
-    categoryLabel: "Design",
+    id: "got-a-light",
+    title: "Got a Light?",
+    category: "artwork",
+    categoryLabel: "Artwork",
     date: "December 2024",
     sortOrder: 5,
-    medium: "Graphic Design & Typography",
+    medium: "Portraiture & Chiaroscuro Study",
     description:
-      "Minimalist editorial and brand study emphasizing warm tonal balance, clean grid hierarchy, and tactile print sensibility.",
+      "High-contrast portrait study focused on dramatic point-source illumination, shadow modeling, and intimate facial expression.",
     variants: [
-      { label: "Primary", src: "cream.jpg" }
+      { label: "Artwork", src: "gotalight.JPG" }
     ]
   },
   {
-    id: "sunset-boulevard",
-    title: "Sunset Boulevard",
+    id: "urban-scars",
+    title: "Urban Scars",
     category: "artwork",
     categoryLabel: "Artwork",
-    date: "October 2024",
+    date: "September 2024",
     sortOrder: 4,
-    medium: "Landscape & Urban Illustration",
+    medium: "Architectural & Mixed Media Drawing",
     description:
-      "Golden-hour study of Los Angeles streetscapes, palm silhouettes, and warm horizon gradients created during pre-college studies in Southern California.",
+      "Observational study of weathered urban surfaces, structural tension, and layered textures across city architecture.",
     variants: [
-      { label: "Artwork", src: "sunsetblvd.JPG" }
+      { label: "Artwork", src: "urbanscars.JPG" }
     ]
   },
   {
-    id: "the-pier",
-    title: "The Pier",
+    id: "monuments-of-worship",
+    title: "Monuments of Worship",
     category: "artwork",
     categoryLabel: "Artwork",
-    date: "August 2024",
+    date: "June - August 2024",
     sortOrder: 3,
-    medium: "Coastal Landscape Drawing",
+    medium: "Architectural & Conceptual Drawing",
     description:
-      "Observational coastal study capturing timber pilings, ocean reflections, and receding linear perspective along the California shoreline.",
+      "Large-scale architectural study examining monumental form, sacred geometry, and dramatic light across towering structural elevations.",
     variants: [
-      { label: "Artwork", src: "thepier.JPG" }
+      { label: "Artwork", src: "monumentsofworship.JPG" }
     ]
   },
   {
-    id: "stella-bella",
-    title: "Stella Bella",
+    id: "cream-album-cover",
+    title: "C.R.E.A.M. Album Cover",
     category: "design",
     categoryLabel: "Design",
     date: "July 2024",
     sortOrder: 2,
-    medium: "Brand Identity & Illustration",
+    medium: "Album Packaging & Graphic Design",
     description:
-      "Playful custom lettering and character-driven identity mark designed with expressive curves and boutique packaging appeal.",
+      "Album cover concept and typographic layout balancing tonal contrast, grid structure, and tactile print sensibility.",
     variants: [
-      { label: "Primary", src: "stellabella.JPG" }
+      { label: "Cover", src: "cream.jpg" }
     ]
   },
   {
-    id: "the-beach-club",
-    title: "The Beach Club",
-    category: "design",
-    categoryLabel: "Design",
-    date: "May 2024",
+    id: "escapism",
+    title: "Escapism",
+    category: "artwork",
+    categoryLabel: "Artwork",
+    date: "July 2024",
     sortOrder: 1,
-    medium: "Logo & Hospitality Identity",
+    medium: "Mixed Media & Illustration",
     description:
-      "Classic coastal emblem and visual identity pairing crisp editorial typography with timeless seaside leisure motifs.",
+      "Narrative illustration investigating solitude, imagination, and psychological retreat through layered perspective and atmospheric shading.",
     variants: [
-      { label: "Primary", src: "thebeachclub.JPG" }
+      { label: "Artwork", src: "escapism.JPG" }
     ]
   }
 ];
@@ -364,9 +307,8 @@ function mountFlourishes() {
     const type = el.getAttribute("data-flourish");
     const pattern = FLOURISH_PATTERNS[type];
     if (!pattern) return;
-    const size = type === "corner" ? 3 : type.startsWith("rail") ? 3 : 3;
     el.innerHTML = "";
-    el.appendChild(createPixelGrid(pattern, size));
+    el.appendChild(createPixelGrid(pattern, 3));
   });
 }
 
@@ -566,7 +508,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (sortBtn) {
     sortBtn.addEventListener("click", () => {
       newestFirst = !newestFirst;
-      sortBtn.textContent = newestFirst ? "Newest First" : "Oldest First";
+      sortBtn.textContent = newestFirst
+        ? "Newest First (Nov 2026 → Jul 2024)"
+        : "Oldest First (Jul 2024 → Nov 2026)";
       renderGallery();
     });
   }
