@@ -1,5 +1,5 @@
 /* =========================================================
-   Conrad Brousseau — Portfolio Archive & Classical Flourishes
+   Conrad Brousseau — Portfolio Archive & Dot-Matrix Filigree
    ========================================================= */
 
 const WORKS = [
@@ -180,135 +180,169 @@ const WORKS = [
 ];
 
 /* =========================================================
-   Classical Blue & Semi-Transparent Turquoise Pixel Flourishes
+   Dot-Matrix Filigree & Orbital Star Flourish Generator
    ========================================================= */
 
-function createPixelGrid(pattern, pxSize = 3) {
-  const palette = {
-    "1": "#7ab8ff",                  // soft sky blue
-    "2": "#1d6fe8",                  // cobalt mid-tone
-    "3": "#0b2e6b",                  // deep navy blue
-    "4": "#06183d",                  // darker shadow navy accent
-    "t": "rgba(45, 212, 191, 0.36)"  // semi-transparent turquoise halo
-  };
-
+function buildDotLayer(pattern, color, dotSize = 2, gapSize = 2, className = "base") {
   const rows = pattern.length;
   const cols = pattern[0].length;
-  const wrap = document.createElement("span");
-  wrap.className = "pixel-art";
-  wrap.style.display = "inline-grid";
-  wrap.style.gridTemplateColumns = `repeat(${cols}, ${pxSize}px)`;
-  wrap.style.gridTemplateRows = `repeat(${rows}, ${pxSize}px)`;
-  wrap.style.gap = "1px";
+  const layer = document.createElement("span");
+  layer.className = `flourish-layer ${className}`;
+  layer.style.gridTemplateColumns = `repeat(${cols}, ${dotSize}px)`;
+  layer.style.gridTemplateRows = `repeat(${rows}, ${dotSize}px)`;
+  layer.style.gap = `${gapSize}px`;
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      const ch = pattern[r][c];
-      const cell = document.createElement("span");
-      cell.style.width = `${pxSize}px`;
-      cell.style.height = `${pxSize}px`;
-      if (palette[ch]) {
-        cell.style.backgroundColor = palette[ch];
+      const dot = document.createElement("span");
+      dot.style.width = `${dotSize}px`;
+      dot.style.height = `${dotSize}px`;
+      dot.style.borderRadius = "50%";
+      if (pattern[r][c] === "1") {
+        dot.style.backgroundColor = color;
       }
-      wrap.appendChild(cell);
+      layer.appendChild(dot);
     }
   }
-  return wrap;
+  return layer;
 }
 
+function createLayeredFlourish(pattern, orientation = "horizontal", dotSize = 2, gapSize = 2) {
+  const stack = document.createElement("span");
+  stack.className = `flourish-stack ${
+    orientation === "vertical" ? "is-vertical" : "is-horizontal"
+  }`;
+
+  // Semi-transparent light blue offset layer
+  stack.appendChild(
+    buildDotLayer(pattern, "rgba(122, 184, 255, 0.56)", dotSize, gapSize, "echo-light")
+  );
+  // Semi-transparent turquoise offset layer
+  stack.appendChild(
+    buildDotLayer(pattern, "rgba(45, 212, 191, 0.48)", dotSize, gapSize, "echo-turq")
+  );
+  // Crisp monochrome medium-blue primary layer
+  stack.appendChild(
+    buildDotLayer(pattern, "#1d6fe8", dotSize, gapSize, "base")
+  );
+
+  return stack;
+}
+
+// Dot-matrix patterns traced directly from the S-scroll filigree & orbital star sketches
 const FLOURISH_PATTERNS = {
+  // Orbital Saturn-ring + four-point sparkle crossbar (Screenshot 2)
   crown: [
-    "000000000000000000t000000000000000000",
-    "00000000000000000t1t00000000000000000",
-    "000000000t000000t121t000000t000000000",
-    "0000t000t2t0000t12321t0000t2t000t0000",
-    "000t2t0t131t00t1234321t00t131t0t2t000",
-    "0t12321234321t123424321t12343212321t0",
-    "t12343234243212342124321234243234321t",
-    "0t12321234321t123424321t12343212321t0",
-    "000t1t00t2t0000t12321t0000t2t00t1t000",
-    "000000000t000000t121t000000t000000000",
-    "00000000000000000t1t00000000000000000"
+    "000000000000000000001000000000000000000000000000000000000000",
+    "000000000000000000001000000000000000000000000000000000000000",
+    "000000000000000000011100000000000000000000000000111111100000",
+    "000000000000000000001000000000000000000000111111000000011000",
+    "000000000000000000011100000000000000111111000000111110001000",
+    "000000000000000100011100010000111111000001111111000100011000",
+    "000000000000000110111110110011000001111110000000001110110000",
+    "000011111111111111111111111111111111111111111111111111000000",
+    "001100000000000110111110110011111110000000000000001110000000",
+    "010001111111111100011100000000000000000000100000000100000000",
+    "010110000000000000001000000000000000000001110000100000000000",
+    "001100000000000000001000000000000000000000100001110000000000",
+    "000000000000000000001000000000000000000000000000100000000000"
   ],
+  // Horizontal double-line baroque S-scroll crossbar (Screenshot 3)
   "scroll-wide": [
-    "0000000000t000000t1t000000t0000000000",
-    "0000t0000t2t0000t121t0000t2t0000t0000",
-    "00t121t0t131t00t12321t00t131t0t121t00",
-    "t1234321234321t1234321t1234321234321t",
-    "00t121t0t131t00t12321t00t131t0t121t00",
-    "0000t0000t2t0000t121t0000t2t0000t0000",
-    "0000000000t000000t1t000000t0000000000"
+    "000000000000000011111111111111000000000000000000000000000000",
+    "000000111110001100000000000000110000111110000000000000000000",
+    "000011000001110011111000111110001111000001100001111110000000",
+    "001100111100001100001101100001100000111100011110000001100000",
+    "010011000011001011101001011101001100000011000001111000010000",
+    "010100111001001010101001010101001001110001001100000110010000",
+    "001100101001000111110000111110001001010011001011100100110000",
+    "000011011011000000000000000000001101101100000111111001100000",
+    "000000111100000000000000000000000011110000000000000110000000"
   ],
+  // Compact spiral vortex medallion (Screenshot 3 detail)
   medallion: [
-    "000000t1t000000",
-    "00000t121t00000",
-    "0000t12321t0000",
-    "00t123434321t00",
-    "0t12342124321t0",
-    "t123421t124321t",
-    "0t12342124321t0",
-    "00t123434321t00",
-    "0000t12321t0000",
-    "00000t121t00000",
-    "000000t1t000000"
+    "0000001111111000000",
+    "0000110000000110000",
+    "0011001111110001100",
+    "0100110000001100010",
+    "1001001111100010001",
+    "1010010000010010001",
+    "1010010111010010001",
+    "1010010101010010001",
+    "1001001110010001010",
+    "0100110000110011100",
+    "0011001111001100000",
+    "0000110000110000000"
   ],
+  // Corner scroll bracket
   corner: [
-    "443321t0",
-    "43321t00",
-    "3321t000",
-    "321t0000",
-    "21t00000",
-    "1t000000",
-    "t0000000",
-    "00000000"
+    "111111111110",
+    "110000000110",
+    "101111110010",
+    "101000010000",
+    "101011010000",
+    "101010010000",
+    "100111100000",
+    "110000000000",
+    "110000000000",
+    "100000000000"
   ],
+  // Vertical double-line S-curve filigree rail (Screenshot 1)
   "rail-left": [
-    "00t1t00",
-    "0t121t0",
-    "t12321t",
-    "0t141t0",
-    "00t2t00",
-    "000t000",
-    "00t1t00",
-    "0t131t0",
-    "t12421t",
-    "0t131t0",
-    "00t1t00",
-    "000t000",
-    "00t2t00",
-    "0t141t0",
-    "t12321t",
-    "0t121t0",
-    "00t1t00"
-  ],
-  "rail-right": [
-    "00t1t00",
-    "0t121t0",
-    "t12321t",
-    "0t141t0",
-    "00t2t00",
-    "000t000",
-    "00t1t00",
-    "0t131t0",
-    "t12421t",
-    "0t131t0",
-    "00t1t00",
-    "000t000",
-    "00t2t00",
-    "0t141t0",
-    "t12321t",
-    "0t121t0",
-    "00t1t00"
+    "000011000000000000",
+    "000101000000000000",
+    "001001000000110000",
+    "001010000001010000",
+    "000110111100010000",
+    "000011000011010000",
+    "000010111001010000",
+    "000010101001100000",
+    "000001110011000000",
+    "000000111100000000",
+    "000011001100000000",
+    "001100110011000000",
+    "010011000000110000",
+    "100100111100001100",
+    "101001000010000110",
+    "101001011010000011",
+    "010100111100000010",
+    "001110000000000110",
+    "000001111111111000",
+    "000000000011000000",
+    "000000001100110000",
+    "000000110011001100",
+    "000001001100110010",
+    "000010010011001001",
+    "000010010101001001",
+    "000001001110010010",
+    "000000110001100100",
+    "000000001110011000",
+    "000001110000000000",
+    "000110011000000000",
+    "001001100100000000",
+    "010010010100000000",
+    "010010110100000000",
+    "001001100100000000",
+    "000110001000000000",
+    "000001110000000000"
   ]
 };
+
+// Mirror the left vertical rail horizontally for the right rail
+FLOURISH_PATTERNS["rail-right"] = FLOURISH_PATTERNS["rail-left"].map((row) =>
+  row.split("").reverse().join("")
+);
 
 function mountFlourishes() {
   document.querySelectorAll("[data-flourish]").forEach((el) => {
     const type = el.getAttribute("data-flourish");
     const pattern = FLOURISH_PATTERNS[type];
     if (!pattern) return;
+    const isVertical = type === "rail-left" || type === "rail-right";
     el.innerHTML = "";
-    el.appendChild(createPixelGrid(pattern, 3));
+    el.appendChild(
+      createLayeredFlourish(pattern, isVertical ? "vertical" : "horizontal", 2, 2)
+    );
   });
 }
 
