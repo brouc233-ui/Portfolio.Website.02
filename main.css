@@ -11,7 +11,7 @@
   --blue-light: #7ab8ff;
   --blue-mid: #1d6fe8;
   --blue-dark: #0b2e6b;
-  --turquoise-soft: rgba(45, 212, 191, 0.34);
+  --turquoise-soft: rgba(45, 212, 191, 0.38);
   --line: #dbe7fb;
   --line-strong: #9cc4ff;
   --max-w: 1120px;
@@ -51,23 +51,28 @@ button {
 }
 
 /* =========================================================
-   Dot-Matrix Filigree Flourishes & Layered Monochrome Echoes
+   Full-Height Side Rails, Symmetrical Dividers & Neon Glow
    ========================================================= */
 
 .side-rail {
   position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 74px;
+  bottom: 18px;
   z-index: 5;
   pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
 }
 
 .side-rail.left {
-  left: 16px;
+  left: 18px;
 }
 
 .side-rail.right {
-  right: 16px;
+  right: 18px;
 }
 
 .flourish-wide,
@@ -79,11 +84,11 @@ button {
 }
 
 .flourish-wide {
-  margin: 18px 0;
+  margin: 20px 0;
 }
 
 .flourish-divider {
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 .flourish-modal {
@@ -94,6 +99,10 @@ button {
 .flourish-stack {
   position: relative;
   display: inline-block;
+  filter:
+    drop-shadow(0 0 4px rgba(29, 111, 232, 0.45))
+    drop-shadow(0 0 11px rgba(45, 212, 191, 0.42))
+    drop-shadow(0 0 18px rgba(122, 184, 255, 0.35));
 }
 
 .flourish-layer {
@@ -104,6 +113,7 @@ button {
 .flourish-layer.base {
   position: relative;
   z-index: 2;
+  filter: drop-shadow(0 0 3px rgba(29, 111, 232, 0.65));
 }
 
 .flourish-layer.echo-light,
@@ -114,25 +124,29 @@ button {
   z-index: 1;
 }
 
-/* Vertical side rails: offset left and right */
+/* Vertical side rails: larger offset left and right */
 .flourish-stack.is-vertical .flourish-layer.echo-light {
-  transform: translate(-5px, -2px);
+  transform: translate(-6px, -2px);
+  filter: drop-shadow(0 0 6px rgba(122, 184, 255, 0.75));
 }
 
 .flourish-stack.is-vertical .flourish-layer.echo-turq {
-  transform: translate(5px, 2px);
+  transform: translate(6px, 2px);
+  filter: drop-shadow(0 0 6px rgba(45, 212, 191, 0.75));
 }
 
-/* Horizontal cross bars & medallions: nearly stacked, slight top/bottom offset */
+/* Horizontal cross bars & medallions: symmetrical stack with tight top/bottom offset */
 .flourish-stack.is-horizontal .flourish-layer.echo-light {
-  transform: translate(-1px, -3px);
+  transform: translate(0, -3px);
+  filter: drop-shadow(0 0 5px rgba(122, 184, 255, 0.75));
 }
 
 .flourish-stack.is-horizontal .flourish-layer.echo-turq {
-  transform: translate(1px, 3px);
+  transform: translate(0, 3px);
+  filter: drop-shadow(0 0 5px rgba(45, 212, 191, 0.75));
 }
 
-@media (max-width: 1280px) {
+@media (max-width: 1320px) {
   .side-rail {
     display: none;
   }
@@ -263,7 +277,7 @@ button {
   height: 1.5px;
   background: var(--blue-mid);
   margin: 22px auto;
-  box-shadow: 0 0 8px var(--turquoise-soft);
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.55);
 }
 
 .discipline-line {
@@ -296,7 +310,7 @@ button {
 .btn-blue {
   background: var(--blue-mid);
   color: #ffffff;
-  box-shadow: 0 2px 10px var(--turquoise-soft);
+  box-shadow: 0 2px 12px var(--turquoise-soft);
 }
 
 .btn-blue:hover {
