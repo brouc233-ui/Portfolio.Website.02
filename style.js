@@ -1,573 +1,592 @@
+/* =========================================================
+   Conrad Brousseau — Portfolio Archive & Pixel Flourishes
+   ========================================================= */
+
 const WORKS = [
   {
-    id: 'mlnw-logo',
-    title: 'MLNW Band Logo',
-    category: 'design',
-    sortKey: 202612,
-    date: 'November 2026',
-    medium: 'Band Identity & Mark Design',
-    cover: 'MLNW.Logo.png',
-    variants: [{ label: 'Primary Logo', src: 'MLNW.Logo.png' }],
+    id: "mlnw-logo",
+    title: "MLNW Logo",
+    category: "design",
+    categoryLabel: "Design",
+    date: "November 2026",
+    sortOrder: 16,
+    medium: "Logo & Brand Identity · Vector Design",
     description:
-      'Band logo designed for MLNW (Make Love Not War) in a stark black-and-blue palette. The mark centers on a Buddha head marked with "MLNW" across the forehead and framed by swirling psychedelic smoke, flanked above and below by peace symbols formed out of snapped AK-47 rifles.'
-  },
-  {
-    id: 'codergirl',
-    title: 'C0DER GIRL Magazine Logo',
-    category: 'design',
-    sortKey: 202611,
-    date: 'November 2026',
-    medium: 'Brand & Editorial Identity · 3 Variants',
-    cover: 'codergirl.jpeg',
+      "Geometric monogram and identity mark designed for MLNW. Built around crisp linear geometry, balanced negative space, and modular letterforms that scale cleanly across digital platforms, print collateral, and apparel.",
     variants: [
-      { label: 'Primary Mark', src: 'codergirl.jpeg' },
-      { label: 'Black on White', src: 'c0dergirl.white.png' },
-      { label: 'Pure Black', src: 'c0dergirl.black.jpeg' }
-    ],
-    description:
-      "Logo design for C0DER GIRL Magazine, created to establish the publication's visual direction across editorial and digital formats, including clean black-on-white and inverted black-background lockups. Started by my fellow Parsons student Nanda Silva, the magazine is an ongoing collaboration where I contribute design work and publish my own pieces."
+      { label: "Primary Mark", src: "MLNW.Logo.png" }
+    ]
   },
   {
-    id: 'soma',
-    title: 'Soma (Blue & Red Editions)',
-    category: 'design',
-    sortKey: 202611,
-    date: 'November 2026',
-    medium: 'Single Cover Art · 2 Colorways',
-    cover: 'somablue.jpeg',
+    id: "orange-sunshine",
+    title: "Orange Sunshine (5 Colorways)",
+    category: "design",
+    categoryLabel: "Design",
+    date: "October 2026",
+    sortOrder: 15,
+    medium: "Brand Identity & Apparel Graphic Series · Illustrator",
+    description:
+      "Multi-colorway graphic series exploring warmth, retro typography, and high-contrast color blocking across five editions: Pink, Orange, Light Blue, Dark Blue, and White.",
     variants: [
-      { label: 'Blue Edition', src: 'somablue.jpeg' },
-      { label: 'Red Edition', src: 'somared.jpeg' }
-    ],
-    description:
-      "Dual-edition cover art for the upcoming single from MLNW (Make Love Not War). The design layers Vietnam War photography beneath intricate Art Nouveau flourishes, contrasting raw historical imagery with delicate ornament to reflect the band's psychedelic, anti-war musical roots."
+      { label: "Pink", src: "osun.pink.jpeg" },
+      { label: "Orange", src: "osun.orange.jpeg" },
+      { label: "Light Blue", src: "osun.lightblue.jpeg" },
+      { label: "Dark Blue", src: "osun.darkblue.jpeg" },
+      { label: "White", src: "osun.white.jpeg" }
+    ]
   },
   {
-    id: 'orange-sunshine',
-    title: 'Orange Sunshine',
-    category: 'design',
-    sortKey: 202610,
-    date: 'October - November 2026',
-    medium: 'Album Cover System · 5 Color Variants',
-    cover: 'osun.pink.jpeg',
+    id: "c0dergirl",
+    title: "c0dergirl (3 Editions)",
+    category: "design",
+    categoryLabel: "Design",
+    date: "September 2026",
+    sortOrder: 14,
+    medium: "Typography & Digital Identity Series",
+    description:
+      "Y2K-inspired digital graphic series blending terminal culture, leetspeak typography, and stark monochromatic contrast across three variants: Black on White, Pure Black, and Full Color.",
     variants: [
-      { label: 'Pink', src: 'osun.pink.jpeg' },
-      { label: 'Orange', src: 'osun.orange.jpeg' },
-      { label: 'Blue', src: 'osun.blue.jpeg' },
-      { label: 'Magenta', src: 'osun.magenta.jpeg' },
-      { label: 'Purple', src: 'osun.pruple.jpeg' }
-      { label: 'Original', src: 'osun.white.jpeg' }
-    ],
-    description:
-      "Five-variant album cover series for MLNW's (Make Love Not War) second EP, Orange Sunshine, the follow-up to inurdreams. Drawing from the tracks' darkwave, psychedelic, and digital metal influences, the covers feature a bright orange sun built out of code floating in a glowing sunset haze, alongside inverted blue, magenta, pink, and purple colorways."
+      { label: "Black on White", src: "c0dergirl.white.png" },
+      { label: "Pure Black", src: "c0dergirl.black.jpeg" },
+      { label: "Full Color", src: "codergirl.jpeg" }
+    ]
   },
   {
-    id: 'inurdreams',
-    title: 'inurdreams',
-    category: 'design',
-    sortKey: 202610,
-    date: 'October 2026',
-    medium: 'EP Cover Art · Music Packaging',
-    cover: 'inurdreams.png',
-    variants: [{ label: 'EP Cover', src: 'inurdreams.png' }],
+    id: "somablue",
+    title: "Somablue",
+    category: "design",
+    categoryLabel: "Design",
+    date: "July 2026",
+    sortOrder: 13,
+    medium: "Visual Identity & Graphic Design",
     description:
-      "Cover art for MLNW's (Make Love Not War) upcoming EP, featuring a glowing digital cheetah made of code spiraling across a night sky. The artwork translates the EP's dark, dreamlike atmosphere and vaporwave samples into a single visual frame."
-  },
-  {
-    id: 'internet-map',
-    title: 'Internet Map',
-    category: 'artwork',
-    sortKey: 202609,
-    date: 'September 2026',
-    medium: 'Digital Illustration · Speculative Cartography',
-    cover: 'internetmap.jpg',
-    variants: [{ label: 'Full Map', src: 'internetmap.jpg' }],
-    description:
-      'Digital illustration mapping the emotional experience of being online, imagined as an alternate universe of galaxies and planets built entirely out of code. At the center, a planet doubles as an eye to reflect the constant feeling of watching, being watched, and performing across digital spaces.'
-  },
-  {
-    id: 'straight-off-the-street',
-    title: 'Straight Off the Street',
-    category: 'design',
-    sortKey: 202604,
-    date: 'April 2026',
-    medium: 'Digital Brand Identity & Video Logo',
-    cover: 'sots.jpeg',
-    variants: [{ label: 'Digital Logo', src: 'sots.jpeg' }],
-    description:
-      'Logo design for the SOTS (Straight Off the Street) video interview project, inspired by Channel 5 with Andrew Callaghan. Designed as a wartime photojournalist mascot, the mark gives the series a gritty, honest, and unfiltered visual identity.'
-  },
-  {
-    id: 'tonic-brand-system',
-    title: 'Tonic Brand System',
-    category: 'design',
-    sortKey: 202602,
-    date: 'February - April 2026',
-    medium: 'Brand Identity & Print Collateral',
-    cover: 'toniclogo.jpeg',
+      "Atmospheric graphic composition centered around deep cobalt and oceanic blue tones, pairing fluid visual rhythm with restrained typographic structure.",
     variants: [
-      { label: 'Primary Logo', src: 'toniclogo.jpeg' },
-      { label: 'Mockup', src: 'tonictitle.jpeg.jpeg' },
-      { label: 'Product Mockup 01', src: 'tonicprint.1.jpg' },
-      { label: 'Product Mockup 02', src: 'tonicprint.2.jpg' },
-      { label: 'Thank You Card', src: 'tonicthankyou.jpeg' }
-    ],
-    description:
-      "Comprehensive brand package developed from a classmate's concept (Chloe Jones) for a jazz-themed spa. The project spans a primary logo, type system, color palette, store map, product packaging, website, social media mockups, and a curated spa playlist and menu."
+      { label: "Primary", src: "somablue.jpeg" }
+    ]
   },
   {
-    id: 'rebirth-rediscovery',
-    title: 'Rebirth / Rediscovery',
-    category: 'design',
-    sortKey: 202509,
-    date: 'September 2025',
-    medium: 'Graphic Design Poster',
-    cover: 'rebirthrediscovery.jpeg',
-    variants: [{ label: 'Poster', src: 'rebirthrediscovery.jpeg' }],
+    id: "cream",
+    title: "Cream",
+    category: "design",
+    categoryLabel: "Design",
+    date: "May 2026",
+    sortOrder: 12,
+    medium: "Graphic Design & Typography",
     description:
-      'Illustrative map documenting my creative journey from early childhood through moments of self-doubt and artistic renewal. It traces how my work has evolved over time as I have picked up new mediums, stories, and ideas to explore.'
+      "Minimalist editorial and brand study emphasizing warm tonal balance, clean grid hierarchy, and tactile print sensibility.",
+    variants: [
+      { label: "Primary", src: "cream.jpg" }
+    ]
   },
   {
-    id: 'self-portrait-in-circles',
-    title: 'Self-Portrait in Circles',
-    category: 'artwork',
-    sortKey: 202509,
-    date: 'September 2025',
-    medium: 'Digital Illustration',
-    cover: 'selfportrait.jpeg',
-    variants: [{ label: 'Digital Portrait', src: 'selfportrait.jpeg' }],
+    id: "internet-map",
+    title: "Internet Map",
+    category: "design",
+    categoryLabel: "Design",
+    date: "March 2026",
+    sortOrder: 11,
+    medium: "Information Design & Cartography · Digital",
     description:
-      'An experimental self-portrait built in Adobe Illustrator from overlapping circles. Based on a Polaroid taken by a close friend, the circular geometry is meant to capture the soft edges, blurriness, and warmth of the original memory.'
+      "Speculative cartography visualizing digital networks, hyperlinked spaces, and online subcultures as an interconnected geographic terrain.",
+    variants: [
+      { label: "Full Map", src: "internetmap.jpg" }
+    ]
   },
   {
-    id: 'cathedral',
-    title: 'Cathedral',
-    category: 'artwork',
-    sortKey: 202506,
-    date: 'June - August 2025',
-    medium: 'Illustration · Architectural Study',
-    cover: 'cathedral.jpeg',
-    variants: [{ label: 'Full Work', src: 'cathedral.jpeg' }],
+    id: "pybay-2025",
+    title: "PyBay 2025 Conference Graphics",
+    category: "design",
+    categoryLabel: "Design",
+    date: "January 2026",
+    sortOrder: 10,
+    medium: "Event Branding, Merch & Social Media System",
     description:
-      'Architectural study inspired by the Cologne Cathedral in Germany and Notre-Dame Cathedral in Paris, reimagining Gothic stonework and vertical tracery in a rich, luminous color palette.'
+      "Official promotional graphics, merchandise artwork, and social media visual assets produced for PyBay, the San Francisco Bay Area Python conference.",
+    variants: [
+      { label: "Main Poster", src: "pybay2025.1.JPG" },
+      { label: "Promo Graphic", src: "pybay2025.2.JPG" }
+    ]
   },
   {
-    id: 'got-a-light',
-    title: 'Got a Light',
-    category: 'artwork',
-    sortKey: 202412,
-    date: 'December 2024',
-    medium: 'Illustration · Art Historical Reinterpretation',
-    cover: 'gotalight.JPG',
-    variants: [{ label: 'Illustration', src: 'gotalight.JPG' }],
+    id: "in-ur-dreams",
+    title: "In Ur Dreams",
+    category: "artwork",
+    categoryLabel: "Artwork",
+    date: "November 2025",
+    sortOrder: 9,
+    medium: "Digital Illustration",
     description:
-      "A modern reinterpretation of Michelangelo's The Creation of Adam, reframing the classic Renaissance gesture in an intimate contemporary scene."
+      "Surreal figurative illustration exploring dream logic, saturated color relationships, and expressive character silhouettes.",
+    variants: [
+      { label: "Artwork", src: "inurdreams.png" }
+    ]
   },
   {
-    id: 'urban-scars',
-    title: 'Urban Scars',
-    category: 'artwork',
-    sortKey: 202411,
-    date: 'November 2024',
-    medium: 'Mixed-Media Collage Illustration',
-    cover: 'urbanscars.JPG',
-    variants: [{ label: 'Collage', src: 'urbanscars.JPG' }],
+    id: "monuments-of-worship",
+    title: "Monuments of Worship",
+    category: "artwork",
+    categoryLabel: "Artwork",
+    date: "September 2025",
+    sortOrder: 8,
+    medium: "Architectural & Conceptual Drawing",
     description:
-      'Mixed-media collage illustration examining climate change and environmental damage by layering fragmented architecture with natural textures.'
+      "Large-scale architectural study examining monumental form, sacred geometry, and dramatic light across towering structural elevations.",
+    variants: [
+      { label: "Artwork", src: "monumentsofworship.JPG" }
+    ]
   },
   {
-    id: 'cream-vinyl-cover',
-    title: 'C.R.E.A.M. Vinyl Cover',
-    category: 'design',
-    sortKey: 202407,
-    date: 'July 2024',
-    medium: 'Album Packaging · MICA Pre-College',
-    cover: 'cream.jpg',
-    variants: [{ label: 'Sleeve Design', src: 'cream.jpg' }],
+    id: "escapism",
+    title: "Escapism",
+    category: "artwork",
+    categoryLabel: "Artwork",
+    date: "July 2025",
+    sortOrder: 7,
+    medium: "Mixed Media & Illustration",
     description:
-      'Vinyl album sleeve designed during the MICA Graphic Design Pre-College program, focusing on bold typographic hierarchy and physical record packaging.'
+      "Narrative illustration investigating solitude, imagination, and psychological retreat through layered perspective and atmospheric shading.",
+    variants: [
+      { label: "Artwork", src: "escapism.JPG" }
+    ]
   },
   {
-    id: 'escapism',
-    title: 'Escapism',
-    category: 'artwork',
-    sortKey: 202407,
-    date: 'July 2024',
-    medium: 'Illustration · MICA Pre-College',
-    cover: 'escapism.JPG',
-    variants: [{ label: 'Illustration', src: 'escapism.JPG' }],
+    id: "got-a-light",
+    title: "Got a Light?",
+    category: "artwork",
+    categoryLabel: "Artwork",
+    date: "May 2025",
+    sortOrder: 6,
+    medium: "Portraiture & Chiaroscuro Study",
     description:
-      'Illustration created during the MICA Illustration Pre-College program, exploring quiet atmosphere, interior space, and imaginative escape.'
+      "High-contrast portrait study focused on dramatic point-source illumination, shadow modeling, and intimate facial expression.",
+    variants: [
+      { label: "Artwork", src: "gotalight.JPG" }
+    ]
   },
   {
-    id: 'monuments-of-worship',
-    title: 'Monuments of Worship',
-    category: 'artwork',
-    sortKey: 202405,
-    date: 'May - August 2024',
-    medium: 'Pen & Ink on 30 × 30 in Canvas',
-    cover: 'monumentsofworship.JPG',
-    variants: [{ label: '30 × 30 in Canvas', src: 'monumentsofworship.JPG' }],
+    id: "cathedral",
+    title: "Cathedral",
+    category: "artwork",
+    categoryLabel: "Artwork",
+    date: "March 2025",
+    sortOrder: 5,
+    medium: "Architectural Drawing",
     description:
-      'All pen-and-ink illustration on a 30 × 30 in canvas bringing together sacred architectural landmarks from religions around the world around a central circle, symbolizing the shared values at the core of different faiths.'
+      "Detailed architectural rendering capturing Gothic verticality, ribbed vaulting, and intricate facade stonework through disciplined linework.",
+    variants: [
+      { label: "Artwork", src: "cathedral.jpeg" }
+    ]
+  },
+  {
+    id: "sunset-boulevard",
+    title: "Sunset Boulevard",
+    category: "artwork",
+    categoryLabel: "Artwork",
+    date: "January 2025",
+    sortOrder: 4,
+    medium: "Landscape & Urban Illustration",
+    description:
+      "Golden-hour study of Los Angeles streetscapes, palm silhouettes, and warm horizon gradients created during pre-college studies in Southern California.",
+    variants: [
+      { label: "Artwork", src: "sunsetblvd.jpg" }
+    ]
+  },
+  {
+    id: "the-pier",
+    title: "The Pier",
+    category: "artwork",
+    categoryLabel: "Artwork",
+    date: "October 2024",
+    sortOrder: 3,
+    medium: "Coastal Landscape Drawing",
+    description:
+      "Observational coastal study capturing timber pilings, ocean reflections, and receding linear perspective along the California shoreline.",
+    variants: [
+      { label: "Artwork", src: "thepier.jpeg" }
+    ]
+  },
+  {
+    id: "stella-bella",
+    title: "Stella Bella",
+    category: "design",
+    categoryLabel: "Design",
+    date: "July 2024",
+    sortOrder: 2,
+    medium: "Brand Identity & Illustration",
+    description:
+      "Playful custom lettering and character-driven identity mark designed with expressive curves and boutique packaging appeal.",
+    variants: [
+      { label: "Primary", src: "stellabella.jpeg" }
+    ]
+  },
+  {
+    id: "the-beach-club",
+    title: "The Beach Club",
+    category: "design",
+    categoryLabel: "Design",
+    date: "May 2024",
+    sortOrder: 1,
+    medium: "Logo & Hospitality Identity",
+    description:
+      "Classic coastal emblem and visual identity pairing crisp editorial typography with timeless seaside leisure motifs.",
+    variants: [
+      { label: "Primary", src: "thebeachclub.jpeg" }
+    ]
   }
 ];
 
-/* ==================== PIXEL FLOURISH GENERATOR ==================== */
-function createFlourishSVG(mode) {
-  if (mode === 'rail-left' || mode === 'rail-right') {
-    const width = 34;
-    const height = 900;
-    const cx = width / 2;
-    const dir = mode === 'rail-left' ? 1 : -1;
-    const dots = [];
+/* =========================================================
+   Three-Tone Blue Pixel Flourish Generator
+   ========================================================= */
 
-    function addRailDot(x, y, size) {
-      const s = size || 2.4;
-      const gx = Math.round(x / 3) * 3;
-      const gy = Math.round(y / 3) * 3;
-      dots.push('<rect x="' + gx + '" y="' + gy + '" width="' + s + '" height="' + s + '" />');
-    }
+function createPixelGrid(pattern, pxSize = 4) {
+  const palette = {
+    "1": "#7ab8ff",
+    "2": "#1d6fe8",
+    "3": "#0b2e6b"
+  };
 
-    for (let y = 12; y < height - 12; y += 6) {
-      const wave = Math.sin(y * 0.025) * 6;
-      addRailDot(cx + dir * wave, y, 2.2);
+  const rows = pattern.length;
+  const cols = pattern[0].length;
+  const wrap = document.createElement("span");
+  wrap.className = "pixel-art";
+  wrap.style.display = "inline-grid";
+  wrap.style.gridTemplateColumns = `repeat(${cols}, ${pxSize}px)`;
+  wrap.style.gridTemplateRows = `repeat(${rows}, ${pxSize}px)`;
+  wrap.style.gap = "1px";
 
-      if (y % 180 === 90) {
-        for (let a = 0; a < Math.PI * 2; a += 0.35) {
-          const r = 9 * (1 - a / (Math.PI * 2.4));
-          addRailDot(cx + dir * (wave + Math.cos(a) * r), y + Math.sin(a) * r, 2.2);
-        }
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const ch = pattern[r][c];
+      const cell = document.createElement("span");
+      cell.style.width = `${pxSize}px`;
+      cell.style.height = `${pxSize}px`;
+      if (palette[ch]) {
+        cell.style.backgroundColor = palette[ch];
       }
+      wrap.appendChild(cell);
     }
-
-    return (
-      '<svg class="rail-svg" viewBox="0 0 ' + width + ' ' + height + '" preserveAspectRatio="none">' +
-      '<g fill="#2563eb" opacity="0.72">' + dots.join('') + '</g>' +
-      '</svg>'
-    );
   }
-
-  if (mode === 'corner') {
-    const dots = [
-      [3, 3], [6, 3], [9, 3], [12, 3], [15, 3],
-      [3, 6], [3, 9], [3, 12], [3, 15],
-      [6, 6], [9, 6], [6, 9]
-    ];
-    const rects = dots
-      .map(function (pt) {
-        return '<rect x="' + pt[0] + '" y="' + pt[1] + '" width="2.4" height="2.4" />';
-      })
-      .join('');
-    return (
-      '<svg class="flourish-svg" viewBox="0 0 24 24" width="24" height="24">' +
-      '<g fill="#1d4ed8">' + rects + '</g>' +
-      '</svg>'
-    );
-  }
-
-  const isCompact = mode === 'medallion';
-  const width = isCompact ? 260 : 560;
-  const height = isCompact ? 32 : 48;
-  const cy = height / 2;
-  const dots = [];
-
-  function addDot(x, y, size) {
-    const s = size || 2.5;
-    const gx = Math.round(x / 3) * 3;
-    const gy = Math.round(y / 3) * 3;
-    dots.push('<rect x="' + gx + '" y="' + gy + '" width="' + s + '" height="' + s + '" />');
-  }
-
-  [-1, 1].forEach(function (dir) {
-    const span = isCompact ? 105 : 240;
-    const step = isCompact ? 0.036 : 0.019;
-
-    for (let t = 0.04; t <= 1; t += step) {
-      const x = width / 2 + dir * t * span;
-      const wave = Math.sin(t * Math.PI * 3) * (isCompact ? 5.5 : 9.5);
-      addDot(x, cy + wave, 2.4);
-      if (t > 0.25 && t < 0.85) {
-        addDot(x, cy - wave * 0.65, 2);
-      }
-    }
-
-    const curlCenterX = width / 2 + dir * (span - 14);
-    for (let a = 0; a < Math.PI * 2.2; a += 0.3) {
-      const r = (isCompact ? 9.5 : 15) * (1 - a / (Math.PI * 2.5));
-      addDot(curlCenterX + dir * Math.cos(a) * r, cy + Math.sin(a) * r, 2.2);
-    }
-  });
-
-  addDot(width / 2 - 1.5, cy - 1.5, 3.8);
-
-  return (
-    '<svg class="flourish-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '">' +
-    '<g fill="#1d4ed8">' + dots.join('') + '</g>' +
-    '</svg>'
-  );
+  return wrap;
 }
 
-document.querySelectorAll('[data-flourish]').forEach(function (el) {
-  el.innerHTML = createFlourishSVG(el.dataset.flourish);
-});
-
-/* ==================== LOCALSTORAGE STATE ==================== */
-const STORAGE_KEYS = {
-  view: 'conrad_portfolio_view',
-  filter: 'conrad_portfolio_filter',
-  sort: 'conrad_portfolio_sort',
-  viewsCount: 'conrad_portfolio_work_views'
+const FLOURISH_PATTERNS = {
+  crown: [
+    "000000000000010000000000000",
+    "000000000000121000000000000",
+    "000000100001232100001000000",
+    "010001210012333210012100010",
+    "121112321123323321123211121",
+    "012223332233212332233322210",
+    "000112221122101221122211000"
+  ],
+  "scroll-wide": [
+    "00000000001210001210000000000",
+    "01000121012321012321012100010",
+    "12111232123332123332123211121",
+    "01000121012321012321012100010",
+    "00000000001210001210000000000"
+  ],
+  medallion: [
+    "00001210000",
+    "00012321000",
+    "00123332100",
+    "01233233210",
+    "12332123321",
+    "01233233210",
+    "00123332100",
+    "00012321000",
+    "00001210000"
+  ],
+  corner: [
+    "3332210",
+    "3221000",
+    "3210000",
+    "2100000",
+    "2000000",
+    "1000000",
+    "0000000"
+  ],
+  "rail-left": [
+    "010",
+    "121",
+    "010",
+    "000",
+    "020",
+    "000",
+    "010",
+    "131",
+    "010",
+    "000",
+    "020",
+    "000",
+    "010",
+    "121",
+    "010"
+  ],
+  "rail-right": [
+    "010",
+    "121",
+    "010",
+    "000",
+    "020",
+    "000",
+    "010",
+    "131",
+    "010",
+    "000",
+    "020",
+    "000",
+    "010",
+    "121",
+    "010"
+  ]
 };
 
-let currentView = localStorage.getItem(STORAGE_KEYS.view) || 'home';
-let currentFilter = localStorage.getItem(STORAGE_KEYS.filter) || 'all';
-let newestFirst = localStorage.getItem(STORAGE_KEYS.sort) !== 'oldest';
-let workViewCounts = {};
-
-try {
-  workViewCounts = JSON.parse(localStorage.getItem(STORAGE_KEYS.viewsCount)) || {};
-} catch (err) {
-  workViewCounts = {};
+function mountFlourishes() {
+  document.querySelectorAll("[data-flourish]").forEach((el) => {
+    const type = el.getAttribute("data-flourish");
+    const pattern = FLOURISH_PATTERNS[type];
+    if (!pattern) return;
+    const size = type === "corner" ? 3 : type.startsWith("rail") ? 3 : 4;
+    el.innerHTML = "";
+    el.appendChild(createPixelGrid(pattern, size));
+  });
 }
 
-function saveState() {
-  localStorage.setItem(STORAGE_KEYS.view, currentView);
-  localStorage.setItem(STORAGE_KEYS.filter, currentFilter);
-  localStorage.setItem(STORAGE_KEYS.sort, newestFirst ? 'newest' : 'oldest');
-  localStorage.setItem(STORAGE_KEYS.viewsCount, JSON.stringify(workViewCounts));
-}
+/* =========================================================
+   View Switcher (Work / About / Contact / Coding / Resume)
+   ========================================================= */
 
-/* ==================== VIEW SWITCHING (WORK / ABOUT / CONTACT / CODING / RESUME) ==================== */
-const pageViews = {
-  home: document.getElementById('view-home'),
-  about: document.getElementById('view-about'),
-  contact: document.getElementById('view-contact'),
-  coding: document.getElementById('view-coding'),
-  resume: document.getElementById('view-resume')
-};
+let currentView = "home";
 
-function switchView(targetView, scrollTarget) {
-  const safeTarget = pageViews[targetView] ? targetView : 'home';
-  currentView = safeTarget;
+function switchView(targetView, jumpSelector = null) {
+  const views = document.querySelectorAll(".page-view");
+  const targetEl = document.getElementById(`view-${targetView}`);
+  if (!targetEl) return;
 
-  Object.keys(pageViews).forEach(function (key) {
-    pageViews[key].classList.toggle('active', key === safeTarget);
+  views.forEach((v) => v.classList.remove("active"));
+  targetEl.classList.add("active");
+  currentView = targetView;
+
+  document.querySelectorAll(".nav-tab").forEach((tab) => {
+    tab.classList.toggle("active", tab.getAttribute("data-view-target") === targetView);
   });
 
-  document.querySelectorAll('.nav-tab').forEach(function (tab) {
-    tab.classList.toggle('active', tab.dataset.viewTarget === safeTarget);
-  });
-
-  saveState();
-  console.log('[Portfolio] Switched view to: ' + safeTarget);
-
-  if (scrollTarget) {
-    const el = document.querySelector(scrollTarget);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+  if (jumpSelector) {
+    const jumpEl = document.querySelector(jumpSelector);
+    if (jumpEl) {
+      jumpEl.scrollIntoView({ behavior: "smooth" });
+      return;
     }
-  } else {
-    window.scrollTo({ top: 0, behavior: 'auto' });
   }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-document.querySelectorAll('[data-view-target]').forEach(function (trigger) {
-  trigger.addEventListener('click', function (e) {
-    e.preventDefault();
-    switchView(trigger.dataset.viewTarget);
-  });
-});
+/* =========================================================
+   Gallery Rendering, Filtering, Sorting & Lightbox Modal
+   ========================================================= */
 
-document.querySelectorAll('[data-jump-home]').forEach(function (link) {
-  link.addEventListener('click', function (e) {
-    e.preventDefault();
-    switchView('home', link.dataset.jumpHome);
-  });
-});
-
-/* ==================== GALLERY RENDERING & MODAL ==================== */
-const galleryGrid = document.getElementById('gallery-grid');
-const filterButtons = document.querySelectorAll('.filter-btn');
-const sortToggle = document.getElementById('sort-toggle');
-const modal = document.getElementById('work-modal');
-const modalImg = document.getElementById('modal-img');
-const modalVariants = document.getElementById('modal-variants');
-const modalCategory = document.getElementById('modal-category');
-const modalDate = document.getElementById('modal-date');
-const modalTitle = document.getElementById('modal-title');
-const modalMedium = document.getElementById('modal-medium');
-const modalDesc = document.getElementById('modal-desc');
-
-let displayedWorks = [];
+let currentFilter = "all";
+let newestFirst = true;
 let activeWorkIndex = 0;
+let activeVariantIndex = 0;
 
-function updateControlLabels() {
-  filterButtons.forEach(function (btn) {
-    btn.classList.toggle('active', btn.dataset.filter === currentFilter);
-  });
+function getVisibleWorks() {
+  const filtered =
+    currentFilter === "all"
+      ? [...WORKS]
+      : WORKS.filter((w) => w.category === currentFilter);
 
-  sortToggle.innerHTML = newestFirst
-    ? 'Newest First (Nov 2026 &rarr; May 2024)'
-    : 'Oldest First (May 2024 &rarr; Nov 2026)';
+  filtered.sort((a, b) =>
+    newestFirst ? b.sortOrder - a.sortOrder : a.sortOrder - b.sortOrder
+  );
+
+  return filtered;
 }
 
 function renderGallery() {
-  updateControlLabels();
+  const grid = document.getElementById("gallery-grid");
+  if (!grid) return;
 
-  const base =
-    currentFilter === 'all'
-      ? WORKS.slice()
-      : WORKS.filter(function (item) {
-          return item.category === currentFilter;
-        });
+  const visible = getVisibleWorks();
+  grid.innerHTML = "";
 
-  displayedWorks = base.sort(function (a, b) {
-    return newestFirst ? b.sortKey - a.sortKey : a.sortKey - b.sortKey;
-  });
-
-  galleryGrid.innerHTML = '';
-
-  displayedWorks.forEach(function (work, index) {
-    const card = document.createElement('article');
-    card.className = 'work-card';
+  visible.forEach((work, idx) => {
+    const card = document.createElement("article");
+    card.className = "work-card";
     card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `Open ${work.title}`);
 
-    const views = workViewCounts[work.id] || 0;
-    const viewsBadge =
-      views > 0
-        ? '<span class="view-pill">' + views + ' ' + (views === 1 ? 'view' : 'views') + '</span>'
-        : '<span></span>';
-
-    const variantBadge =
+    const multiBadge =
       work.variants.length > 1
-        ? '<span class="variant-pill">' + work.variants.length + ' Views</span>'
-        : '<span></span>';
+        ? `<span class="variant-badge">${work.variants.length} ${
+            work.id === "orange-sunshine" ? "Colorways" : "Versions"
+          }</span>`
+        : "";
 
-    card.innerHTML =
-      '<div class="work-thumb">' +
-      '<img src="' + work.cover + '" alt="' + work.title + '" loading="lazy" />' +
-      '<div class="card-badges">' +
-      viewsBadge +
-      variantBadge +
-      '</div>' +
-      '</div>' +
-      '<div class="work-info">' +
-      '<h3 class="work-title">' + work.title + '</h3>' +
-      '<span class="work-meta-line">' + work.category + ' &middot; ' + work.date + '</span>' +
-      '</div>';
+    card.innerHTML = `
+      <div class="work-thumb">
+        <img src="${work.variants[0].src}" alt="${work.title}" loading="lazy" />
+        ${multiBadge}
+      </div>
+      <div class="work-info">
+        <div class="work-meta-top">
+          <span class="work-cat">${work.categoryLabel}</span>
+          <span class="work-date">${work.date}</span>
+        </div>
+        <h3 class="work-title">${work.title}</h3>
+        <p class="work-medium">${work.medium}</p>
+      </div>
+    `;
 
-    card.addEventListener('click', function () {
-      openModal(index);
-    });
-    card.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
+    card.addEventListener("click", () => openModal(idx, 0));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        openModal(index);
+        openModal(idx, 0);
       }
     });
 
-    galleryGrid.appendChild(card);
+    grid.appendChild(card);
   });
 }
 
-function openModal(index) {
-  activeWorkIndex = index;
-  const work = displayedWorks[activeWorkIndex];
-  if (!work) return;
+function openModal(workIndex, variantIndex = 0) {
+  const visible = getVisibleWorks();
+  if (!visible.length) return;
 
-  workViewCounts[work.id] = (workViewCounts[work.id] || 0) + 1;
-  saveState();
-  renderGallery();
-  console.log('[Portfolio] Opened "' + work.title + '" (views: ' + workViewCounts[work.id] + ')');
+  activeWorkIndex = (workIndex + visible.length) % visible.length;
+  activeVariantIndex = variantIndex;
+  const work = visible[activeWorkIndex];
 
-  modalCategory.textContent = work.category;
-  modalDate.textContent = work.date;
-  modalTitle.textContent = work.title;
-  modalMedium.textContent = work.medium;
-  modalDesc.textContent = work.description;
+  const modal = document.getElementById("work-modal");
+  const img = document.getElementById("modal-img");
+  const variantsWrap = document.getElementById("modal-variants");
 
-  modalImg.src = work.variants[0].src;
-  modalImg.alt = work.title;
+  document.getElementById("modal-category").textContent = work.categoryLabel;
+  document.getElementById("modal-date").textContent = work.date;
+  document.getElementById("modal-title").textContent = work.title;
+  document.getElementById("modal-medium").textContent = work.medium;
+  document.getElementById("modal-desc").textContent = work.description;
 
-  modalVariants.innerHTML = '';
+  const chosen = work.variants[activeVariantIndex] || work.variants[0];
+  img.src = chosen.src;
+  img.alt = `${work.title} — ${chosen.label}`;
+
+  variantsWrap.innerHTML = "";
   if (work.variants.length > 1) {
-    work.variants.forEach(function (variant, vIdx) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'variant-btn' + (vIdx === 0 ? ' active' : '');
-      btn.textContent = variant.label;
-      btn.addEventListener('click', function () {
-        document.querySelectorAll('.variant-btn').forEach(function (b) {
-          b.classList.remove('active');
-        });
-        btn.classList.add('active');
-        modalImg.src = variant.src;
-        modalImg.alt = work.title + ' (' + variant.label + ')';
+    work.variants.forEach((v, vIdx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `variant-pill${vIdx === activeVariantIndex ? " active" : ""}`;
+      btn.textContent = v.label;
+      btn.addEventListener("click", () => {
+        activeVariantIndex = vIdx;
+        img.src = v.src;
+        img.alt = `${work.title} — ${v.label}`;
+        variantsWrap
+          .querySelectorAll(".variant-pill")
+          .forEach((b, i) => b.classList.toggle("active", i === vIdx));
       });
-      modalVariants.appendChild(btn);
+      variantsWrap.appendChild(btn);
     });
   }
 
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
 }
 
 function closeModal() {
-  modal.classList.remove('open');
-  modal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
+  const modal = document.getElementById("work-modal");
+  if (!modal) return;
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
 }
 
-filterButtons.forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    currentFilter = btn.dataset.filter;
-    saveState();
-    console.log('[Portfolio] Filtered gallery by: ' + currentFilter);
-    renderGallery();
-  });
-});
+/* =========================================================
+   Initialize Controls & Event Listeners
+   ========================================================= */
 
-sortToggle.addEventListener('click', function () {
-  newestFirst = !newestFirst;
-  saveState();
-  console.log('[Portfolio] Sorted gallery: ' + (newestFirst ? 'Newest First' : 'Oldest First'));
+document.addEventListener("DOMContentLoaded", () => {
+  mountFlourishes();
   renderGallery();
-});
 
-document.querySelectorAll('[data-close-modal]').forEach(function (el) {
-  el.addEventListener('click', closeModal);
-});
+  // View navigation buttons
+  document.querySelectorAll("[data-view-target]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const target = btn.getAttribute("data-view-target");
+      if (btn.tagName === "A") e.preventDefault();
+      switchView(target);
+    });
+  });
 
-document.getElementById('modal-about-jump').addEventListener('click', function () {
-  closeModal();
-  switchView('about');
-});
+  // Gallery anchor jump from top nav
+  document.querySelectorAll("[data-jump-home]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const jump = link.getAttribute("data-jump-home");
+      switchView("home", jump);
+    });
+  });
 
-document.getElementById('prev-work').addEventListener('click', function () {
-  const prevIdx = (activeWorkIndex - 1 + displayedWorks.length) % displayedWorks.length;
-  openModal(prevIdx);
-});
+  // Filter buttons
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentFilter = btn.getAttribute("data-filter");
+      document
+        .querySelectorAll(".filter-btn")
+        .forEach((b) => b.classList.toggle("active", b === btn));
+      renderGallery();
+    });
+  });
 
-document.getElementById('next-work').addEventListener('click', function () {
-  const nextIdx = (activeWorkIndex + 1) % displayedWorks.length;
-  openModal(nextIdx);
-});
-
-document.addEventListener('keydown', function (e) {
-  if (!modal.classList.contains('open')) return;
-  if (e.key === 'Escape') closeModal();
-  if (e.key === 'ArrowLeft') {
-    const prevIdx = (activeWorkIndex - 1 + displayedWorks.length) % displayedWorks.length;
-    openModal(prevIdx);
+  // Sort toggle
+  const sortBtn = document.getElementById("sort-toggle");
+  if (sortBtn) {
+    sortBtn.addEventListener("click", () => {
+      newestFirst = !newestFirst;
+      sortBtn.textContent = newestFirst
+        ? "Newest First (Nov 2026 → May 2024)"
+        : "Oldest First (May 2024 → Nov 2026)";
+      renderGallery();
+    });
   }
-  if (e.key === 'ArrowRight') {
-    const nextIdx = (activeWorkIndex + 1) % displayedWorks.length;
-    openModal(nextIdx);
-  }
-});
 
-/* ==================== INITIALIZE ==================== */
-renderGallery();
-switchView(currentView);
+  // Modal close & navigation
+  document.querySelectorAll("[data-close-modal]").forEach((el) => {
+    el.addEventListener("click", closeModal);
+  });
+
+  const prevBtn = document.getElementById("prev-work");
+  const nextBtn = document.getElementById("next-work");
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => openModal(activeWorkIndex - 1, 0));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => openModal(activeWorkIndex + 1, 0));
+  }
+
+  const aboutJump = document.getElementById("modal-about-jump");
+  if (aboutJump) {
+    aboutJump.addEventListener("click", () => {
+      closeModal();
+      switchView("about");
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    const modal = document.getElementById("work-modal");
+    if (!modal || !modal.classList.contains("open")) return;
+    if (e.key === "Escape") closeModal();
+    if (e.key === "ArrowLeft") openModal(activeWorkIndex - 1, 0);
+    if (e.key === "ArrowRight") openModal(activeWorkIndex + 1, 0);
+  });
+
+  switchView(currentView);
+});
