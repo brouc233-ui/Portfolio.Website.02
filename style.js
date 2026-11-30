@@ -22,7 +22,7 @@ const WORKS = [
     variants: [
       { label: 'Primary Mark', src: 'codergirl.jpeg' },
       { label: 'Black on White', src: 'c0dergirl.white.png' },
-      { label: 'White on Black', src: 'c0dergirl.black.jpeg' }
+      { label: 'Pure Black', src: 'c0dergirl.black.jpeg' }
     ],
     description:
       "Logo design for C0DER GIRL Magazine, created to establish the publication's visual direction across editorial and digital formats, including clean black-on-white and inverted black-background lockups. Started by my fellow Parsons student Nanda Silva, the magazine is an ongoing collaboration where I contribute design work and publish my own pieces."
@@ -56,6 +56,7 @@ const WORKS = [
       { label: 'Blue', src: 'osun.blue.jpeg' },
       { label: 'Magenta', src: 'osun.magenta.jpeg' },
       { label: 'Purple', src: 'osun.pruple.jpeg' }
+      { label: 'Original', src: 'osun.white.jpeg' }
     ],
     description:
       "Five-variant album cover series for MLNW's (Make Love Not War) second EP, Orange Sunshine, the follow-up to inurdreams. Drawing from the tracks' darkwave, psychedelic, and digital metal influences, the covers feature a bright orange sun built out of code floating in a glowing sunset haze, alongside inverted blue, magenta, pink, and purple colorways."
