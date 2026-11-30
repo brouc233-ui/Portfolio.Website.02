@@ -907,3 +907,6 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+switchView(currentView);
+});
