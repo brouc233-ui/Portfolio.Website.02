@@ -1,5 +1,17 @@
 const WORKS = [
   {
+    id: 'mlnw-logo',
+    title: 'MLNW Band Logo',
+    category: 'design',
+    sortKey: 202612,
+    date: 'November 2026',
+    medium: 'Band Identity & Mark Design',
+    cover: 'MLNW.Logo.png',
+    variants: [{ label: 'Primary Logo', src: 'MLNW.Logo.png' }],
+    description:
+      'Band logo designed for MLNW (Make Love Not War) in a stark black-and-blue palette. The mark centers on a Buddha head marked with "MLNW" across the forehead and framed by swirling psychedelic smoke, flanked above and below by peace symbols formed out of snapped AK-47 rifles.'
+  },
+  {
     id: 'codergirl',
     title: 'C0DER GIRL Magazine Logo',
     category: 'design',
@@ -14,18 +26,6 @@ const WORKS = [
     ],
     description:
       "Logo design for C0DER GIRL Magazine, created to establish the publication's visual direction across editorial and digital formats, including clean black-on-white and inverted black-background lockups. Started by my fellow Parsons student Nanda Silva, the magazine is an ongoing collaboration where I contribute design work and publish my own pieces."
-  },
-  {
-    id: 'mlnw-logo',
-    title: 'MLNW Band Logo',
-    category: 'design',
-    sortKey: 202611,
-    date: 'November 2026',
-    medium: 'Band Identity & Mark Design',
-    cover: 'MLNW.Logo.png',
-    variants: [{ label: 'Primary Logo', src: 'MLNW.Logo.png' }],
-    description:
-      'Band logo designed for MLNW (Make Love Not War) in a stark black-and-blue palette. The mark centers on a Buddha head marked with "MLNW" across the forehead and framed by swirling psychedelic smoke, flanked above and below by peace symbols formed out of snapped AK-47 rifles.'
   },
   {
     id: 'soma',
