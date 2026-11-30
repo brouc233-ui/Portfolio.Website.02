@@ -51,7 +51,7 @@ button {
 }
 
 /* =========================================================
-   Decorative Pixel Rails & Flourish Containers
+   Dot-Matrix Filigree Flourishes & Layered Monochrome Echoes
    ========================================================= */
 
 .side-rail {
@@ -60,15 +60,14 @@ button {
   transform: translateY(-50%);
   z-index: 5;
   pointer-events: none;
-  opacity: 0.88;
 }
 
 .side-rail.left {
-  left: 14px;
+  left: 16px;
 }
 
 .side-rail.right {
-  right: 14px;
+  right: 16px;
 }
 
 .flourish-wide,
@@ -92,11 +91,48 @@ button {
   margin: 16px 0;
 }
 
-.pixel-art {
-  filter: drop-shadow(0 0 6px var(--turquoise-soft));
+.flourish-stack {
+  position: relative;
+  display: inline-block;
 }
 
-@media (max-width: 1260px) {
+.flourish-layer {
+  display: inline-grid;
+  pointer-events: none;
+}
+
+.flourish-layer.base {
+  position: relative;
+  z-index: 2;
+}
+
+.flourish-layer.echo-light,
+.flourish-layer.echo-turq {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* Vertical side rails: offset left and right */
+.flourish-stack.is-vertical .flourish-layer.echo-light {
+  transform: translate(-5px, -2px);
+}
+
+.flourish-stack.is-vertical .flourish-layer.echo-turq {
+  transform: translate(5px, 2px);
+}
+
+/* Horizontal cross bars & medallions: nearly stacked, slight top/bottom offset */
+.flourish-stack.is-horizontal .flourish-layer.echo-light {
+  transform: translate(-1px, -3px);
+}
+
+.flourish-stack.is-horizontal .flourish-layer.echo-turq {
+  transform: translate(1px, 3px);
+}
+
+@media (max-width: 1280px) {
   .side-rail {
     display: none;
   }
