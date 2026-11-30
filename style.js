@@ -1,592 +1,909 @@
 /* =========================================================
-   Conrad Brousseau — Portfolio Archive & Pixel Flourishes
+   Conrad Brousseau — Minimal White & Three-Tone Blue System
    ========================================================= */
 
-const WORKS = [
-  {
-    id: "mlnw-logo",
-    title: "MLNW Logo",
-    category: "design",
-    categoryLabel: "Design",
-    date: "November 2026",
-    sortOrder: 16,
-    medium: "Logo & Brand Identity · Vector Design",
-    description:
-      "Geometric monogram and identity mark designed for MLNW. Built around crisp linear geometry, balanced negative space, and modular letterforms that scale cleanly across digital platforms, print collateral, and apparel.",
-    variants: [
-      { label: "Primary Mark", src: "MLNW.Logo.png" }
-    ]
-  },
-  {
-    id: "orange-sunshine",
-    title: "Orange Sunshine (5 Colorways)",
-    category: "design",
-    categoryLabel: "Design",
-    date: "October 2026",
-    sortOrder: 15,
-    medium: "Brand Identity & Apparel Graphic Series · Illustrator",
-    description:
-      "Multi-colorway graphic series exploring warmth, retro typography, and high-contrast color blocking across five editions: Pink, Orange, Light Blue, Dark Blue, and White.",
-    variants: [
-      { label: "Pink", src: "osun.pink.jpeg" },
-      { label: "Orange", src: "osun.orange.jpeg" },
-      { label: "Light Blue", src: "osun.lightblue.jpeg" },
-      { label: "Dark Blue", src: "osun.darkblue.jpeg" },
-      { label: "White", src: "osun.white.jpeg" }
-    ]
-  },
-  {
-    id: "c0dergirl",
-    title: "c0dergirl (3 Editions)",
-    category: "design",
-    categoryLabel: "Design",
-    date: "September 2026",
-    sortOrder: 14,
-    medium: "Typography & Digital Identity Series",
-    description:
-      "Y2K-inspired digital graphic series blending terminal culture, leetspeak typography, and stark monochromatic contrast across three variants: Black on White, Pure Black, and Full Color.",
-    variants: [
-      { label: "Black on White", src: "c0dergirl.white.png" },
-      { label: "Pure Black", src: "c0dergirl.black.jpeg" },
-      { label: "Full Color", src: "codergirl.jpeg" }
-    ]
-  },
-  {
-    id: "somablue",
-    title: "Somablue",
-    category: "design",
-    categoryLabel: "Design",
-    date: "July 2026",
-    sortOrder: 13,
-    medium: "Visual Identity & Graphic Design",
-    description:
-      "Atmospheric graphic composition centered around deep cobalt and oceanic blue tones, pairing fluid visual rhythm with restrained typographic structure.",
-    variants: [
-      { label: "Primary", src: "somablue.jpeg" }
-    ]
-  },
-  {
-    id: "cream",
-    title: "Cream",
-    category: "design",
-    categoryLabel: "Design",
-    date: "May 2026",
-    sortOrder: 12,
-    medium: "Graphic Design & Typography",
-    description:
-      "Minimalist editorial and brand study emphasizing warm tonal balance, clean grid hierarchy, and tactile print sensibility.",
-    variants: [
-      { label: "Primary", src: "cream.jpg" }
-    ]
-  },
-  {
-    id: "internet-map",
-    title: "Internet Map",
-    category: "design",
-    categoryLabel: "Design",
-    date: "March 2026",
-    sortOrder: 11,
-    medium: "Information Design & Cartography · Digital",
-    description:
-      "Speculative cartography visualizing digital networks, hyperlinked spaces, and online subcultures as an interconnected geographic terrain.",
-    variants: [
-      { label: "Full Map", src: "internetmap.jpg" }
-    ]
-  },
-  {
-    id: "pybay-2025",
-    title: "PyBay 2025 Conference Graphics",
-    category: "design",
-    categoryLabel: "Design",
-    date: "January 2026",
-    sortOrder: 10,
-    medium: "Event Branding, Merch & Social Media System",
-    description:
-      "Official promotional graphics, merchandise artwork, and social media visual assets produced for PyBay, the San Francisco Bay Area Python conference.",
-    variants: [
-      { label: "Main Poster", src: "pybay2025.1.JPG" },
-      { label: "Promo Graphic", src: "pybay2025.2.JPG" }
-    ]
-  },
-  {
-    id: "in-ur-dreams",
-    title: "In Ur Dreams",
-    category: "artwork",
-    categoryLabel: "Artwork",
-    date: "November 2025",
-    sortOrder: 9,
-    medium: "Digital Illustration",
-    description:
-      "Surreal figurative illustration exploring dream logic, saturated color relationships, and expressive character silhouettes.",
-    variants: [
-      { label: "Artwork", src: "inurdreams.png" }
-    ]
-  },
-  {
-    id: "monuments-of-worship",
-    title: "Monuments of Worship",
-    category: "artwork",
-    categoryLabel: "Artwork",
-    date: "September 2025",
-    sortOrder: 8,
-    medium: "Architectural & Conceptual Drawing",
-    description:
-      "Large-scale architectural study examining monumental form, sacred geometry, and dramatic light across towering structural elevations.",
-    variants: [
-      { label: "Artwork", src: "monumentsofworship.JPG" }
-    ]
-  },
-  {
-    id: "escapism",
-    title: "Escapism",
-    category: "artwork",
-    categoryLabel: "Artwork",
-    date: "July 2025",
-    sortOrder: 7,
-    medium: "Mixed Media & Illustration",
-    description:
-      "Narrative illustration investigating solitude, imagination, and psychological retreat through layered perspective and atmospheric shading.",
-    variants: [
-      { label: "Artwork", src: "escapism.JPG" }
-    ]
-  },
-  {
-    id: "got-a-light",
-    title: "Got a Light?",
-    category: "artwork",
-    categoryLabel: "Artwork",
-    date: "May 2025",
-    sortOrder: 6,
-    medium: "Portraiture & Chiaroscuro Study",
-    description:
-      "High-contrast portrait study focused on dramatic point-source illumination, shadow modeling, and intimate facial expression.",
-    variants: [
-      { label: "Artwork", src: "gotalight.JPG" }
-    ]
-  },
-  {
-    id: "cathedral",
-    title: "Cathedral",
-    category: "artwork",
-    categoryLabel: "Artwork",
-    date: "March 2025",
-    sortOrder: 5,
-    medium: "Architectural Drawing",
-    description:
-      "Detailed architectural rendering capturing Gothic verticality, ribbed vaulting, and intricate facade stonework through disciplined linework.",
-    variants: [
-      { label: "Artwork", src: "cathedral.jpeg" }
-    ]
-  },
-  {
-    id: "sunset-boulevard",
-    title: "Sunset Boulevard",
-    category: "artwork",
-    categoryLabel: "Artwork",
-    date: "January 2025",
-    sortOrder: 4,
-    medium: "Landscape & Urban Illustration",
-    description:
-      "Golden-hour study of Los Angeles streetscapes, palm silhouettes, and warm horizon gradients created during pre-college studies in Southern California.",
-    variants: [
-      { label: "Artwork", src: "sunsetblvd.jpg" }
-    ]
-  },
-  {
-    id: "the-pier",
-    title: "The Pier",
-    category: "artwork",
-    categoryLabel: "Artwork",
-    date: "October 2024",
-    sortOrder: 3,
-    medium: "Coastal Landscape Drawing",
-    description:
-      "Observational coastal study capturing timber pilings, ocean reflections, and receding linear perspective along the California shoreline.",
-    variants: [
-      { label: "Artwork", src: "thepier.jpeg" }
-    ]
-  },
-  {
-    id: "stella-bella",
-    title: "Stella Bella",
-    category: "design",
-    categoryLabel: "Design",
-    date: "July 2024",
-    sortOrder: 2,
-    medium: "Brand Identity & Illustration",
-    description:
-      "Playful custom lettering and character-driven identity mark designed with expressive curves and boutique packaging appeal.",
-    variants: [
-      { label: "Primary", src: "stellabella.jpeg" }
-    ]
-  },
-  {
-    id: "the-beach-club",
-    title: "The Beach Club",
-    category: "design",
-    categoryLabel: "Design",
-    date: "May 2024",
-    sortOrder: 1,
-    medium: "Logo & Hospitality Identity",
-    description:
-      "Classic coastal emblem and visual identity pairing crisp editorial typography with timeless seaside leisure motifs.",
-    variants: [
-      { label: "Primary", src: "thebeachclub.jpeg" }
-    ]
-  }
-];
-
-/* =========================================================
-   Three-Tone Blue Pixel Flourish Generator
-   ========================================================= */
-
-function createPixelGrid(pattern, pxSize = 4) {
-  const palette = {
-    "1": "#7ab8ff",
-    "2": "#1d6fe8",
-    "3": "#0b2e6b"
-  };
-
-  const rows = pattern.length;
-  const cols = pattern[0].length;
-  const wrap = document.createElement("span");
-  wrap.className = "pixel-art";
-  wrap.style.display = "inline-grid";
-  wrap.style.gridTemplateColumns = `repeat(${cols}, ${pxSize}px)`;
-  wrap.style.gridTemplateRows = `repeat(${rows}, ${pxSize}px)`;
-  wrap.style.gap = "1px";
-
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const ch = pattern[r][c];
-      const cell = document.createElement("span");
-      cell.style.width = `${pxSize}px`;
-      cell.style.height = `${pxSize}px`;
-      if (palette[ch]) {
-        cell.style.backgroundColor = palette[ch];
-      }
-      wrap.appendChild(cell);
-    }
-  }
-  return wrap;
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-tint: #f7faff;
+  --ink: #0f172a;
+  --ink-muted: #526077;
+  --blue-light: #7ab8ff;
+  --blue-mid: #1d6fe8;
+  --blue-dark: #0b2e6b;
+  --line: #dbe7fb;
+  --line-strong: #9cc4ff;
+  --max-w: 1120px;
 }
 
-const FLOURISH_PATTERNS = {
-  crown: [
-    "000000000000010000000000000",
-    "000000000000121000000000000",
-    "000000100001232100001000000",
-    "010001210012333210012100010",
-    "121112321123323321123211121",
-    "012223332233212332233322210",
-    "000112221122101221122211000"
-  ],
-  "scroll-wide": [
-    "00000000001210001210000000000",
-    "01000121012321012321012100010",
-    "12111232123332123332123211121",
-    "01000121012321012321012100010",
-    "00000000001210001210000000000"
-  ],
-  medallion: [
-    "00001210000",
-    "00012321000",
-    "00123332100",
-    "01233233210",
-    "12332123321",
-    "01233233210",
-    "00123332100",
-    "00012321000",
-    "00001210000"
-  ],
-  corner: [
-    "3332210",
-    "3221000",
-    "3210000",
-    "2100000",
-    "2000000",
-    "1000000",
-    "0000000"
-  ],
-  "rail-left": [
-    "010",
-    "121",
-    "010",
-    "000",
-    "020",
-    "000",
-    "010",
-    "131",
-    "010",
-    "000",
-    "020",
-    "000",
-    "010",
-    "121",
-    "010"
-  ],
-  "rail-right": [
-    "010",
-    "121",
-    "010",
-    "000",
-    "020",
-    "000",
-    "010",
-    "131",
-    "010",
-    "000",
-    "020",
-    "000",
-    "010",
-    "121",
-    "010"
-  ]
-};
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-function mountFlourishes() {
-  document.querySelectorAll("[data-flourish]").forEach((el) => {
-    const type = el.getAttribute("data-flourish");
-    const pattern = FLOURISH_PATTERNS[type];
-    if (!pattern) return;
-    const size = type === "corner" ? 3 : type.startsWith("rail") ? 3 : 4;
-    el.innerHTML = "";
-    el.appendChild(createPixelGrid(pattern, size));
-  });
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 300;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
 }
 
 /* =========================================================
-   View Switcher (Work / About / Contact / Coding / Resume)
+   Decorative Pixel Rails & Flourish Containers
    ========================================================= */
 
-let currentView = "home";
+.side-rail {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.7;
+}
 
-function switchView(targetView, jumpSelector = null) {
-  const views = document.querySelectorAll(".page-view");
-  const targetEl = document.getElementById(`view-${targetView}`);
-  if (!targetEl) return;
+.side-rail.left {
+  left: 16px;
+}
 
-  views.forEach((v) => v.classList.remove("active"));
-  targetEl.classList.add("active");
-  currentView = targetView;
+.side-rail.right {
+  right: 16px;
+}
 
-  document.querySelectorAll(".nav-tab").forEach((tab) => {
-    tab.classList.toggle("active", tab.getAttribute("data-view-target") === targetView);
-  });
+.flourish-wide,
+.flourish-divider,
+.flourish-modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-  if (jumpSelector) {
-    const jumpEl = document.querySelector(jumpSelector);
-    if (jumpEl) {
-      jumpEl.scrollIntoView({ behavior: "smooth" });
-      return;
-    }
+.flourish-wide {
+  margin: 18px 0;
+}
+
+.flourish-divider {
+  margin-top: 16px;
+}
+
+.flourish-modal {
+  justify-content: flex-start;
+  margin: 16px 0;
+}
+
+@media (max-width: 1260px) {
+  .side-rail {
+    display: none;
   }
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 /* =========================================================
-   Gallery Rendering, Filtering, Sorting & Lightbox Modal
+   Top Header & Navigation
    ========================================================= */
 
-let currentFilter = "all";
-let newestFirst = true;
-let activeWorkIndex = 0;
-let activeVariantIndex = 0;
-
-function getVisibleWorks() {
-  const filtered =
-    currentFilter === "all"
-      ? [...WORKS]
-      : WORKS.filter((w) => w.category === currentFilter);
-
-  filtered.sort((a, b) =>
-    newestFirst ? b.sortOrder - a.sortOrder : a.sortOrder - b.sortOrder
-  );
-
-  return filtered;
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
 }
 
-function renderGallery() {
-  const grid = document.getElementById("gallery-grid");
-  if (!grid) return;
-
-  const visible = getVisibleWorks();
-  grid.innerHTML = "";
-
-  visible.forEach((work, idx) => {
-    const card = document.createElement("article");
-    card.className = "work-card";
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
-    card.setAttribute("aria-label", `Open ${work.title}`);
-
-    const multiBadge =
-      work.variants.length > 1
-        ? `<span class="variant-badge">${work.variants.length} ${
-            work.id === "orange-sunshine" ? "Colorways" : "Versions"
-          }</span>`
-        : "";
-
-    card.innerHTML = `
-      <div class="work-thumb">
-        <img src="${work.variants[0].src}" alt="${work.title}" loading="lazy" />
-        ${multiBadge}
-      </div>
-      <div class="work-info">
-        <div class="work-meta-top">
-          <span class="work-cat">${work.categoryLabel}</span>
-          <span class="work-date">${work.date}</span>
-        </div>
-        <h3 class="work-title">${work.title}</h3>
-        <p class="work-medium">${work.medium}</p>
-      </div>
-    `;
-
-    card.addEventListener("click", () => openModal(idx, 0));
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openModal(idx, 0);
-      }
-    });
-
-    grid.appendChild(card);
-  });
+.header-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
-function openModal(workIndex, variantIndex = 0) {
-  const visible = getVisibleWorks();
-  if (!visible.length) return;
-
-  activeWorkIndex = (workIndex + visible.length) % visible.length;
-  activeVariantIndex = variantIndex;
-  const work = visible[activeWorkIndex];
-
-  const modal = document.getElementById("work-modal");
-  const img = document.getElementById("modal-img");
-  const variantsWrap = document.getElementById("modal-variants");
-
-  document.getElementById("modal-category").textContent = work.categoryLabel;
-  document.getElementById("modal-date").textContent = work.date;
-  document.getElementById("modal-title").textContent = work.title;
-  document.getElementById("modal-medium").textContent = work.medium;
-  document.getElementById("modal-desc").textContent = work.description;
-
-  const chosen = work.variants[activeVariantIndex] || work.variants[0];
-  img.src = chosen.src;
-  img.alt = `${work.title} — ${chosen.label}`;
-
-  variantsWrap.innerHTML = "";
-  if (work.variants.length > 1) {
-    work.variants.forEach((v, vIdx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `variant-pill${vIdx === activeVariantIndex ? " active" : ""}`;
-      btn.textContent = v.label;
-      btn.addEventListener("click", () => {
-        activeVariantIndex = vIdx;
-        img.src = v.src;
-        img.alt = `${work.title} — ${v.label}`;
-        variantsWrap
-          .querySelectorAll(".variant-pill")
-          .forEach((b, i) => b.classList.toggle("active", i === vIdx));
-      });
-      variantsWrap.appendChild(btn);
-    });
-  }
-
-  modal.classList.add("open");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
+.brand-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
 }
 
-function closeModal() {
-  const modal = document.getElementById("work-modal");
-  if (!modal) return;
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
+.brand-name {
+  font-weight: 400;
+  color: var(--blue-dark);
+  letter-spacing: -0.01em;
+}
+
+.brand-sep {
+  color: var(--blue-light);
+}
+
+.brand-tag {
+  color: var(--ink-muted);
+  font-weight: 300;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-tab,
+.nav-jump {
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--ink-muted);
+  padding: 6px 2px;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.nav-tab:hover,
+.nav-jump:hover {
+  color: var(--blue-mid);
+}
+
+.nav-tab.active {
+  color: var(--blue-dark);
+  font-weight: 400;
+  border-bottom-color: var(--blue-mid);
 }
 
 /* =========================================================
-   Initialize Controls & Event Listeners
+   View Switching
    ========================================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
-  mountFlourishes();
-  renderGallery();
+.page-view {
+  display: none;
+}
 
-  // View navigation buttons
-  document.querySelectorAll("[data-view-target]").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      const target = btn.getAttribute("data-view-target");
-      if (btn.tagName === "A") e.preventDefault();
-      switchView(target);
-    });
-  });
+.page-view.active {
+  display: block;
+}
 
-  // Gallery anchor jump from top nav
-  document.querySelectorAll("[data-jump-home]").forEach((link) => {
-    link.addEventListener("click", (e) => {
-      e.preventDefault();
-      const jump = link.getAttribute("data-jump-home");
-      switchView("home", jump);
-    });
-  });
+/* =========================================================
+   Hero Section
+   ========================================================= */
 
-  // Filter buttons
-  document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentFilter = btn.getAttribute("data-filter");
-      document
-        .querySelectorAll(".filter-btn")
-        .forEach((b) => b.classList.toggle("active", b === btn));
-      renderGallery();
-    });
-  });
+.title-hero {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 64px 28px 54px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
 
-  // Sort toggle
-  const sortBtn = document.getElementById("sort-toggle");
-  if (sortBtn) {
-    sortBtn.addEventListener("click", () => {
-      newestFirst = !newestFirst;
-      sortBtn.textContent = newestFirst
-        ? "Newest First (Nov 2026 → May 2024)"
-        : "Oldest First (May 2024 → Nov 2026)";
-      renderGallery();
-    });
+.title-center {
+  max-width: 720px;
+  margin: 24px auto;
+}
+
+.location-tag {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue-mid);
+  margin-bottom: 14px;
+}
+
+.main-title {
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  font-weight: 200;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: var(--blue-dark);
+}
+
+.blue-bar {
+  width: 56px;
+  height: 1.5px;
+  background: var(--blue-mid);
+  margin: 22px auto;
+}
+
+.discipline-line {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--ink-muted);
+  max-width: 620px;
+  margin: 0 auto 30px;
+}
+
+.title-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-blue,
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  border: 1px solid var(--blue-mid);
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-blue {
+  background: var(--blue-mid);
+  color: #ffffff;
+}
+
+.btn-blue:hover {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+
+.btn-white {
+  background: #ffffff;
+  color: var(--blue-mid);
+}
+
+.btn-white:hover {
+  background: var(--surface-tint);
+  color: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+
+/* =========================================================
+   Shared Section Layout
+   ========================================================= */
+
+.section {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 58px 28px 80px;
+}
+
+.subpage-section {
+  padding-top: 38px;
+}
+
+.subpage-top {
+  margin-bottom: 28px;
+}
+
+.back-btn {
+  background: none;
+  border: 1px solid var(--line-strong);
+  color: var(--blue-mid);
+  padding: 8px 16px;
+  font-size: 0.86rem;
+  transition: all 0.18s ease;
+}
+
+.back-btn:hover {
+  background: var(--surface-tint);
+  color: var(--blue-dark);
+  border-color: var(--blue-mid);
+}
+
+.section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 38px;
+}
+
+.section-head h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  font-weight: 200;
+  letter-spacing: -0.02em;
+  color: var(--blue-dark);
+  margin-bottom: 8px;
+}
+
+.section-sub {
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   Gallery Controls & Grid
+   ========================================================= */
+
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn,
+.sort-btn {
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  color: var(--blue-mid);
+  padding: 9px 16px;
+  font-size: 0.86rem;
+  font-weight: 400;
+  transition: all 0.18s ease;
+}
+
+.filter-btn:hover,
+.sort-btn:hover {
+  background: var(--surface-tint);
+  color: var(--blue-dark);
+  border-color: var(--blue-mid);
+}
+
+.filter-btn.active {
+  background: var(--blue-mid);
+  color: #ffffff;
+  border-color: var(--blue-mid);
+}
+
+.gallery-note {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  margin-bottom: 26px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.work-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.work-card:hover {
+  border-color: var(--blue-mid);
+  transform: translateY(-2px);
+}
+
+.work-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-tint);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.work-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.work-card:hover .work-thumb img {
+  transform: scale(1.025);
+}
+
+.variant-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--blue-mid);
+  color: var(--blue-dark);
+  font-size: 0.72rem;
+  font-weight: 400;
+  padding: 3px 8px;
+}
+
+.work-info {
+  padding: 16px 18px 18px;
+}
+
+.work-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+  margin-bottom: 6px;
+}
+
+.work-cat {
+  color: var(--blue-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+}
+
+.work-date {
+  color: var(--ink-muted);
+}
+
+.work-title {
+  font-size: 1.12rem;
+  font-weight: 400;
+  color: var(--blue-dark);
+  margin-bottom: 4px;
+}
+
+.work-medium {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   About & Contact Subpages
+   ========================================================= */
+
+.about-body {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.about-lead {
+  font-size: 1.16rem;
+  font-weight: 300;
+  color: var(--blue-dark);
+  margin-bottom: 18px;
+  line-height: 1.72;
+}
+
+.about-text {
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin-bottom: 30px;
+  line-height: 1.75;
+}
+
+.about-body .title-links {
+  justify-content: flex-start;
+}
+
+.contact-box {
+  border-top: 1px solid var(--line);
+}
+
+.contact-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.18s ease;
+}
+
+.contact-line:hover {
+  background: var(--surface-tint);
+}
+
+.contact-label {
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.contact-value {
+  font-size: 1rem;
+  color: var(--blue-mid);
+  font-weight: 400;
+}
+
+/* =========================================================
+   Coding Projects Subpage
+   ========================================================= */
+
+.coding-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.coding-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.coding-item:hover {
+  border-color: var(--blue-mid);
+  transform: translateY(-2px);
+}
+
+.coding-corner {
+  position: absolute;
+  pointer-events: none;
+}
+
+.coding-corner.tl {
+  top: 8px;
+  left: 8px;
+}
+
+.coding-corner.br {
+  bottom: 8px;
+  right: 8px;
+  transform: rotate(180deg);
+}
+
+.coding-tag {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--blue-mid);
+  margin-bottom: 8px;
+}
+
+.coding-item h3 {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--blue-dark);
+  margin-bottom: 10px;
+}
+
+.coding-item p {
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.coding-link {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--blue-mid);
+}
+
+/* =========================================================
+   Resume Subpage
+   ========================================================= */
+
+.resume-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 44px;
+}
+
+.resume-cat {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--blue-mid);
+  font-weight: 400;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.resume-cat.spaced {
+  margin-top: 34px;
+}
+
+.resume-entry {
+  margin-bottom: 22px;
+}
+
+.resume-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 3px;
+}
+
+.resume-row-top h4 {
+  font-size: 1.02rem;
+  font-weight: 400;
+  color: var(--blue-dark);
+}
+
+.resume-date {
+  font-size: 0.82rem;
+  color: var(--blue-mid);
+  white-space: nowrap;
+}
+
+.resume-place {
+  font-size: 0.88rem;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.resume-note {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.resume-bullets {
+  padding-left: 18px;
+  margin-top: 6px;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.resume-bullets li {
+  margin-bottom: 5px;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-list span {
+  border: 1px solid var(--line-strong);
+  background: var(--surface-tint);
+  color: var(--blue-dark);
+  font-size: 0.82rem;
+  padding: 5px 11px;
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 34px 28px 46px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 0.86rem;
+}
+
+/* =========================================================
+   Lightbox Modal
+   ========================================================= */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 46, 107, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.modal-panel {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  border: 1px solid var(--blue-mid);
+  width: 100%;
+  max-width: 1040px;
+  max-height: 90vh;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  overflow: hidden;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  color: var(--blue-dark);
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
+.modal-close:hover {
+  border-color: var(--blue-mid);
+  background: var(--surface-tint);
+}
+
+.modal-media {
+  background: var(--surface-tint);
+  border-right: 1px solid var(--line);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+}
+
+.modal-image-frame {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-image-frame img {
+  max-width: 100%;
+  max-height: 66vh;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-variants {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.variant-pill {
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  color: var(--blue-mid);
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.variant-pill.active {
+  background: var(--blue-mid);
+  color: #ffffff;
+  border-color: var(--blue-mid);
+}
+
+.modal-sidebar {
+  padding: 28px 26px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-tabs {
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  padding-right: 74px;
+}
+
+.modal-tab {
+  background: none;
+  border: none;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  padding: 4px 2px;
+}
+
+.modal-tab.active {
+  color: var(--blue-dark);
+  font-weight: 400;
+}
+
+.modal-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.blue-pill {
+  border: 1px solid var(--blue-mid);
+  color: var(--blue-mid);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+}
+
+.modal-date {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.modal-title {
+  font-size: 1.55rem;
+  font-weight: 300;
+  color: var(--blue-dark);
+  margin-bottom: 4px;
+}
+
+.modal-medium {
+  font-size: 0.9rem;
+  color: var(--blue-mid);
+}
+
+.modal-desc {
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  line-height: 1.72;
+  margin-bottom: 26px;
+}
+
+.modal-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.modal-nav button {
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  color: var(--blue-mid);
+  padding: 8px 14px;
+  font-size: 0.84rem;
+}
+
+.modal-nav button:hover {
+  border-color: var(--blue-mid);
+  color: var(--blue-dark);
+}
+
+/* =========================================================
+   Responsive Breakpoints
+   ========================================================= */
+
+@media (max-width: 920px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  // Modal close & navigation
-  document.querySelectorAll("[data-close-modal]").forEach((el) => {
-    el.addEventListener("click", closeModal);
-  });
-
-  const prevBtn = document.getElementById("prev-work");
-  const nextBtn = document.getElementById("next-work");
-  if (prevBtn) {
-    prevBtn.addEventListener("click", () => openModal(activeWorkIndex - 1, 0));
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener("click", () => openModal(activeWorkIndex + 1, 0));
+  .resume-columns,
+  .modal-panel {
+    grid-template-columns: 1fr;
   }
 
-  const aboutJump = document.getElementById("modal-about-jump");
-  if (aboutJump) {
-    aboutJump.addEventListener("click", () => {
-      closeModal();
-      switchView("about");
-    });
+  .modal-media {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 620px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  document.addEventListener("keydown", (e) => {
-    const modal = document.getElementById("work-modal");
-    if (!modal || !modal.classList.contains("open")) return;
-    if (e.key === "Escape") closeModal();
-    if (e.key === "ArrowLeft") openModal(activeWorkIndex - 1, 0);
-    if (e.key === "ArrowRight") openModal(activeWorkIndex + 1, 0);
-  });
-
-  switchView(currentView);
-});
+  .gallery-grid,
+  .coding-list {
+    grid-template-columns: 1fr;
+  }
+}
