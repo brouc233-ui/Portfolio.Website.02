@@ -49,7 +49,7 @@ const WORKS = [
     sortKey: 202610,
     date: 'October - November 2026',
     medium: 'Album Cover System · 5 Color Variants',
-    cover: 'osun.orange.jpeg',
+    cover: 'osun.pink.jpeg',
     variants: [
       { label: 'Orange', src: 'osun.orange.jpeg' },
       { label: 'Blue', src: 'osun.blue.jpeg' },
@@ -106,9 +106,9 @@ const WORKS = [
     cover: 'toniclogo.jpeg',
     variants: [
       { label: 'Primary Logo', src: 'toniclogo.jpeg' },
-      { label: 'Title Lockup', src: 'tonictitle.jpeg.jpeg' },
-      { label: 'Print 01', src: 'tonicprint.1.jpg' },
-      { label: 'Print 02', src: 'tonicprint.2.jpg' },
+      { label: 'Mockup', src: 'tonictitle.jpeg.jpeg' },
+      { label: 'Product Mockups', src: 'tonicprint.1.jpg' },
+      { label: 'Product Mockups', src: 'tonicprint.2.jpg' },
       { label: 'Thank You Card', src: 'tonicthankyou.jpeg' }
     ],
     description:
