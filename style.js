@@ -1,5 +1,5 @@
 /* =========================================================
-   Conrad Brousseau — Portfolio Archive & Pixel Flourishes
+   Conrad Brousseau — Portfolio Archive & Classical Flourishes
    ========================================================= */
 
 const WORKS = [
@@ -18,12 +18,28 @@ const WORKS = [
     ]
   },
   {
-    id: "orange-sunshine",
-    title: "Orange Sunshine (5 Colorways)",
+    id: "c0dergirl",
+    title: "c0dergirl (3 Editions)",
     category: "design",
     categoryLabel: "Design",
     date: "October 2026",
     sortOrder: 15,
+    medium: "Typography & Digital Identity Series",
+    description:
+      "Y2K-inspired digital graphic series blending terminal culture, leetspeak typography, and stark monochromatic contrast across three variants: Black on White, Pure Black, and Full Color.",
+    variants: [
+      { label: "Black on White", src: "c0dergirl.white.png" },
+      { label: "Pure Black", src: "c0dergirl.black.jpeg" },
+      { label: "Full Color", src: "codergirl.jpeg" }
+    ]
+  },
+  {
+    id: "orange-sunshine",
+    title: "Orange Sunshine (5 Colorways)",
+    category: "design",
+    categoryLabel: "Design",
+    date: "September 2026",
+    sortOrder: 14,
     medium: "Brand Identity & Apparel Graphic Series · Illustrator",
     description:
       "Multi-colorway graphic series exploring warmth, retro typography, and high-contrast color blocking across five editions: Pink, Orange, Light Blue, Dark Blue, and White.",
@@ -36,27 +52,11 @@ const WORKS = [
     ]
   },
   {
-    id: "c0dergirl",
-    title: "c0dergirl (3 Editions)",
-    category: "design",
-    categoryLabel: "Design",
-    date: "September 2026",
-    sortOrder: 14,
-    medium: "Typography & Digital Identity Series",
-    description:
-      "Y2K-inspired digital graphic series blending terminal culture, leetspeak typography, and stark monochromatic contrast across three variants: Black on White, Pure Black, and Full Color.",
-    variants: [
-      { label: "Black on White", src: "c0dergirl.white.png" },
-      { label: "Pure Black", src: "c0dergirl.black.jpeg" },
-      { label: "Full Color", src: "codergirl.jpeg" }
-    ]
-  },
-  {
     id: "somablue",
     title: "Somablue",
     category: "design",
     categoryLabel: "Design",
-    date: "July 2026",
+    date: "August 2026",
     sortOrder: 13,
     medium: "Visual Identity & Graphic Design",
     description:
@@ -66,26 +66,12 @@ const WORKS = [
     ]
   },
   {
-    id: "cream",
-    title: "Cream",
-    category: "design",
-    categoryLabel: "Design",
-    date: "May 2026",
-    sortOrder: 12,
-    medium: "Graphic Design & Typography",
-    description:
-      "Minimalist editorial and brand study emphasizing warm tonal balance, clean grid hierarchy, and tactile print sensibility.",
-    variants: [
-      { label: "Primary", src: "cream.jpg" }
-    ]
-  },
-  {
     id: "internet-map",
     title: "Internet Map",
     category: "design",
     categoryLabel: "Design",
-    date: "March 2026",
-    sortOrder: 11,
+    date: "April 2026",
+    sortOrder: 12,
     medium: "Information Design & Cartography · Digital",
     description:
       "Speculative cartography visualizing digital networks, hyperlinked spaces, and online subcultures as an interconnected geographic terrain.",
@@ -98,8 +84,8 @@ const WORKS = [
     title: "PyBay 2025 Conference Graphics",
     category: "design",
     categoryLabel: "Design",
-    date: "January 2026",
-    sortOrder: 10,
+    date: "September 2025",
+    sortOrder: 11,
     medium: "Event Branding, Merch & Social Media System",
     description:
       "Official promotional graphics, merchandise artwork, and social media visual assets produced for PyBay, the San Francisco Bay Area Python conference.",
@@ -113,8 +99,8 @@ const WORKS = [
     title: "In Ur Dreams",
     category: "artwork",
     categoryLabel: "Artwork",
-    date: "November 2025",
-    sortOrder: 9,
+    date: "July 2025",
+    sortOrder: 10,
     medium: "Digital Illustration",
     description:
       "Surreal figurative illustration exploring dream logic, saturated color relationships, and expressive character silhouettes.",
@@ -127,8 +113,8 @@ const WORKS = [
     title: "Monuments of Worship",
     category: "artwork",
     categoryLabel: "Artwork",
-    date: "September 2025",
-    sortOrder: 8,
+    date: "May 2025",
+    sortOrder: 9,
     medium: "Architectural & Conceptual Drawing",
     description:
       "Large-scale architectural study examining monumental form, sacred geometry, and dramatic light across towering structural elevations.",
@@ -141,8 +127,8 @@ const WORKS = [
     title: "Escapism",
     category: "artwork",
     categoryLabel: "Artwork",
-    date: "July 2025",
-    sortOrder: 7,
+    date: "April 2025",
+    sortOrder: 8,
     medium: "Mixed Media & Illustration",
     description:
       "Narrative illustration investigating solitude, imagination, and psychological retreat through layered perspective and atmospheric shading.",
@@ -155,8 +141,8 @@ const WORKS = [
     title: "Got a Light?",
     category: "artwork",
     categoryLabel: "Artwork",
-    date: "May 2025",
-    sortOrder: 6,
+    date: "March 2025",
+    sortOrder: 7,
     medium: "Portraiture & Chiaroscuro Study",
     description:
       "High-contrast portrait study focused on dramatic point-source illumination, shadow modeling, and intimate facial expression.",
@@ -169,8 +155,8 @@ const WORKS = [
     title: "Cathedral",
     category: "artwork",
     categoryLabel: "Artwork",
-    date: "March 2025",
-    sortOrder: 5,
+    date: "February 2025",
+    sortOrder: 6,
     medium: "Architectural Drawing",
     description:
       "Detailed architectural rendering capturing Gothic verticality, ribbed vaulting, and intricate facade stonework through disciplined linework.",
@@ -179,17 +165,31 @@ const WORKS = [
     ]
   },
   {
+    id: "cream",
+    title: "Cream",
+    category: "design",
+    categoryLabel: "Design",
+    date: "December 2024",
+    sortOrder: 5,
+    medium: "Graphic Design & Typography",
+    description:
+      "Minimalist editorial and brand study emphasizing warm tonal balance, clean grid hierarchy, and tactile print sensibility.",
+    variants: [
+      { label: "Primary", src: "cream.jpg" }
+    ]
+  },
+  {
     id: "sunset-boulevard",
     title: "Sunset Boulevard",
     category: "artwork",
     categoryLabel: "Artwork",
-    date: "January 2025",
+    date: "October 2024",
     sortOrder: 4,
     medium: "Landscape & Urban Illustration",
     description:
       "Golden-hour study of Los Angeles streetscapes, palm silhouettes, and warm horizon gradients created during pre-college studies in Southern California.",
     variants: [
-      { label: "Artwork", src: "sunsetblvd.jpg" }
+      { label: "Artwork", src: "sunsetblvd.JPG" }
     ]
   },
   {
@@ -197,13 +197,13 @@ const WORKS = [
     title: "The Pier",
     category: "artwork",
     categoryLabel: "Artwork",
-    date: "October 2024",
+    date: "August 2024",
     sortOrder: 3,
     medium: "Coastal Landscape Drawing",
     description:
       "Observational coastal study capturing timber pilings, ocean reflections, and receding linear perspective along the California shoreline.",
     variants: [
-      { label: "Artwork", src: "thepier.jpeg" }
+      { label: "Artwork", src: "thepier.JPG" }
     ]
   },
   {
@@ -217,7 +217,7 @@ const WORKS = [
     description:
       "Playful custom lettering and character-driven identity mark designed with expressive curves and boutique packaging appeal.",
     variants: [
-      { label: "Primary", src: "stellabella.jpeg" }
+      { label: "Primary", src: "stellabella.JPG" }
     ]
   },
   {
@@ -231,20 +231,22 @@ const WORKS = [
     description:
       "Classic coastal emblem and visual identity pairing crisp editorial typography with timeless seaside leisure motifs.",
     variants: [
-      { label: "Primary", src: "thebeachclub.jpeg" }
+      { label: "Primary", src: "thebeachclub.JPG" }
     ]
   }
 ];
 
 /* =========================================================
-   Three-Tone Blue Pixel Flourish Generator
+   Classical Blue & Semi-Transparent Turquoise Pixel Flourishes
    ========================================================= */
 
-function createPixelGrid(pattern, pxSize = 4) {
+function createPixelGrid(pattern, pxSize = 3) {
   const palette = {
-    "1": "#7ab8ff",
-    "2": "#1d6fe8",
-    "3": "#0b2e6b"
+    "1": "#7ab8ff",                  // soft sky blue
+    "2": "#1d6fe8",                  // cobalt mid-tone
+    "3": "#0b2e6b",                  // deep navy blue
+    "4": "#06183d",                  // darker shadow navy accent
+    "t": "rgba(45, 212, 191, 0.36)"  // semi-transparent turquoise halo
   };
 
   const rows = pattern.length;
@@ -273,74 +275,87 @@ function createPixelGrid(pattern, pxSize = 4) {
 
 const FLOURISH_PATTERNS = {
   crown: [
-    "000000000000010000000000000",
-    "000000000000121000000000000",
-    "000000100001232100001000000",
-    "010001210012333210012100010",
-    "121112321123323321123211121",
-    "012223332233212332233322210",
-    "000112221122101221122211000"
+    "000000000000000000t000000000000000000",
+    "00000000000000000t1t00000000000000000",
+    "000000000t000000t121t000000t000000000",
+    "0000t000t2t0000t12321t0000t2t000t0000",
+    "000t2t0t131t00t1234321t00t131t0t2t000",
+    "0t12321234321t123424321t12343212321t0",
+    "t12343234243212342124321234243234321t",
+    "0t12321234321t123424321t12343212321t0",
+    "000t1t00t2t0000t12321t0000t2t00t1t000",
+    "000000000t000000t121t000000t000000000",
+    "00000000000000000t1t00000000000000000"
   ],
   "scroll-wide": [
-    "00000000001210001210000000000",
-    "01000121012321012321012100010",
-    "12111232123332123332123211121",
-    "01000121012321012321012100010",
-    "00000000001210001210000000000"
+    "0000000000t000000t1t000000t0000000000",
+    "0000t0000t2t0000t121t0000t2t0000t0000",
+    "00t121t0t131t00t12321t00t131t0t121t00",
+    "t1234321234321t1234321t1234321234321t",
+    "00t121t0t131t00t12321t00t131t0t121t00",
+    "0000t0000t2t0000t121t0000t2t0000t0000",
+    "0000000000t000000t1t000000t0000000000"
   ],
   medallion: [
-    "00001210000",
-    "00012321000",
-    "00123332100",
-    "01233233210",
-    "12332123321",
-    "01233233210",
-    "00123332100",
-    "00012321000",
-    "00001210000"
+    "000000t1t000000",
+    "00000t121t00000",
+    "0000t12321t0000",
+    "00t123434321t00",
+    "0t12342124321t0",
+    "t123421t124321t",
+    "0t12342124321t0",
+    "00t123434321t00",
+    "0000t12321t0000",
+    "00000t121t00000",
+    "000000t1t000000"
   ],
   corner: [
-    "3332210",
-    "3221000",
-    "3210000",
-    "2100000",
-    "2000000",
-    "1000000",
-    "0000000"
+    "443321t0",
+    "43321t00",
+    "3321t000",
+    "321t0000",
+    "21t00000",
+    "1t000000",
+    "t0000000",
+    "00000000"
   ],
   "rail-left": [
-    "010",
-    "121",
-    "010",
-    "000",
-    "020",
-    "000",
-    "010",
-    "131",
-    "010",
-    "000",
-    "020",
-    "000",
-    "010",
-    "121",
-    "010"
+    "00t1t00",
+    "0t121t0",
+    "t12321t",
+    "0t141t0",
+    "00t2t00",
+    "000t000",
+    "00t1t00",
+    "0t131t0",
+    "t12421t",
+    "0t131t0",
+    "00t1t00",
+    "000t000",
+    "00t2t00",
+    "0t141t0",
+    "t12321t",
+    "0t121t0",
+    "00t1t00"
   ],
   "rail-right": [
-    "010",
-    "121",
-    "010",
-    "000",
-    "020",
-    "000",
-    "010",
-    "131",
-    "010",
-    "000",
-    "020",
-    "000",
-    "010",
-    "121",
-    "010"
+    "00t1t00",
+    "0t121t0",
+    "t12321t",
+    "0t141t0",
+    "00t2t00",
+    "000t000",
+    "00t1t00",
+    "0t131t0",
+    "t12421t",
+    "0t131t0",
+    "00t1t00",
+    "000t000",
+    "00t2t00",
+    "0t141t0",
+    "t12321t",
+    "0t121t0",
+    "00t1t00"
   ]
 };
 
@@ -349,7 +364,7 @@ function mountFlourishes() {
     const type = el.getAttribute("data-flourish");
     const pattern = FLOURISH_PATTERNS[type];
     if (!pattern) return;
-    const size = type === "corner" ? 3 : type.startsWith("rail") ? 3 : 4;
+    const size = type === "corner" ? 3 : type.startsWith("rail") ? 3 : 3;
     el.innerHTML = "";
     el.appendChild(createPixelGrid(pattern, size));
   });
@@ -551,9 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (sortBtn) {
     sortBtn.addEventListener("click", () => {
       newestFirst = !newestFirst;
-      sortBtn.textContent = newestFirst
-        ? "Newest First (Nov 2026 → May 2024)"
-        : "Oldest First (May 2024 → Nov 2026)";
+      sortBtn.textContent = newestFirst ? "Newest First" : "Oldest First";
       renderGallery();
     });
   }
