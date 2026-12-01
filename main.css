@@ -1,5 +1,6 @@
 /* =========================================================
    Conrad Brousseau — Minimal White & Three-Tone Blue System
+   PCMungjyo / Death Note Ultra-Thin Serif & Sparkling Lace
    ========================================================= */
 
 :root {
@@ -15,6 +16,8 @@
   --line: #dbe7fb;
   --line-strong: #9cc4ff;
   --max-w: 1120px;
+  --font-display: "Cinzel", "Cormorant Garamond", "Times New Roman", serif;
+  --font-serif: "Cormorant Garamond", "Times New Roman", Georgia, serif;
 }
 
 *,
@@ -32,10 +35,13 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-serif);
   font-weight: 300;
+  font-size: 17px;
+  letter-spacing: 0.02em;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   position: relative;
   overflow-x: hidden;
 }
@@ -46,8 +52,66 @@ a {
 }
 
 button {
-  font-family: inherit;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: 0.04em;
   cursor: pointer;
+}
+
+/* =========================================================
+   Keyframes for Sparkling & Breathing Blue Lace Filigree
+   ========================================================= */
+
+@keyframes laceGlowPulse {
+  0%, 100% {
+    filter:
+      drop-shadow(0 0 3px rgba(29, 111, 232, 0.45))
+      drop-shadow(0 0 9px rgba(45, 212, 191, 0.38))
+      drop-shadow(0 0 16px rgba(122, 184, 255, 0.32));
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 6px rgba(29, 111, 232, 0.85))
+      drop-shadow(0 0 15px rgba(45, 212, 191, 0.72))
+      drop-shadow(0 0 26px rgba(122, 184, 255, 0.65));
+  }
+}
+
+@keyframes echoFloatVerticalLight {
+  0%, 100% { transform: translate(-6px, -2px); opacity: 0.62; }
+  50%      { transform: translate(-8px, 1px);  opacity: 0.92; }
+}
+
+@keyframes echoFloatVerticalTurq {
+  0%, 100% { transform: translate(6px, 2px);  opacity: 0.56; }
+  50%      { transform: translate(8px, -1px); opacity: 0.88; }
+}
+
+@keyframes echoFloatHorizLight {
+  0%, 100% { transform: translate(0, -3px); opacity: 0.62; }
+  50%      { transform: translate(0, -4.5px); opacity: 0.92; }
+}
+
+@keyframes echoFloatHorizTurq {
+  0%, 100% { transform: translate(0, 3px); opacity: 0.56; }
+  50%      { transform: translate(0, 4.5px); opacity: 0.88; }
+}
+
+@keyframes dotSparkle {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+    box-shadow: none;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.42);
+    background-color: #ffffff;
+    box-shadow:
+      0 0 4px #ffffff,
+      0 0 8px #7ab8ff,
+      0 0 13px #2dd4bf;
+  }
 }
 
 /* =========================================================
@@ -99,10 +163,7 @@ button {
 .flourish-stack {
   position: relative;
   display: inline-block;
-  filter:
-    drop-shadow(0 0 4px rgba(29, 111, 232, 0.45))
-    drop-shadow(0 0 11px rgba(45, 212, 191, 0.42))
-    drop-shadow(0 0 18px rgba(122, 184, 255, 0.35));
+  animation: laceGlowPulse 4.2s ease-in-out infinite;
 }
 
 .flourish-layer {
@@ -124,26 +185,36 @@ button {
   z-index: 1;
 }
 
-/* Vertical side rails: larger offset left and right */
+/* Individual twinkling sparkle dots injected by JS */
+.flourish-dot.is-sparkle {
+  animation: dotSparkle var(--sparkle-dur, 2.8s) ease-in-out infinite;
+  animation-delay: var(--sparkle-delay, 0s);
+}
+
+/* Vertical side rails: animated offset left and right */
 .flourish-stack.is-vertical .flourish-layer.echo-light {
   transform: translate(-6px, -2px);
-  filter: drop-shadow(0 0 6px rgba(122, 184, 255, 0.75));
+  filter: drop-shadow(0 0 6px rgba(122, 184, 255, 0.8));
+  animation: echoFloatVerticalLight 5s ease-in-out infinite;
 }
 
 .flourish-stack.is-vertical .flourish-layer.echo-turq {
   transform: translate(6px, 2px);
-  filter: drop-shadow(0 0 6px rgba(45, 212, 191, 0.75));
+  filter: drop-shadow(0 0 6px rgba(45, 212, 191, 0.8));
+  animation: echoFloatVerticalTurq 5s ease-in-out infinite;
 }
 
-/* Horizontal cross bars & medallions: symmetrical stack with tight top/bottom offset */
+/* Horizontal cross bars & medallions: symmetrical stack with animated top/bottom shimmer */
 .flourish-stack.is-horizontal .flourish-layer.echo-light {
   transform: translate(0, -3px);
-  filter: drop-shadow(0 0 5px rgba(122, 184, 255, 0.75));
+  filter: drop-shadow(0 0 5px rgba(122, 184, 255, 0.8));
+  animation: echoFloatHorizLight 4.4s ease-in-out infinite;
 }
 
 .flourish-stack.is-horizontal .flourish-layer.echo-turq {
   transform: translate(0, 3px);
-  filter: drop-shadow(0 0 5px rgba(45, 212, 191, 0.75));
+  filter: drop-shadow(0 0 5px rgba(45, 212, 191, 0.8));
+  animation: echoFloatHorizTurq 4.4s ease-in-out infinite;
 }
 
 @media (max-width: 1320px) {
@@ -179,13 +250,16 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.95rem;
+  font-size: 1.02rem;
 }
 
 .brand-name {
+  font-family: var(--font-display);
   font-weight: 400;
   color: var(--blue-dark);
-  letter-spacing: -0.01em;
+  letter-spacing: 0.09em;
+  display: inline-block;
+  transform: scaleY(1.14);
 }
 
 .brand-sep {
@@ -195,12 +269,13 @@ button {
 .brand-tag {
   color: var(--ink-muted);
   font-weight: 300;
+  letter-spacing: 0.04em;
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
   flex-wrap: wrap;
 }
 
@@ -208,11 +283,14 @@ button {
 .nav-jump {
   background: none;
   border: none;
-  font-size: 0.9rem;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
   font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--ink-muted);
   padding: 6px 2px;
-  border-bottom: 1.5px solid transparent;
+  border-bottom: 1px solid transparent;
   transition: color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -240,52 +318,61 @@ button {
 }
 
 /* =========================================================
-   Hero Section
+   Hero Section — Tall Razor-Thin Death Note Title Serif
    ========================================================= */
 
 .title-hero {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 64px 28px 54px;
+  padding: 68px 28px 56px;
   text-align: center;
   border-bottom: 1px solid var(--line);
 }
 
 .title-center {
-  max-width: 720px;
-  margin: 24px auto;
+  max-width: 780px;
+  margin: 26px auto;
 }
 
 .location-tag {
+  font-family: var(--font-display);
   font-size: 0.78rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--blue-mid);
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .main-title {
-  font-size: clamp(2.6rem, 6vw, 4.4rem);
-  font-weight: 200;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.6vw, 4.3rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
   color: var(--blue-dark);
+  display: inline-block;
+  transform: scaleY(1.26);
+  transform-origin: center;
+  margin: 6px 0 12px;
+  -webkit-text-stroke: 0.25px #ffffff;
+  text-shadow: 0 0 1px rgba(11, 46, 107, 0.15);
 }
 
 .blue-bar {
-  width: 56px;
-  height: 1.5px;
+  width: 64px;
+  height: 1px;
   background: var(--blue-mid);
-  margin: 22px auto;
-  box-shadow: 0 0 10px rgba(45, 212, 191, 0.55);
+  margin: 26px auto;
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.75);
 }
 
 .discipline-line {
-  font-size: 1.05rem;
+  font-size: 1.12rem;
   font-weight: 300;
+  letter-spacing: 0.03em;
   color: var(--ink-muted);
-  max-width: 620px;
-  margin: 0 auto 30px;
+  max-width: 640px;
+  margin: 0 auto 32px;
 }
 
 .title-links {
@@ -300,9 +387,11 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 11px 22px;
-  font-size: 0.9rem;
+  padding: 10px 22px;
+  font-size: 0.92rem;
   font-weight: 400;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   border: 1px solid var(--blue-mid);
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
@@ -352,7 +441,9 @@ button {
   border: 1px solid var(--line-strong);
   color: var(--blue-mid);
   padding: 8px 16px;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   transition: all 0.18s ease;
 }
 
@@ -364,20 +455,23 @@ button {
 
 .section-head {
   text-align: center;
-  max-width: 680px;
-  margin: 0 auto 38px;
+  max-width: 700px;
+  margin: 0 auto 40px;
 }
 
 .section-head h2 {
-  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
-  font-weight: 200;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
   color: var(--blue-dark);
-  margin-bottom: 8px;
+  display: inline-block;
+  transform: scaleY(1.2);
+  margin-bottom: 12px;
 }
 
 .section-sub {
-  font-size: 0.98rem;
+  font-size: 1.04rem;
   color: var(--ink-muted);
 }
 
@@ -405,9 +499,11 @@ button {
   background: #ffffff;
   border: 1px solid var(--line-strong);
   color: var(--blue-mid);
-  padding: 9px 16px;
-  font-size: 0.86rem;
+  padding: 8px 16px;
+  font-size: 0.88rem;
   font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   transition: all 0.18s ease;
 }
 
@@ -425,7 +521,8 @@ button {
 }
 
 .gallery-note {
-  font-size: 0.86rem;
+  font-size: 0.94rem;
+  font-style: italic;
   color: var(--ink-muted);
   margin-bottom: 26px;
 }
@@ -478,8 +575,10 @@ button {
   background: rgba(255, 255, 255, 0.95);
   border: 1px solid var(--blue-mid);
   color: var(--blue-dark);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   padding: 3px 8px;
 }
 
@@ -491,14 +590,14 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   margin-bottom: 6px;
 }
 
 .work-cat {
   color: var(--blue-mid);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   font-weight: 400;
 }
 
@@ -507,14 +606,18 @@ button {
 }
 
 .work-title {
-  font-size: 1.12rem;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
   font-weight: 400;
+  letter-spacing: 0.04em;
   color: var(--blue-dark);
   margin-bottom: 4px;
+  transform: scaleY(1.1);
+  transform-origin: left;
 }
 
 .work-medium {
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   color: var(--ink-muted);
 }
 
@@ -528,7 +631,7 @@ button {
 }
 
 .about-lead {
-  font-size: 1.16rem;
+  font-size: 1.26rem;
   font-weight: 300;
   color: var(--blue-dark);
   margin-bottom: 18px;
@@ -536,7 +639,7 @@ button {
 }
 
 .about-text {
-  font-size: 1rem;
+  font-size: 1.08rem;
   color: var(--ink-muted);
   margin-bottom: 30px;
   line-height: 1.75;
@@ -564,14 +667,15 @@ button {
 }
 
 .contact-label {
-  font-size: 0.84rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   color: var(--ink-muted);
 }
 
 .contact-value {
-  font-size: 1rem;
+  font-size: 1.08rem;
   color: var(--blue-mid);
   font-weight: 400;
 }
@@ -618,30 +722,36 @@ button {
 }
 
 .coding-tag {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: var(--blue-mid);
   margin-bottom: 8px;
 }
 
 .coding-item h3 {
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
   font-weight: 400;
+  letter-spacing: 0.05em;
   color: var(--blue-dark);
   margin-bottom: 10px;
+  transform: scaleY(1.12);
+  transform-origin: left;
 }
 
 .coding-item p {
-  font-size: 0.94rem;
+  font-size: 1rem;
   color: var(--ink-muted);
   margin-bottom: 18px;
   flex: 1;
 }
 
 .coding-link {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--blue-mid);
 }
 
@@ -656,9 +766,10 @@ button {
 }
 
 .resume-cat {
-  font-size: 0.82rem;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
   color: var(--blue-mid);
   font-weight: 400;
   padding-bottom: 10px;
@@ -683,25 +794,27 @@ button {
 }
 
 .resume-row-top h4 {
-  font-size: 1.02rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-weight: 400;
+  letter-spacing: 0.04em;
   color: var(--blue-dark);
 }
 
 .resume-date {
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   color: var(--blue-mid);
   white-space: nowrap;
 }
 
 .resume-place {
-  font-size: 0.88rem;
+  font-size: 0.96rem;
   color: var(--ink);
   margin-bottom: 3px;
 }
 
 .resume-note {
-  font-size: 0.86rem;
+  font-size: 0.94rem;
   color: var(--ink-muted);
 }
 
@@ -709,7 +822,7 @@ button {
   padding-left: 18px;
   margin-top: 6px;
   color: var(--ink-muted);
-  font-size: 0.9rem;
+  font-size: 0.98rem;
 }
 
 .resume-bullets li {
@@ -726,7 +839,8 @@ button {
   border: 1px solid var(--line-strong);
   background: var(--surface-tint);
   color: var(--blue-dark);
-  font-size: 0.82rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
   padding: 5px 11px;
 }
 
@@ -739,7 +853,8 @@ button {
   padding: 34px 28px 46px;
   text-align: center;
   color: var(--ink-muted);
-  font-size: 0.86rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
 }
 
 /* =========================================================
@@ -789,7 +904,9 @@ button {
   border: 1px solid var(--line-strong);
   color: var(--blue-dark);
   padding: 6px 12px;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .modal-close:hover {
@@ -835,7 +952,9 @@ button {
   border: 1px solid var(--line-strong);
   color: var(--blue-mid);
   padding: 6px 12px;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .variant-pill.active {
@@ -853,7 +972,7 @@ button {
 
 .modal-tabs {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   border-bottom: 1px solid var(--line);
   padding-bottom: 12px;
   margin-bottom: 20px;
@@ -863,7 +982,9 @@ button {
 .modal-tab {
   background: none;
   border: none;
-  font-size: 0.84rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--ink-muted);
   padding: 4px 2px;
 }
@@ -883,31 +1004,35 @@ button {
 .blue-pill {
   border: 1px solid var(--blue-mid);
   color: var(--blue-mid);
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   padding: 2px 8px;
 }
 
 .modal-date {
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   color: var(--ink-muted);
 }
 
 .modal-title {
-  font-size: 1.55rem;
-  font-weight: 300;
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
   color: var(--blue-dark);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  transform: scaleY(1.14);
+  transform-origin: left;
 }
 
 .modal-medium {
-  font-size: 0.9rem;
+  font-size: 0.96rem;
   color: var(--blue-mid);
 }
 
 .modal-desc {
-  font-size: 0.94rem;
+  font-size: 1.02rem;
   color: var(--ink-muted);
   line-height: 1.72;
   margin-bottom: 26px;
@@ -926,7 +1051,9 @@ button {
   border: 1px solid var(--line-strong);
   color: var(--blue-mid);
   padding: 8px 14px;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .modal-nav button:hover {
