@@ -288,11 +288,9 @@ function buildWideHorizontalSVG() {
   return `
     <svg class="lace-svg is-wide" viewBox="0 0 1054.82 358.04" xmlns="http://www.w3.org/2000/svg">
       ${createGradientDefs(id, false)}
-      <!-- Left half: rotated -90deg so the main sweeping vine runs horizontally outward -->
       <g fill="url(#${id})" transform="translate(0, 358.04) rotate(-90)">
         ${TRACED_ACANTHUS_PATHS}
       </g>
-      <!-- Right half: exact horizontal mirror -->
       <g fill="url(#${id})" transform="translate(1054.82, 0) scale(-1, 1) translate(0, 358.04) rotate(-90)">
         ${TRACED_ACANTHUS_PATHS}
       </g>
@@ -338,9 +336,9 @@ function mountFlourishes() {
 
     if (type === "rail-left" || type === "rail-right") {
       const isRight = type === "rail-right";
-      const unitHeight = 148;
-      const availableHeight = Math.max(window.innerHeight - 86, unitHeight);
-      const repeats = Math.max(4, Math.ceil(availableHeight / unitHeight));
+      const unitHeight = 122;
+      const availableHeight = Math.max(window.innerHeight - 46, unitHeight);
+      const repeats = Math.max(5, Math.ceil(availableHeight / unitHeight));
       for (let i = 0; i < repeats; i++) {
         el.insertAdjacentHTML("beforeend", buildVerticalRailSVG(isRight));
       }
@@ -355,7 +353,7 @@ function mountFlourishes() {
 }
 
 /* =========================================================
-   View Switcher (Work / About / Contact / Coding / Resume)
+   View Switcher (Gallery / About / Coding / Contact / Resume)
    ========================================================= */
 
 let currentView = "home";
@@ -370,7 +368,8 @@ function switchView(targetView, jumpSelector = null) {
   currentView = targetView;
 
   document.querySelectorAll(".nav-tab").forEach((tab) => {
-    tab.classList.toggle("active", tab.getAttribute("data-view-target") === targetView);
+    const tabTarget = tab.getAttribute("data-view-target") || "home";
+    tab.classList.toggle("active", tabTarget === targetView);
   });
 
   if (jumpSelector) {
@@ -573,14 +572,6 @@ document.addEventListener("DOMContentLoaded", () => {
     nextBtn.addEventListener("click", () => openModal(activeWorkIndex + 1, 0));
   }
 
-  const aboutJump = document.getElementById("modal-about-jump");
-  if (aboutJump) {
-    aboutJump.addEventListener("click", () => {
-      closeModal();
-      switchView("about");
-    });
-  }
-
   document.addEventListener("keydown", (e) => {
     const modal = document.getElementById("work-modal");
     if (!modal || !modal.classList.contains("open")) return;
@@ -589,9 +580,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "ArrowRight") openModal(activeWorkIndex + 1, 0);
   });
 
-  if (window.location.hash === "#resume") {
-    switchView("resume");
+  const initialHash = window.location.hash.replace("#", "");
+  if (["about", "coding", "contact", "resume"].includes(initialHash)) {
+    switchView(initialHash);
   } else {
-    switchView(currentView);
+    switchView("home");
   }
 });
