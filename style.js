@@ -9,12 +9,26 @@ const WORKS = [
     category: "design",
     categoryLabel: "Design",
     date: "December 2026",
-    sortOrder: 13,
+    sortOrder: 14,
     medium: "Research Poster, Custom Typography & Timeline Design",
     description:
       "Research poster examining the history of graffiti and its legitimacy within the graphic design world. Features original custom graffiti lettering designed for the piece alongside an illustrated timeline of pivotal events, political movements, and artists tracing the medium's evolution from underground street tags to mainstream cultural and industry recognition.",
     variants: [
       { label: "Full Poster", src: "GRAFF.png" }
+    ]
+  },
+  {
+    id: "self-portrait-in-circles",
+    title: "Self Portrait in Circles",
+    category: "artwork",
+    categoryLabel: "Artwork",
+    date: "December 2026",
+    sortOrder: 13,
+    medium: "Digital Art",
+    description:
+      "A digital art self-portrait of me composed entirely of layered circles.",
+    variants: [
+      { label: "Artwork", src: "circles.png" }
     ]
   },
   {
@@ -71,10 +85,10 @@ const WORKS = [
     sortOrder: 9,
     medium: "Brand Identity & Apparel Graphic Series · Illustrator",
     description:
-      "Multi-colorway graphic series exploring warmth, retro typography, and high-contrast color blocking across six editions: Dark Blue / Purple, Pink, Orange, Blue, Magenta, and White.",
+      "Multi-colorway graphic series exploring warmth, retro typography, and high-contrast color blocking across six editions: Dark Blue, Dark Orange, Orange, Blue, Magenta, and White.",
     variants: [
-      { label: "Dark Blue / Purple", src: "osun.pruple.jpeg" },
-      { label: "Pink", src: "osun.pink.jpeg" },
+      { label: "Dark Blue", src: "osun.pruple.jpeg" },
+      { label: "Dark Orange", src: "osun.pink.jpeg" },
       { label: "Orange", src: "osun.orange.jpeg" },
       { label: "Blue", src: "osun.blue.jpeg" },
       { label: "Magenta", src: "osun.magenta.jpeg" },
@@ -260,6 +274,11 @@ function buildVerticalRailSVG(mirror = false) {
           <circle cx="0" cy="0" r="2.2" fill="#ffffff"/>
         </g>
 
+        <!-- Traced Chantilly lace sprig from your vector sheet -->
+        <g transform="translate(-44, -128) scale(0.95)" fill="url(#${id})" opacity="0.9">
+          <path d="M79.41,205.63l-.89.75c3.33-1.34,5.4-.26,5.61,3.37.14.16,1.69-1.94,3.92-.84,3.98,1.95-.51,16.59-5.38,7.53l-2.75,1.14c-1.81.27-4.88-5.4-5.1-6.68-.28-1.64.69-2.65,1.45-3.95-3.81,2.23-7.51-5.66-6.62-8.58.34-1.1,1.88-1.44,2.14-2.94.48-2.79-1.62-2.95-1.75-5.02-.1-1.55,1.81-6.24,3.11-7.05.82-.51,1.84-.35,2.37-.72,2.14-1.45,3.46-7.32,6.64-4.31,1.26,1.19,2.04,5.85,1.94,7.56-.2,3.41-3.94,3.25-4.17,3.64-.34.57-.28,1.5-.62,2.22-.32.68-1.13.93-1.35,2.02-.77,3.85,5.04,7.93,1.45,11.85Z"/>
+        </g>
+
         <!-- Sweeping carved acanthus leaf fronds (upper left) -->
         <path d="M62 74 C40 62, 18 66, 10 82 C22 78, 34 80, 44 88 C30 88, 18 94, 14 104 C28 98, 42 96, 56 96 Z"
               fill="url(#${id})"/>
@@ -280,6 +299,7 @@ function buildVerticalRailSVG(mirror = false) {
         <!-- Sweeping carved acanthus leaf fronds (lower right) -->
         <path d="M46 174 C70 166, 92 174, 100 192 C88 186, 76 186, 66 192 C80 194, 92 202, 94 214 C80 204, 66 200, 52 196 Z"
               fill="url(#${id})"/>
+
         <!-- Fine spiral tendrils -->
         <path d="M74 168 C90 156, 102 164, 98 176 C95 184, 86 182, 86 175"
               fill="none" stroke="url(#${id})" stroke-width="1.1" stroke-linecap="round"/>
@@ -391,7 +411,7 @@ function buildMedallionSVG() {
   `;
 }
 
-// Corner acanthus scroll bracket for coding cards
+// Corner acanthus & traced Chantilly lace scroll bracket for coding cards
 function buildCornerSVG() {
   const id = `lace-c-${++svgUid}`;
   return `
@@ -399,8 +419,9 @@ function buildCornerSVG() {
       ${createGradientDefs(id, true)}
       <path d="M4 54 C4 26, 26 4, 54 4" fill="none" stroke="url(#${id})" stroke-width="1.8" stroke-linecap="round"/>
       <path d="M10 46 C10 24, 24 10, 46 10" fill="none" stroke="url(#${id})" stroke-width="0.95" opacity="0.8"/>
-      <path d="M14 26 C18 14, 30 10, 40 12 C31 15, 25 19, 22 25 Z" fill="url(#${id})"/>
-      <circle cx="14" cy="14" r="3" fill="url(#${id})"/>
+      <g transform="translate(-82, -88) scale(1.05)" fill="url(#${id})">
+        <path d="M93.66,117.76c-1.31-1.65-1.72-2.61-1.73-4.76,0-1.22,1.18-7.03,1.69-7.89,1.69-2.82,3.35-.49,4.83-.27,2.56.39,6.58-.89,6.98,3.16.35,3.55-2.4,3.5-3.07,4.69-.22.39.3,1.43.05,2.27-.09.3-2.89,4.87-3.19,5.28-.64.9-1.79.81-2.69,1.79-1.45,1.58-1.45,4.42-2.26,5.58-1.81,2.6-7.95-.03-7.93-3.41,0-.71,2.38-6.27,2.86-6.71,2.03-1.89,3.75.84,4.46.26Z"/>
+      </g>
       <circle cx="54" cy="4" r="2" fill="url(#${id})"/>
       <circle cx="4" cy="54" r="2" fill="url(#${id})"/>
     </svg>
@@ -492,6 +513,7 @@ function renderGallery() {
   visible.forEach((work, idx) => {
     const card = document.createElement("article");
     card.className = "work-card";
+    card.dataset.workId = work.id;
     card.tabIndex = 0;
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", `Open ${work.title}`);
