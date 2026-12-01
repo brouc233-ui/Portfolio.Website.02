@@ -1,26 +1,23 @@
-/* ==========================================================================
-   main.css — Baroque & Chantilly Lace Frame Styling
-   ========================================================================== */
+/* =========================================================
+   Conrad Brousseau — Minimal White & Three-Tone Blue System
+   Cinzel / Cormorant Garamond Ultra-Thin Serif & Chantilly Lace
+   ========================================================= */
 
 :root {
-  --bg-page: #f7f9fb;
-  --text-primary: #0b1320;
-  --text-muted: #4b5a70;
-  --rail-width: clamp(90px, 13vw, 195px);
-
-  /* Black-to-Light-Blue Gradient for the Ornate Side Rails */
-  --rail-gradient: linear-gradient(
-    180deg,
-    #06090f 0%,
-    #0d1b2a 24%,
-    #1b3b6f 52%,
-    #3d7ec2 78%,
-    #8ecae6 100%
-  );
-
-  /* Custom properties populated dynamically by style.js */
-  --svg-baroque: none;
-  --svg-lace: none;
+  --bg: #ffffff;
+  --surface-tint: #f7faff;
+  --ink: #0f172a;
+  --ink-muted: #526077;
+  --blue-black: #050811;
+  --blue-light: #7ab8ff;
+  --blue-mid: #1d6fe8;
+  --blue-dark: #0b2e6b;
+  --turquoise-soft: rgba(45, 212, 191, 0.25);
+  --line: #dbe7fb;
+  --line-strong: #9cc4ff;
+  --max-w: 1120px;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
 }
 
 *,
@@ -31,190 +28,744 @@
   padding: 0;
 }
 
-html,
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  min-height: 100%;
-  background-color: var(--bg-page);
-  color: var(--text-primary);
-  font-family: "Georgia", "Times New Roman", serif;
-  line-height: 1.6;
+  background-color: var(--bg);
+  /* Subtle light-grey Chantilly lace & Baroque acanthus watermark tiled across white background */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 612 792'%3E%3Cg fill='%23dfe6f2' fill-opacity='0.52'%3E%3Cpath d='M79.41,205.63l-.89.75c3.33-1.34,5.4-.26,5.61,3.37.14.16,1.69-1.94,3.92-.84,3.98,1.95-.51,16.59-5.38,7.53l-2.75,1.14c-1.81.27-4.88-5.4-5.1-6.68-.28-1.64.69-2.65,1.45-3.95-3.81,2.23-7.51-5.66-6.62-8.58.34-1.1,1.88-1.44,2.14-2.94.48-2.79-1.62-2.95-1.75-5.02-.1-1.55,1.81-6.24,3.11-7.05.82-.51,1.84-.35,2.37-.72,2.14-1.45,3.46-7.32,6.64-4.31,1.26,1.19,2.04,5.85,1.94,7.56-.2,3.41-3.94,3.25-4.17,3.64-.34.57-.28,1.5-.62,2.22-.32.68-1.13.93-1.35,2.02-.77,3.85,5.04,7.93,1.45,11.85Z'/%3E%3Cpath d='M537.56,181.97c1.37,1.13,2.28.84,3.39,1.93s2.77,5.47,2.5,7.02c-.29,1.67-2.17,1.74-1.74,5.09.18,1.4,3.29,1.43,2.05,5.93-.3,1.08-1.17.99-1.44,1.46-1.34,2.29-1.1,4.84-5.05,3.54,1.15,1.4,1.47,2.94,1.11,4.75-.05.26-2.35,4.55-2.53,4.76-2.11,2.48-4.06-.16-4.98.05-6.64,10.22-10.9-12.51-1.46-6.77.21-3.63,2.28-4.71,5.61-3.37.04-.89-1.04-.55-1.59-1.48-2.28-3.88,2.9-7.36,2.15-11.12-.22-1.09-1.03-1.34-1.35-2.02-.34-.72-.29-1.66-.62-2.22-.29-.48-3.09.02-3.95-2.75-.61-1.97.38-9.72,3.31-9.47,1.94.17,2.96,3.33,4.6,4.68Z'/%3E%3Cpath d='M83.57,581c-.04,4.11-2.35,4.44-5.61,2.81.01.98,1.48.69,1.97,1.66,1.89,3.75-2.72,7.34-1.85,11.39.08.36,1.49,4.08,1.66,4.23.44.38,2.33.02,3.13.8.92,2.59,1.44,11.58-2.94,11.09-2.5-.28-2.08-2.9-2.93-3.97-.94-1.2-3.37-1.48-4.41-2.17-1.63-1.1-2.99-6.07-2.38-8.05.4-1.3,2.29-1.72,1.58-4.49-.13-.49-2.82-1.19-2.76-4.05.01-.59,3.24-6.27,3.54-6.48.98-.7,2.02-.54,3.13-.52-2.94-3.86.85-6.25,2.23-9.82,1.67-1.02,3.58.5,4.7.34.47-.07.64-1.26,1.18-1.74,4.99-4.52,7.64,9.69,2.8,10.14l-3.05-1.15Z'/%3E%3Cpath d='M530.08,573.61c1.19.71,3.83-1.64,5.54.34.19.22,2.71,4.81,2.76,5.1.34,1.74-.09,2.86-1.12,4.18,2.65-1.47,6.54,4.72,6.73,6.51.36,3.41-2.68,3.93-2.83,4.55-.64,2.67,2.18,4.19,2.22,6.04,0,.32-1.96,5.8-2.14,6.1-.63,1.01-2.35.59-3.25,1.11-2.31,1.32-3.16,7.17-6.65,4.91-1.55-1.01-2.36-7.94-1.63-9.56.86-1.91,3.26-1.42,3.69-2.03.16-.22,2.16-4.77,2.19-5.04.29-2.74-4.68-7.12-2.25-10.88-2.52.02-3.96-1.43-3.93-3.93l-2.55,1.15c-5.08.57-3.02-12.64,1.26-10.84,1.44.61,1.67,2.14,1.95,2.31Z'/%3E%3Cpath d='M230.51,93.65c-2.22,3.68,2.57,12.46-.84,15.18-.59.47-1.47.33-2,.92-2.03,2.23.52,4.7-1.64,7.2-1.89,2.19-5.16.76-6.41-1.46-1.84-3.26-.22-11.61,4.72-10.04-.5-2.79.48-6.14.44-8.7-.03-2.82-1.56-9.42-.89-11.66.45-1.51,3.8-2.37,4.95-4.58.99-1.91.57-5.31,4.15-4.81,2.19.31,1.93,2.64,2.69,4.09.87,1.67,2.47,2.62,2.02,5.05-.26,1.4-1.79,2.11-2.06,3.07-.8,2.77,1.82,8.16-5.13,5.75Z'/%3E%3Cpath d='M385.11,80.92c.44.64.53,1.67.86,1.94.52.44,1.86.21,2.54.83,2.08,1.87-.21,9.46-.21,12.57,0,2.93,1.28,6.44.35,9.15,7.11-1.56,7.68,12.56.74,12.76-4.57.13-2.51-5.81-3.39-7.58s-3.26-.89-3.87-4.04c-.35-1.84.76-3,.91-4.78.09-1.11.44-7.64-.01-8.14-8.02,3.27-4.78-5.64-5.12-6.09-.57-.76-2.21-.72-2.44-3.37-.25-2.85,1.72-3.12,2.21-4,.68-1.21.1-3.8,1.81-4.39,4.45-1.52,3.43,2.64,4.42,4.39.22.39,1.02.48,1.2.74Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23e3eaf6' stroke-width='1.1'%3E%3Crect x='24' y='24' width='564' height='744' rx='32' stroke-dasharray='8 6 2 6'/%3E%3Ccircle cx='306' cy='396' r='84' stroke-dasharray='3 5'/%3E%3Ccircle cx='306' cy='396' r='44' stroke-dasharray='2 4'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 320px 320px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 1.65;
   overflow-x: hidden;
 }
 
-/* --------------------------------------------------------------------------
-   Subtle Central Grey Lace Backdrop (SVG 2)
-   -------------------------------------------------------------------------- */
-.lace-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-color: rgba(110, 122, 138, 0.085);
-  -webkit-mask-image: var(--svg-lace);
-  mask-image: var(--svg-lace);
-  -webkit-mask-repeat: repeat;
-  mask-repeat: repeat;
-  -webkit-mask-position: center top;
-  mask-position: center top;
-  -webkit-mask-size: min(740px, 82vw) auto;
-  mask-size: min(740px, 82vw) auto;
+button {
+  font-family: inherit;
+  cursor: pointer;
 }
 
-/* --------------------------------------------------------------------------
-   Left & Right Ornate Side Rails (Mixed Baroque SVG 1 + Lace SVG 2)
-   -------------------------------------------------------------------------- */
+/* =========================================================
+   Full-Height Side Rails, Symmetrical Dividers & Tight Glow
+   ========================================================= */
+
 .side-rail {
   position: fixed;
-  top: 0;
-  bottom: 0;
-  width: var(--rail-width);
-  z-index: 2;
+  top: 72px;
+  bottom: 14px;
+  width: 96px;
+  z-index: 5;
   pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   overflow: hidden;
-  filter: drop-shadow(0 4px 14px rgba(6, 15, 30, 0.14));
 }
 
-.side-rail--left {
-  left: 0;
+.side-rail.left {
+  left: 10px;
 }
 
-.side-rail--right {
-  right: 0;
-  transform: scaleX(-1);
+.side-rail.right {
+  right: 10px;
 }
 
-/* Base gradient fill layers masked by the vector filigree */
-.rail-layer {
-  position: absolute;
-  inset: 0;
-  background: var(--rail-gradient);
+.flourish-wide,
+.flourish-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
-/* Primary Baroque Acanthus Spine (SVG 1) */
-.rail-layer--baroque {
-  -webkit-mask-image: var(--svg-baroque);
-  mask-image: var(--svg-baroque);
-  -webkit-mask-repeat: repeat-y;
-  mask-repeat: repeat-y;
-  -webkit-mask-position: left top;
-  mask-position: left top;
-  -webkit-mask-size: 100% auto;
-  mask-size: 100% auto;
-  opacity: 0.96;
+.flourish-wide {
+  margin: 22px 0;
 }
 
-/* Secondary Chantilly Lace Underlay Trim (SVG 2) */
-.rail-layer--lace {
-  left: 18%;
-  width: 82%;
-  -webkit-mask-image: var(--svg-lace);
-  mask-image: var(--svg-lace);
-  -webkit-mask-repeat: repeat-y;
-  mask-repeat: repeat-y;
-  -webkit-mask-position: left center;
-  mask-position: left center;
-  -webkit-mask-size: 165% auto;
-  mask-size: 165% auto;
-  opacity: 0.52;
+.flourish-wide.is-flipped {
+  transform: scaleY(-1);
 }
 
-/* Top & Bottom Medallion Corner Accents (SVG 2 Corners) */
-.rail-corner {
-  position: absolute;
-  left: 0;
-  width: 115%;
-  height: clamp(130px, 18vh, 210px);
-  background: var(--rail-gradient);
-  -webkit-mask-image: var(--svg-lace);
-  mask-image: var(--svg-lace);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: 155% auto;
-  mask-size: 155% auto;
-  opacity: 0.92;
+.flourish-divider {
+  margin: 16px 0;
 }
 
-.rail-corner--top {
+/* Crisp SVG vector lace with tight, restrained blue glow */
+.lace-svg {
+  display: block;
+  overflow: visible;
+  filter:
+    drop-shadow(0 0 1.5px rgba(29, 111, 232, 0.35))
+    drop-shadow(0 0 4px rgba(122, 184, 255, 0.25));
+}
+
+.lace-svg.is-rail {
+  width: 88px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.lace-svg.is-wide {
+  width: 100%;
+  max-width: 860px;
+  height: auto;
+}
+
+.lace-svg.is-medallion {
+  width: 240px;
+  height: auto;
+}
+
+.lace-svg.is-corner {
+  width: 54px;
+  height: 54px;
+}
+
+@media (max-width: 1320px) {
+  .side-rail {
+    width: 68px;
+    opacity: 0.72;
+  }
+
+  .lace-svg.is-rail {
+    width: 64px;
+  }
+}
+
+@media (max-width: 980px) {
+  .side-rail {
+    display: none;
+  }
+}
+
+/* =========================================================
+   Sticky Header & Navigation
+   ========================================================= */
+
+.site-header {
+  position: sticky;
   top: 0;
-  -webkit-mask-position: left top;
-  mask-position: left top;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
 }
 
-.rail-corner--bottom {
-  bottom: 0;
-  -webkit-mask-position: left bottom;
-  mask-position: left bottom;
-}
-
-/* --------------------------------------------------------------------------
-   Main Content Shell
-   -------------------------------------------------------------------------- */
-.page-shell {
-  position: relative;
-  z-index: 3;
-  max-width: 820px;
+.header-inner {
+  max-width: var(--max-w);
   margin: 0 auto;
-  padding: clamp(3rem, 7vw, 6rem) calc(var(--rail-width) + 1.5rem);
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.hero {
-  text-align: center;
-  margin-bottom: 3rem;
-}
-
-.eyebrow {
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.24em;
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #2b5b9e;
-  margin-bottom: 0.75rem;
+  text-decoration: none;
+  color: var(--blue-black);
 }
 
-.hero h1 {
-  font-size: clamp(2.1rem, 4.5vw, 3.35rem);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  background: linear-gradient(135deg, #06090f 15%, #1b3b6f 58%, #4ea8de 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  margin-bottom: 1rem;
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-.subtitle {
-  max-width: 540px;
+.nav-tab,
+.nav-link {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 6px 13px;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.nav-tab:hover,
+.nav-link:hover {
+  color: var(--blue-mid);
+  border-color: var(--line-strong);
+}
+
+.nav-tab.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--blue-black), var(--blue-dark), var(--blue-mid));
+  border-color: var(--blue-dark);
+}
+
+/* =========================================================
+   Page Views & Hero Title Section
+   ========================================================= */
+
+.page-view {
+  display: none;
+}
+
+.page-view.active {
+  display: block;
+}
+
+.title-hero {
+  max-width: var(--max-w);
   margin: 0 auto;
-  color: var(--text-muted);
+  padding: 64px 28px 54px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.title-center {
+  max-width: 780px;
+  margin: 22px auto;
+}
+
+.location-tag {
+  font-size: 0.84rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue-mid);
+  margin-bottom: 10px;
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 5.4vw, 3.85rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue-black);
+  transform: scaleY(1.06);
+  transform-origin: center;
+  margin: 6px 0 12px;
+  -webkit-text-stroke: 0.25px #ffffff;
+  text-shadow: 0 0 1px rgba(11, 46, 107, 0.15);
+}
+
+.blue-bar {
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, #050811, #0b2e6b, #1d6fe8, #7ab8ff);
+  margin: 26px auto;
+}
+
+.discipline-line {
+  font-size: 1.08rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 11px 24px;
+  font-size: 0.82rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--blue-mid);
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-blue {
+  background: var(--blue-mid);
+  color: #ffffff;
+}
+
+.btn-blue:hover {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+
+.btn-white {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--blue-mid);
+}
+
+.btn-white:hover {
+  background: var(--surface-tint);
+  border-color: var(--blue-dark);
+  color: var(--blue-dark);
+}
+
+/* =========================================================
+   Subpages & Section Headers
+   ========================================================= */
+
+.subpage-wrap,
+.gallery-section {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 52px 28px 72px;
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line-strong);
+  color: var(--blue-mid);
+  padding: 8px 16px;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 26px;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.back-btn:hover {
+  border-color: var(--blue-dark);
+  color: var(--blue-dark);
+}
+
+.section-head {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 40px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-black);
+  margin-bottom: 8px;
+}
+
+.section-sub {
+  color: var(--ink-muted);
   font-size: 1.05rem;
 }
 
-.content-card {
-  background: rgba(255, 255, 255, 0.84);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(27, 59, 111, 0.14);
-  border-radius: 12px;
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-  box-shadow: 0 12px 32px rgba(11, 19, 32, 0.05);
+/* =========================================================
+   Gallery Toolbar & Cards
+   ========================================================= */
+
+.gallery-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 32px;
 }
 
-.content-card h2 {
-  font-size: 1.4rem;
+.filter-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn,
+.sort-btn {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line-strong);
+  color: var(--blue-mid);
+  padding: 8px 16px;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.filter-btn:hover,
+.sort-btn:hover {
+  border-color: var(--blue-dark);
+  color: var(--blue-dark);
+}
+
+.filter-btn.active {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+  color: #ffffff;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 28px;
+}
+
+.work-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--line);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.work-card:hover,
+.work-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  box-shadow: 0 12px 28px rgba(11, 46, 107, 0.08);
+  outline: none;
+}
+
+.work-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-tint);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.work-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+/* Shift GRAFFITI cover crop upward so the preview shows the title */
+.work-card[data-work-id="graffiti"] .work-thumb img {
+  object-position: center 12%;
+}
+
+.work-card:hover .work-thumb img {
+  transform: scale(1.03);
+}
+
+.variant-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(5, 8, 17, 0.86);
+  color: #ffffff;
+  border: 1px solid var(--blue-light);
+  padding: 3px 10px;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.work-info {
+  padding: 18px 20px 22px;
+}
+
+.work-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.work-cat {
+  color: var(--blue-mid);
   font-weight: 400;
-  color: #0d1b2a;
-  margin-bottom: 0.75rem;
 }
 
-.content-card p {
-  color: var(--text-muted);
+.work-date {
+  color: var(--ink-muted);
 }
 
-@media (max-width: 640px) {
-  :root {
-    --rail-width: 56px;
+.work-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.12rem;
+  letter-spacing: 0.06em;
+  color: var(--blue-black);
+  margin-bottom: 4px;
+}
+
+.work-medium {
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   Prose Panels, Contact Box & Coding Cards
+   ========================================================= */
+
+.prose-panel,
+.contact-box {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 36px 40px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.contact-box {
+  border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.85);
+  text-align: center;
+}
+
+.contact-line {
+  font-size: 1.12rem;
+  margin-bottom: 18px;
+}
+
+.prose-panel h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue-dark);
+  margin: 22px 0 8px;
+}
+
+.prose-panel h3:first-child {
+  margin-top: 0;
+}
+
+.prose-panel p {
+  font-size: 1.08rem;
+  margin-bottom: 14px;
+}
+
+.coding-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 26px;
+}
+
+.coding-card {
+  position: relative;
+  padding: 34px 32px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.coding-corner {
+  position: absolute;
+  pointer-events: none;
+}
+
+.coding-corner.tl {
+  top: 6px;
+  left: 6px;
+}
+
+.coding-corner.br {
+  bottom: 6px;
+  right: 6px;
+  transform: rotate(180deg);
+}
+
+.coding-tag {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-mid);
+  margin-bottom: 8px;
+}
+
+.coding-card h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.16rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.coding-card p {
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.coding-stack {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-dark);
+}
+
+/* =========================================================
+   Lightbox Modal
+   ========================================================= */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 8, 17, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(1040px, 95vw);
+  max-height: 90vh;
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  overflow: hidden;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  color: var(--blue-black);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.modal-media {
+  position: relative;
+  background: #070b14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+  max-height: 90vh;
+  padding: 24px;
+}
+
+.modal-media img {
+  max-width: 100%;
+  max-height: 82vh;
+  object-fit: contain;
+}
+
+.modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  background: rgba(5, 8, 17, 0.72);
+  border: 1px solid var(--blue-light);
+  color: #ffffff;
+  font-size: 1.4rem;
+}
+
+.modal-nav.prev {
+  left: 12px;
+}
+
+.modal-nav.next {
+  right: 12px;
+}
+
+.modal-details {
+  padding: 32px 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.45rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.modal-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.variant-pill {
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  color: var(--blue-mid);
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.variant-pill.active {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+  color: #ffffff;
+}
+
+.modal-desc {
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-top: 8px;
+}
+
+.modal-actions {
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+@media (max-width: 860px) {
+  .modal-dialog {
+    grid-template-columns: 1fr;
+    max-height: 92vh;
   }
 
-  .page-shell {
-    padding-inline: calc(var(--rail-width) + 0.85rem);
+  .modal-media {
+    max-height: 46vh;
   }
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 34px 28px 46px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
 }
