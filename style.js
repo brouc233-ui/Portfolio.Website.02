@@ -4,6 +4,20 @@
 
 const WORKS = [
   {
+    id: "graffiti",
+    title: "GRAFFITI",
+    category: "design",
+    categoryLabel: "Design",
+    date: "December 2026",
+    sortOrder: 13,
+    medium: "Research Poster, Custom Typography & Timeline Design",
+    description:
+      "Research poster examining the history of graffiti and its legitimacy within the graphic design world. Features original custom graffiti lettering designed for the piece alongside an illustrated timeline of pivotal events, political movements, and artists tracing the medium's evolution from underground street tags to mainstream cultural and industry recognition.",
+    variants: [
+      { label: "Full Poster", src: "GRAFF.png" }
+    ]
+  },
+  {
     id: "mlnw-logo",
     title: "MLNW Logo",
     category: "design",
@@ -35,33 +49,35 @@ const WORKS = [
   },
   {
     id: "soma",
-    title: "SOMA",
+    title: "SOMA (2 Editions)",
     category: "design",
     categoryLabel: "Design",
     date: "November 2026",
     sortOrder: 10,
-    medium: "Visual Identity & Graphic Design",
+    medium: "Album Cover & Visual Identity Series",
     description:
-      "Atmospheric graphic composition centered around deep cobalt and oceanic blue tones, pairing fluid visual rhythm with restrained typographic structure.",
+      "Atmospheric cover series exploring contrasting chromatic moods—deep cobalt blue and high-impact crimson red—pairing fluid ornamental rhythm with restrained typographic structure.",
     variants: [
-      { label: "Primary", src: "somablue.jpeg" }
+      { label: "Blue", src: "somablue.jpeg" },
+      { label: "Red", src: "somared.jpeg" }
     ]
   },
   {
     id: "orange-sunshine",
-    title: "Orange Sunshine (5 Colorways)",
+    title: "Orange Sunshine (6 Colorways)",
     category: "design",
     categoryLabel: "Design",
     date: "October 2026",
     sortOrder: 9,
     medium: "Brand Identity & Apparel Graphic Series · Illustrator",
     description:
-      "Multi-colorway graphic series exploring warmth, retro typography, and high-contrast color blocking across five editions: Pink, Orange, Light Blue, Dark Blue, and White.",
+      "Multi-colorway graphic series exploring warmth, retro typography, and high-contrast color blocking across six editions: Pink, Orange, Light Blue, Dark Blue, Purple, and White.",
     variants: [
       { label: "Pink", src: "osun.pink.jpeg" },
       { label: "Orange", src: "osun.orange.jpeg" },
-      { label: "Light Blue", src: "osun.lightblue.jpeg" },
-      { label: "Dark Blue", src: "osun.darkblue.jpeg" },
+      { label: "Light Blue", src: "osun.blue.jpeg" },
+      { label: "Dark Blue", src: "osun.magenta.jpeg" },
+      { label: "Purple", src: "osun.pruple.jpeg" },
       { label: "White", src: "osun.white.jpeg" }
     ]
   },
@@ -180,7 +196,7 @@ const WORKS = [
 ];
 
 /* =========================================================
-   Dot-Matrix Filigree & Orbital Star Flourish Generator
+   Dot-Matrix Filigree & Sparkling Orbital Star Generator
    ========================================================= */
 
 function mirrorHorizontal(halfRows) {
@@ -202,11 +218,18 @@ function buildDotLayer(pattern, color, dotSize = 2, gapSize = 2, className = "ba
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const dot = document.createElement("span");
+      dot.className = "flourish-dot";
       dot.style.width = `${dotSize}px`;
       dot.style.height = `${dotSize}px`;
       dot.style.borderRadius = "50%";
       if (pattern[r][c] === "1") {
         dot.style.backgroundColor = color;
+        // Randomly twinkle ~22% of dots on the primary base layer for sparkling lace effect
+        if (className === "base" && Math.random() < 0.22) {
+          dot.classList.add("is-sparkle");
+          dot.style.setProperty("--sparkle-dur", `${(2.1 + Math.random() * 2.4).toFixed(2)}s`);
+          dot.style.setProperty("--sparkle-delay", `${(Math.random() * 3.5).toFixed(2)}s`);
+        }
       }
       layer.appendChild(dot);
     }
@@ -228,7 +251,7 @@ function createLayeredFlourish(pattern, orientation = "horizontal", dotSize = 2,
   stack.appendChild(
     buildDotLayer(pattern, "rgba(45, 212, 191, 0.52)", dotSize, gapSize, "echo-turq")
   );
-  // Crisp monochrome medium-blue primary layer
+  // Crisp monochrome medium-blue primary layer with twinkling star nodes
   stack.appendChild(
     buildDotLayer(pattern, "#1d6fe8", dotSize, gapSize, "base")
   );
@@ -560,8 +583,8 @@ document.addEventListener("DOMContentLoaded", () => {
     sortBtn.addEventListener("click", () => {
       newestFirst = !newestFirst;
       sortBtn.textContent = newestFirst
-        ? "Newest First (Nov 2026 → Jul 2024)"
-        : "Oldest First (Jul 2024 → Nov 2026)";
+        ? "Newest First (Dec 2026 → Jul 2024)"
+        : "Oldest First (Jul 2024 → Dec 2026)";
       renderGallery();
     });
   }
