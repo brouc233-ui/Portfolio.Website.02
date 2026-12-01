@@ -1,5 +1,5 @@
 /* =========================================================
-   Conrad Brousseau — Portfolio Archive & Dot-Matrix Filigree
+   Conrad Brousseau — Portfolio Archive & Baroque Lace SVG System
    ========================================================= */
 
 const WORKS = [
@@ -71,13 +71,13 @@ const WORKS = [
     sortOrder: 9,
     medium: "Brand Identity & Apparel Graphic Series · Illustrator",
     description:
-      "Multi-colorway graphic series exploring warmth, retro typography, and high-contrast color blocking across six editions: Pink, Orange, Light Blue, Dark Blue, Purple, and White.",
+      "Multi-colorway graphic series exploring warmth, retro typography, and high-contrast color blocking across six editions: Dark Blue / Purple, Pink, Orange, Blue, Magenta, and White.",
     variants: [
+      { label: "Dark Blue / Purple", src: "osun.pruple.jpeg" },
       { label: "Pink", src: "osun.pink.jpeg" },
       { label: "Orange", src: "osun.orange.jpeg" },
-      { label: "Light Blue", src: "osun.blue.jpeg" },
-      { label: "Dark Blue", src: "osun.magenta.jpeg" },
-      { label: "Purple", src: "osun.pruple.jpeg" },
+      { label: "Blue", src: "osun.blue.jpeg" },
+      { label: "Magenta", src: "osun.magenta.jpeg" },
       { label: "White", src: "osun.white.jpeg" }
     ]
   },
@@ -196,191 +196,236 @@ const WORKS = [
 ];
 
 /* =========================================================
-   Dot-Matrix Filigree & Sparkling Orbital Star Generator
+   Traced Baroque Acanthus & Chantilly Lace Vector SVG Generator
+   Black -> Dark Blue -> Medium Blue -> Light Blue Gradient
    ========================================================= */
 
-function mirrorHorizontal(halfRows) {
-  return halfRows.map((leftHalf) => {
-    const rightHalf = leftHalf.split("").reverse().join("");
-    return leftHalf + rightHalf;
-  });
+let svgUid = 0;
+
+function createGradientDefs(id, vertical = false) {
+  const coords = vertical
+    ? `x1="0%" y1="0%" x2="0%" y2="100%"`
+    : `x1="0%" y1="50%" x2="100%" y2="50%"`;
+
+  const stops = vertical
+    ? `
+      <stop offset="0%" stop-color="#04070f"/>
+      <stop offset="32%" stop-color="#0b2e6b"/>
+      <stop offset="68%" stop-color="#1d6fe8"/>
+      <stop offset="100%" stop-color="#7ab8ff"/>
+    `
+    : `
+      <stop offset="0%" stop-color="#7ab8ff"/>
+      <stop offset="22%" stop-color="#1d6fe8"/>
+      <stop offset="42%" stop-color="#0b2e6b"/>
+      <stop offset="50%" stop-color="#04070f"/>
+      <stop offset="58%" stop-color="#0b2e6b"/>
+      <stop offset="78%" stop-color="#1d6fe8"/>
+      <stop offset="100%" stop-color="#7ab8ff"/>
+    `;
+
+  return `
+    <defs>
+      <linearGradient id="${id}" ${coords}>
+        ${stops}
+      </linearGradient>
+      <pattern id="${id}-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="6" height="6" fill="none" stroke="url(#${id})" stroke-width="0.65" opacity="0.72"/>
+      </pattern>
+    </defs>
+  `;
 }
 
-function buildDotLayer(pattern, color, dotSize = 2, gapSize = 2, className = "base") {
-  const rows = pattern.length;
-  const cols = pattern[0].length;
-  const layer = document.createElement("span");
-  layer.className = `flourish-layer ${className}`;
-  layer.style.gridTemplateColumns = `repeat(${cols}, ${dotSize}px)`;
-  layer.style.gridTemplateRows = `repeat(${rows}, ${dotSize}px)`;
-  layer.style.gap = `${gapSize}px`;
+// Traced from reference images: sweeping Baroque acanthus S-scroll + floral Chantilly lace medallion
+function buildVerticalRailSVG(mirror = false) {
+  const id = `lace-v-${++svgUid}`;
+  const flipAttr = mirror ? `transform="translate(110, 0) scale(-1, 1)"` : "";
 
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const dot = document.createElement("span");
-      dot.className = "flourish-dot";
-      dot.style.width = `${dotSize}px`;
-      dot.style.height = `${dotSize}px`;
-      dot.style.borderRadius = "50%";
-      if (pattern[r][c] === "1") {
-        dot.style.backgroundColor = color;
-        // Randomly twinkle ~22% of dots on the primary base layer for sparkling lace effect
-        if (className === "base" && Math.random() < 0.22) {
-          dot.classList.add("is-sparkle");
-          dot.style.setProperty("--sparkle-dur", `${(2.1 + Math.random() * 2.4).toFixed(2)}s`);
-          dot.style.setProperty("--sparkle-delay", `${(Math.random() * 3.5).toFixed(2)}s`);
-        }
-      }
-      layer.appendChild(dot);
-    }
-  }
-  return layer;
+  return `
+    <svg class="lace-svg is-rail" viewBox="0 0 110 260" xmlns="http://www.w3.org/2000/svg">
+      ${createGradientDefs(id, true)}
+      <g ${flipAttr}>
+        <!-- Primary S-curve Baroque acanthus spine -->
+        <path d="M56 4 C86 24, 96 58, 72 88 C52 112, 24 114, 22 142 C20 170, 56 184, 78 212 C94 232, 84 250, 56 258"
+              fill="none" stroke="url(#${id})" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M52 8 C80 28, 88 58, 66 86 C46 108, 18 112, 16 142 C14 172, 50 186, 72 214"
+              fill="none" stroke="url(#${id})" stroke-width="0.9" opacity="0.85"/>
+
+        <!-- Upper floral Chantilly lace blossom with honeycomb mesh -->
+        <g transform="translate(64, 48)">
+          <circle cx="0" cy="0" r="20" fill="url(#${id}-mesh)" stroke="url(#${id})" stroke-width="1.2"/>
+          <path d="M0 -24 C7 -16, 16 -16, 22 -8 C16 -2, 24 6, 18 15 C10 13, 7 22, 0 24 C-7 22, -10 13, -18 15 C-24 6, -16 -2, -22 -8 C-16 -16, -7 -16, 0 -24 Z"
+                fill="none" stroke="url(#${id})" stroke-width="1.4"/>
+          <circle cx="0" cy="0" r="6" fill="url(#${id})"/>
+          <circle cx="0" cy="0" r="2.2" fill="#ffffff"/>
+        </g>
+
+        <!-- Sweeping carved acanthus leaf fronds (upper left) -->
+        <path d="M62 74 C40 62, 18 66, 10 82 C22 78, 34 80, 44 88 C30 88, 18 94, 14 104 C28 98, 42 96, 56 96 Z"
+              fill="url(#${id})"/>
+        <path d="M42 66 C26 52, 12 56, 10 68 C8 76, 18 80, 22 72 C24 68, 18 65, 16 68"
+              fill="none" stroke="url(#${id})" stroke-width="1.15" stroke-linecap="round"/>
+
+        <!-- Mid-section Chantilly lace rosette & scalloped lattice -->
+        <g transform="translate(40, 142)">
+          <ellipse cx="0" cy="0" rx="24" ry="18" fill="url(#${id}-mesh)" stroke="url(#${id})" stroke-width="1.2"/>
+          <path d="M-24 0 C-18 -14, -6 -20, 0 -20 C6 -20, 18 -14, 24 0 C18 14, 6 20, 0 20 C-6 20, -18 14, -24 0 Z"
+                fill="none" stroke="url(#${id})" stroke-width="1.4"/>
+          <circle cx="-8" cy="0" r="3" fill="url(#${id})"/>
+          <circle cx="8" cy="0" r="3" fill="url(#${id})"/>
+          <circle cx="0" cy="-6" r="2.5" fill="url(#${id})"/>
+          <circle cx="0" cy="6" r="2.5" fill="url(#${id})"/>
+        </g>
+
+        <!-- Sweeping carved acanthus leaf fronds (lower right) -->
+        <path d="M46 174 C70 166, 92 174, 100 192 C88 186, 76 186, 66 192 C80 194, 92 202, 94 214 C80 204, 66 200, 52 196 Z"
+              fill="url(#${id})"/>
+        <!-- Fine spiral tendrils -->
+        <path d="M74 168 C90 156, 102 164, 98 176 C95 184, 86 182, 86 175"
+              fill="none" stroke="url(#${id})" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M36 204 C18 206, 10 220, 18 232 C24 240, 34 234, 30 226 C27 221, 21 224, 23 228"
+              fill="none" stroke="url(#${id})" stroke-width="1.15" stroke-linecap="round"/>
+
+        <!-- Lower floral cluster & teardrop finial -->
+        <g transform="translate(64, 224)">
+          <circle cx="0" cy="0" r="14" fill="url(#${id}-mesh)" stroke="url(#${id})" stroke-width="1.1"/>
+          <circle cx="0" cy="0" r="4.5" fill="url(#${id})"/>
+        </g>
+      </g>
+    </svg>
+  `;
 }
 
-function createLayeredFlourish(pattern, orientation = "horizontal", dotSize = 2, gapSize = 2) {
-  const stack = document.createElement("span");
-  stack.className = `flourish-stack ${
-    orientation === "vertical" ? "is-vertical" : "is-horizontal"
-  }`;
+// Long, intricate symmetrical Baroque acanthus & floral lace horizontal crossbar
+function buildWideHorizontalSVG() {
+  const id = `lace-h-${++svgUid}`;
 
-  // Semi-transparent light blue offset layer
-  stack.appendChild(
-    buildDotLayer(pattern, "rgba(122, 184, 255, 0.58)", dotSize, gapSize, "echo-light")
-  );
-  // Semi-transparent turquoise offset layer
-  stack.appendChild(
-    buildDotLayer(pattern, "rgba(45, 212, 191, 0.52)", dotSize, gapSize, "echo-turq")
-  );
-  // Crisp monochrome medium-blue primary layer with twinkling star nodes
-  stack.appendChild(
-    buildDotLayer(pattern, "#1d6fe8", dotSize, gapSize, "base")
-  );
+  const halfOrnament = `
+    <!-- Center royal Chantilly lace & acanthus medallion half -->
+    <path d="M430 8 C446 18, 456 28, 456 36 C456 44, 446 54, 430 64"
+          fill="url(#${id}-mesh)" stroke="url(#${id})" stroke-width="1.5"/>
+    <path d="M430 14 C442 22, 448 30, 448 36 C448 42, 442 50, 430 58"
+          fill="none" stroke="url(#${id})" stroke-width="1.1"/>
+    <circle cx="430" cy="36" r="5" fill="url(#${id})"/>
+    <circle cx="430" cy="36" r="1.8" fill="#ffffff"/>
 
-  return stack;
+    <!-- Primary sweeping horizontal acanthus & lace wave (430 -> 850) -->
+    <path d="M454 36 C492 12, 536 12, 574 36 C612 60, 656 60, 694 36 C732 14, 774 16, 812 36 C828 44, 842 40, 854 36"
+          fill="none" stroke="url(#${id})" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M454 36 C492 60, 536 60, 574 36 C612 12, 656 12, 694 36 C732 58, 774 56, 812 36"
+          fill="none" stroke="url(#${id})" stroke-width="1.15" opacity="0.88"/>
+
+    <!-- Lace honeycomb mesh medallions nestled inside the wave loops -->
+    <ellipse cx="514" cy="36" rx="34" ry="15" fill="url(#${id}-mesh)" stroke="url(#${id})" stroke-width="1.1"/>
+    <ellipse cx="634" cy="36" rx="34" ry="15" fill="url(#${id}-mesh)" stroke="url(#${id})" stroke-width="1.1"/>
+    <ellipse cx="754" cy="36" rx="28" ry="12" fill="url(#${id}-mesh)" stroke="url(#${id})" stroke-width="1"/>
+
+    <!-- Carved Baroque acanthus leaf plumes along upper & lower crests -->
+    <path d="M486 22 C498 8, 518 6, 534 14 C522 14, 514 17, 508 22 C518 20, 528 21, 536 26 C522 26, 506 25, 486 22 Z"
+          fill="url(#${id})"/>
+    <path d="M486 50 C498 64, 518 66, 534 58 C522 58, 514 55, 508 50 C518 52, 528 51, 536 46 C522 46, 506 47, 486 50 Z"
+          fill="url(#${id})"/>
+
+    <path d="M606 22 C618 8, 638 6, 654 14 C642 14, 634 17, 628 22 C638 20, 648 21, 656 26 C642 26, 626 25, 606 22 Z"
+          fill="url(#${id})"/>
+    <path d="M606 50 C618 64, 638 66, 654 58 C642 58, 634 55, 628 50 C638 52, 648 51, 656 46 C642 46, 626 47, 606 50 Z"
+          fill="url(#${id})"/>
+
+    <path d="M728 24 C738 12, 756 10, 770 18 C758 18, 750 20, 744 25 C754 24, 762 25, 768 29 C756 28, 742 27, 728 24 Z"
+          fill="url(#${id})"/>
+    <path d="M728 48 C738 60, 756 62, 770 54 C758 54, 750 52, 744 47 C754 48, 762 47, 768 43 C756 44, 742 45, 728 48 Z"
+          fill="url(#${id})"/>
+
+    <!-- Fine curled filigree tendrils & floral rosettes at intersections -->
+    <circle cx="574" cy="36" r="5.5" fill="url(#${id})"/>
+    <circle cx="574" cy="36" r="2" fill="#ffffff"/>
+    <circle cx="694" cy="36" r="5" fill="url(#${id})"/>
+    <circle cx="694" cy="36" r="1.8" fill="#ffffff"/>
+
+    <path d="M562 24 C554 10, 540 10, 538 18 C537 23, 544 24, 546 20"
+          fill="none" stroke="url(#${id})" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M562 48 C554 62, 540 62, 538 54 C537 49, 544 48, 546 52"
+          fill="none" stroke="url(#${id})" stroke-width="1.1" stroke-linecap="round"/>
+
+    <path d="M812 36 C824 22, 842 20, 850 28 C855 33, 848 39, 843 35"
+          fill="none" stroke="url(#${id})" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M812 36 C824 50, 842 52, 850 44 C855 39, 848 33, 843 37"
+          fill="none" stroke="url(#${id})" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="856" cy="36" r="2.6" fill="url(#${id})"/>
+  `;
+
+  return `
+    <svg class="lace-svg is-wide" viewBox="0 0 860 72" xmlns="http://www.w3.org/2000/svg">
+      ${createGradientDefs(id, false)}
+      <!-- Right half -->
+      <g>${halfOrnament}</g>
+      <!-- Exact mirrored left half -->
+      <g transform="translate(860, 0) scale(-1, 1)">${halfOrnament}</g>
+    </svg>
+  `;
 }
 
-// Symmetrical center crossbars (mirrored left-to-right) & full-height side filigree
-const FLOURISH_PATTERNS = {
-  // Symmetrical double-winged orbital star & sparkle crossbar
-  crown: mirrorHorizontal([
-    "000000000000000000000000000001",
-    "000000000000000000000000000001",
-    "000001111110000000000000000011",
-    "000110000001111000000000000001",
-    "001000111110000111100000000011",
-    "010011000001111000011110001011",
-    "010100111110000111100001101111",
-    "001111111111111111111111111111",
-    "000011111111111111111111101111",
-    "000000001000000000000000001011",
-    "000000011100010000000000000001",
-    "000000001000111000000000000001",
-    "000000000000010000000000000001"
-  ]),
-  // Symmetrical double-line baroque S-scroll crossbar
-  "scroll-wide": mirrorHorizontal([
-    "000000000000000001111111111111",
-    "000000011111000110000000000000",
-    "000001100000111001111100011111",
-    "000110011110000110000110110000",
-    "001001100001100101110100101110",
-    "001010011100100101010100101010",
-    "000110010100100011111000011111",
-    "000001101101100000000000000000",
-    "000000011110000000000000000000"
-  ]),
-  // Symmetrical spiral medallion
-  medallion: mirrorHorizontal([
-    "0000001111",
-    "0000110000",
-    "0011001111",
-    "0100110000",
-    "1001001111",
-    "1010010000",
-    "1010010111",
-    "1010010101",
-    "1001001110",
-    "0100110000",
-    "0011001111",
-    "0000110000"
-  ]),
-  // Corner scroll bracket
-  corner: [
-    "111111111110",
-    "110000000110",
-    "101111110010",
-    "101000010000",
-    "101011010000",
-    "101010010000",
-    "100111100000",
-    "110000000000",
-    "110000000000",
-    "100000000000"
-  ],
-  // Larger vertical double-line S-curve filigree rail
-  "rail-left": [
-    "000011000000000000",
-    "000101000000000000",
-    "001001000000110000",
-    "001010000001010000",
-    "000110111100010000",
-    "000011000011010000",
-    "000010111001010000",
-    "000010101001100000",
-    "000001110011000000",
-    "000000111100000000",
-    "000011001100000000",
-    "001100110011000000",
-    "010011000000110000",
-    "100100111100001100",
-    "101001000010000110",
-    "101001011010000011",
-    "010100111100000010",
-    "001110000000000110",
-    "000001111111111000",
-    "000000000011000000",
-    "000000001100110000",
-    "000000110011001100",
-    "000001001100110010",
-    "000010010011001001",
-    "000010010101001001",
-    "000001001110010010",
-    "000000110001100100",
-    "000000001110011000",
-    "000001110000000000",
-    "000110011000000000",
-    "001001100100000000",
-    "010010010100000000",
-    "010010110100000000",
-    "001001100100000000",
-    "000110001000000000",
-    "000001110000000000"
-  ]
-};
+// Symmetrical Baroque acanthus & lace medallion for modals & subpage headers
+function buildMedallionSVG() {
+  const id = `lace-m-${++svgUid}`;
+  const half = `
+    <path d="M120 8 C134 16, 142 24, 142 30 C142 36, 134 44, 120 52"
+          fill="url(#${id}-mesh)" stroke="url(#${id})" stroke-width="1.4"/>
+    <circle cx="120" cy="30" r="4.5" fill="url(#${id})"/>
+    <circle cx="120" cy="30" r="1.6" fill="#ffffff"/>
+    <path d="M142 30 C164 14, 190 14, 212 30 C222 37, 230 34, 235 30"
+          fill="none" stroke="url(#${id})" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M142 30 C164 46, 190 46, 212 30"
+          fill="none" stroke="url(#${id})" stroke-width="1" opacity="0.85"/>
+    <path d="M162 20 C172 10, 188 10, 198 18 C188 18, 180 20, 174 23 Z" fill="url(#${id})"/>
+    <path d="M162 40 C172 50, 188 50, 198 42 C188 42, 180 40, 174 37 Z" fill="url(#${id})"/>
+    <circle cx="236" cy="30" r="2.4" fill="url(#${id})"/>
+  `;
 
-// Mirror the left vertical rail horizontally for the right rail
-FLOURISH_PATTERNS["rail-right"] = FLOURISH_PATTERNS["rail-left"].map((row) =>
-  row.split("").reverse().join("")
-);
+  return `
+    <svg class="lace-svg is-medallion" viewBox="0 0 240 60" xmlns="http://www.w3.org/2000/svg">
+      ${createGradientDefs(id, false)}
+      <g>${half}</g>
+      <g transform="translate(240, 0) scale(-1, 1)">${half}</g>
+    </svg>
+  `;
+}
+
+// Corner acanthus scroll bracket for coding cards
+function buildCornerSVG() {
+  const id = `lace-c-${++svgUid}`;
+  return `
+    <svg class="lace-svg is-corner" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      ${createGradientDefs(id, true)}
+      <path d="M4 54 C4 26, 26 4, 54 4" fill="none" stroke="url(#${id})" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M10 46 C10 24, 24 10, 46 10" fill="none" stroke="url(#${id})" stroke-width="0.95" opacity="0.8"/>
+      <path d="M14 26 C18 14, 30 10, 40 12 C31 15, 25 19, 22 25 Z" fill="url(#${id})"/>
+      <circle cx="14" cy="14" r="3" fill="url(#${id})"/>
+      <circle cx="54" cy="4" r="2" fill="url(#${id})"/>
+      <circle cx="4" cy="54" r="2" fill="url(#${id})"/>
+    </svg>
+  `;
+}
 
 function mountFlourishes() {
   document.querySelectorAll("[data-flourish]").forEach((el) => {
     const type = el.getAttribute("data-flourish");
-    const pattern = FLOURISH_PATTERNS[type];
-    if (!pattern) return;
-    const isVertical = type === "rail-left" || type === "rail-right";
     el.innerHTML = "";
 
-    if (isVertical) {
-      // Repeat the scroll unit cleanly to fill the full height of the viewport
-      const unitHeight = pattern.length * 5;
-      const availableHeight = Math.max(window.innerHeight - 92, unitHeight);
+    if (type === "rail-left" || type === "rail-right") {
+      const isRight = type === "rail-right";
+      const unitHeight = 208;
+      const availableHeight = Math.max(window.innerHeight - 86, unitHeight);
       const repeats = Math.max(3, Math.ceil(availableHeight / unitHeight));
       for (let i = 0; i < repeats; i++) {
-        el.appendChild(createLayeredFlourish(pattern, "vertical", 3, 2));
+        el.insertAdjacentHTML("beforeend", buildVerticalRailSVG(isRight));
       }
-    } else {
-      el.appendChild(createLayeredFlourish(pattern, "horizontal", 2, 2));
+    } else if (type === "crown" || type === "scroll-wide") {
+      el.innerHTML = buildWideHorizontalSVG();
+    } else if (type === "medallion") {
+      el.innerHTML = buildMedallionSVG();
+    } else if (type === "corner") {
+      el.innerHTML = buildCornerSVG();
     }
   });
 }
