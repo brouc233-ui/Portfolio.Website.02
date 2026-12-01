@@ -3,215 +3,387 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Conrad Brousseau — Graphic Design &amp; Visual Art</title>
+  <title>Conrad Brousseau | Design, Illustration &amp; Web</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="main.css?v=15" />
+  <link rel="stylesheet" href="main.css?v=16" />
 </head>
 <body>
   <!-- Decorative vertical Baroque acanthus & Chantilly lace flourishes on left and right margins -->
   <div class="side-rail left" data-flourish="rail-left" aria-hidden="true"></div>
   <div class="side-rail right" data-flourish="rail-right" aria-hidden="true"></div>
 
-  <!-- Top Navigation -->
+  <!-- Top Utility Bar -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#top" class="brand" data-view-target="home">Conrad Brousseau</a>
-      <nav class="site-nav" aria-label="Main Navigation">
-        <button type="button" class="nav-tab active" data-view-target="home">Archive</button>
-        <a href="#gallery-section" class="nav-link" data-jump-home="#gallery-section">Works</a>
-        <button type="button" class="nav-tab" data-view-target="coding">Coding</button>
+      <a href="#top" class="brand-id" data-view-target="home">
+        <span class="brand-name">Conrad Brousseau</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-tag">Portfolio Website</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-tab active" data-view-target="home">Work</button>
+        <a href="#gallery" class="nav-jump" data-jump-home="#gallery">Gallery</a>
         <button type="button" class="nav-tab" data-view-target="about">About</button>
-        <button type="button" class="nav-tab" data-view-target="resume">Resume</button>
         <button type="button" class="nav-tab" data-view-target="contact">Contact</button>
+        <button type="button" class="nav-tab" data-view-target="coding">Coding</button>
+        <a href="#resume" class="nav-tab" data-view-target="resume">Resume</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- ==================== HOME / ARCHIVE VIEW ==================== -->
-    <section id="view-home" class="page-view active">
-      <div class="title-hero">
+    <!-- ==================== HOME VIEW (HERO + GALLERY) ==================== -->
+    <div id="view-home" class="page-view active">
+      <!-- Centered Title Section -->
+      <section id="title" class="title-hero">
         <div class="flourish-wide" data-flourish="crown" aria-hidden="true"></div>
 
         <div class="title-center">
-          <p class="location-tag">New York · Portfolio Archive (2024 – 2026)</p>
-          <h1 class="site-title">Conrad Brousseau</h1>
-          <div class="blue-bar"></div>
-          <p class="discipline-line">Graphic Design · Typography · Visual Identity · Fine Art</p>
+          <p class="location-tag">New York, NY</p>
+          <h1 class="main-title">Conrad Brousseau</h1>
+          <div class="blue-bar" aria-hidden="true"></div>
+          <p class="discipline-line">
+            Graphic design, logos, brand identity, illustration, architectural drawing, portraiture, web &amp; interaction design
+          </p>
 
-          <div class="hero-actions">
-            <a href="#gallery-section" class="btn btn-blue" data-jump-home="#gallery-section">Explore Works</a>
-            <button type="button" class="btn btn-white" data-view-target="about">About &amp; Statement</button>
+          <div class="title-links">
+            <a href="#gallery" class="btn-blue">Artwork &amp; Design</a>
+            <button type="button" class="btn-white" data-view-target="about">About Me</button>
+            <button type="button" class="btn-white" data-view-target="contact">Contact</button>
+            <button type="button" class="btn-white" data-view-target="coding">Coding Projects</button>
+            <a href="#resume" class="btn-white" data-view-target="resume">Resume</a>
           </div>
         </div>
 
-        <div class="flourish-wide is-flipped" data-flourish="scroll-wide" aria-hidden="true"></div>
-      </div>
+        <div class="flourish-wide" data-flourish="scroll-wide" aria-hidden="true"></div>
+      </section>
 
-      <!-- Archive Controls & Gallery -->
-      <section id="gallery-section" class="gallery-section">
+      <!-- Chronological Artwork & Design Gallery -->
+      <section id="gallery" class="section">
         <div class="section-head">
-          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
-          <h2 class="section-title">Selected Works</h2>
-          <p class="section-sub">Filter by discipline or toggle chronological order</p>
+          <h2>Artwork &amp; Design</h2>
+          <p class="section-sub">Chronological archive of illustrations, architectural drawings, logos, posters, and brand design</p>
+          <div class="flourish-divider" data-flourish="scroll-wide" aria-hidden="true"></div>
         </div>
 
-        <div class="gallery-toolbar">
-          <div class="filter-group" role="group" aria-label="Filter works">
-            <button type="button" class="filter-btn active" data-filter="all">All (14)</button>
-            <button type="button" class="filter-btn" data-filter="design">Design</button>
-            <button type="button" class="filter-btn" data-filter="artwork">Artwork</button>
+        <div class="gallery-controls">
+          <div class="filter-group" role="tablist" aria-label="Filter gallery">
+            <button class="filter-btn active" data-filter="all" type="button">All Work (14)</button>
+            <button class="filter-btn" data-filter="artwork" type="button">Artwork (7)</button>
+            <button class="filter-btn" data-filter="design" type="button">Design (7)</button>
           </div>
-          <button type="button" id="sort-toggle" class="sort-btn">
-            Newest First (Dec 2026 → Jul 2024)
+
+          <button id="sort-toggle" class="sort-btn" type="button">
+            Newest First (Dec 2026 &rarr; Jul 2024)
           </button>
         </div>
 
+        <p class="gallery-note">Click any piece to view it full-size, switch between series variants, or read about how it was made</p>
+
         <div id="gallery-grid" class="gallery-grid"></div>
       </section>
-    </section>
+    </div>
 
-    <!-- ==================== CODING VIEW ==================== -->
-    <section id="view-coding" class="page-view">
-      <div class="subpage-wrap">
-        <button type="button" class="back-btn" data-view-target="home">&larr; Back to Archive</button>
-
-        <div class="section-head">
-          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
-          <h2 class="section-title">Creative Coding &amp; Web Systems</h2>
-          <p class="section-sub">Interactive interfaces, procedural SVG filigree, and front-end engineering</p>
+    <!-- ==================== ABOUT TAB VIEW ==================== -->
+    <div id="view-about" class="page-view">
+      <section id="about" class="section subpage-section">
+        <div class="subpage-top">
+          <button type="button" class="back-btn" data-view-target="home">&larr; Back to Artwork &amp; Design</button>
         </div>
 
-        <div class="coding-grid">
-          <article class="coding-card">
+        <div class="section-head">
+          <h2>About Me</h2>
+          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-body">
+          <p class="about-lead">
+            I'm a graphic designer and illustrator working across branding, web design, and architectural drawing. I care most about strong visual storytelling and building clear identities from scratch.
+          </p>
+          <p class="about-text">
+            I started out in traditional drawing and oil painting, scored a 5 on AP Art, and attended summer programs at UCLA and MICA. I'm currently studying Communication Design at Parsons School of Design (Class of 2029).
+          </p>
+
+          <div class="title-links">
+            <button type="button" class="btn-blue" data-view-target="contact">Get in Touch &rarr;</button>
+            <a href="#resume" class="btn-white" data-view-target="resume">View Resume</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CONTACT TAB VIEW ==================== -->
+    <div id="view-contact" class="page-view">
+      <section id="contact" class="section subpage-section">
+        <div class="subpage-top">
+          <button type="button" class="back-btn" data-view-target="home">&larr; Back to Artwork &amp; Design</button>
+        </div>
+
+        <div class="section-head">
+          <h2>Contact &amp; Links</h2>
+          <p class="section-sub">Reach out for commissions, design work, collaborations, or inquiries</p>
+          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-body">
+          <div class="contact-box">
+            <a href="mailto:brouc233@newschool.edu" class="contact-line">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">brouc233@newschool.edu</span>
+            </a>
+            <a href="tel:+16504315776" class="contact-line">
+              <span class="contact-label">Phone</span>
+              <span class="contact-value">(650) 431-5776</span>
+            </a>
+            <a href="https://www.instagram.com/designbyhadocean/" target="_blank" rel="noopener noreferrer" class="contact-line">
+              <span class="contact-label">Art Instagram</span>
+              <span class="contact-value">@designbyhadocean &nearr;</span>
+            </a>
+            <a href="https://www.linkedin.com/in/conrad-brousseau-75434236b/" target="_blank" rel="noopener noreferrer" class="contact-line">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">Conrad Brousseau &nearr;</span>
+            </a>
+            <a href="https://app.joinhandshake.com/" target="_blank" rel="noopener noreferrer" class="contact-line">
+              <span class="contact-label">Handshake</span>
+              <span class="contact-value">Student Profile &nearr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CODING TAB VIEW ==================== -->
+    <div id="view-coding" class="page-view">
+      <section id="coding" class="section subpage-section">
+        <div class="subpage-top">
+          <button type="button" class="back-btn" data-view-target="home">&larr; Back to Artwork &amp; Design</button>
+        </div>
+
+        <div class="section-head">
+          <h2>Coding &amp; Interactive Web</h2>
+          <p class="section-sub">Websites, digital exhibitions, and browser instruments built with HTML, CSS, JavaScript, and p5.js</p>
+          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
+        </div>
+
+        <div class="coding-list">
+          <a href="https://brouc233-ui.github.io/Conrad---Project-09---INT-REC/" target="_blank" rel="noopener noreferrer" class="coding-item">
             <span class="coding-corner tl" data-flourish="corner" aria-hidden="true"></span>
             <span class="coding-corner br" data-flourish="corner" aria-hidden="true"></span>
-            <p class="coding-tag">SVG &amp; Generative Ornament</p>
-            <h3>Baroque &amp; Chantilly Lace Engine</h3>
-            <p>
-              Procedural vector system synthesizing traced Baroque acanthus curves and Chantilly lace motifs with multi-stop obsidian-to-ice-blue gradients.
-            </p>
-            <span class="coding-stack">HTML5 · CSS3 · Vanilla JavaScript · SVG</span>
-          </article>
+            <div class="coding-tag">Interactive Instrument &middot; p5.js</div>
+            <h3>Starry Night Keyboard</h3>
+            <p>An interactive browser piano where typing on your QWERTY keyboard plays synthesized notes and fills a night sky with three-tone blue pixel stars and constellations.</p>
+            <span class="coding-link">Open Website &nearr;</span>
+          </a>
 
-          <article class="coding-card">
+          <a href="https://brouc233-ui.github.io/f26.int.rec.project08.tidesoftime.conradbrousseau/" target="_blank" rel="noopener noreferrer" class="coding-item">
             <span class="coding-corner tl" data-flourish="corner" aria-hidden="true"></span>
             <span class="coding-corner br" data-flourish="corner" aria-hidden="true"></span>
-            <p class="coding-tag">Information Architecture</p>
-            <h3>Multi-Edition Archive &amp; Lightbox</h3>
-            <p>
-              State-driven portfolio archive supporting real-time discipline filtering, chronological sorting, colorway switching, and keyboard navigation.
-            </p>
-            <span class="coding-stack">DOM State · Responsive Grid · Accessibility</span>
-          </article>
-        </div>
-      </div>
-    </section>
+            <div class="coding-tag">Generative Clock &middot; Web</div>
+            <h3>Tides of Time: Ocean-Themed Clock</h3>
+            <p>A live browser clock inspired by ocean tides, translating hours, minutes, and seconds into shifting coastal water movement.</p>
+            <span class="coding-link">Open Website &nearr;</span>
+          </a>
 
-    <!-- ==================== ABOUT VIEW ==================== -->
-    <section id="view-about" class="page-view">
-      <div class="subpage-wrap">
-        <button type="button" class="back-btn" data-view-target="home">&larr; Back to Archive</button>
+          <a href="https://brouc233-ui.github.io/Mt.Olympus.v1/" target="_blank" rel="noopener noreferrer" class="coding-item">
+            <span class="coding-corner tl" data-flourish="corner" aria-hidden="true"></span>
+            <span class="coding-corner br" data-flourish="corner" aria-hidden="true"></span>
+            <div class="coding-tag">Interactive Narrative &middot; Web</div>
+            <h3>Mt. Olympus</h3>
+            <p>An interactive web project exploring classical mythology through spatial layout, visual storytelling, and screen-based navigation.</p>
+            <span class="coding-link">Open Website &nearr;</span>
+          </a>
+
+          <a href="https://kima295-arch.github.io/Art-Exhibition/" target="_blank" rel="noopener noreferrer" class="coding-item">
+            <span class="coding-corner tl" data-flourish="corner" aria-hidden="true"></span>
+            <span class="coding-corner br" data-flourish="corner" aria-hidden="true"></span>
+            <div class="coding-tag">Collaborative Exhibition &middot; Web</div>
+            <h3>3-Artist Group Art Exhibition</h3>
+            <p>A collaborative online gallery built with two fellow artists to curate and present our work together in an interactive browser space.</p>
+            <span class="coding-link">Open Website &nearr;</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== RESUME TAB VIEW ==================== -->
+    <div id="view-resume" class="page-view">
+      <section id="resume" class="section subpage-section">
+        <div class="subpage-top">
+          <button type="button" class="back-btn" data-view-target="home">&larr; Back to Artwork &amp; Design</button>
+        </div>
 
         <div class="section-head">
-          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
-          <h2 class="section-title">About Conrad Brousseau</h2>
-          <p class="section-sub">Graphic Designer &amp; Visual Artist</p>
+          <h2>Resume</h2>
+          <p class="section-sub">Education, work experience, and tools</p>
+          <div class="flourish-divider" data-flourish="scroll-wide" aria-hidden="true"></div>
         </div>
 
-        <div class="prose-panel">
-          <p>
-            Conrad Brousseau is a graphic designer and visual artist whose work spans custom typography, brand identity, editorial posters, album packaging, and architectural illustration.
-          </p>
-          <p>
-            Drawing from both classical ornamental traditions—such as Gothic architecture and Baroque Chantilly lace—and contemporary digital subcultures, his practice explores the tension between intricate historical craft and stark modern geometry.
-          </p>
+        <div class="resume-columns">
+          <div class="resume-col">
+            <h3 class="resume-cat">Education</h3>
+
+            <div class="resume-entry">
+              <div class="resume-row-top">
+                <h4>Parsons, The New School</h4>
+                <span class="resume-date">Expected 2029</span>
+              </div>
+              <p class="resume-place">New York, NY &middot; Communication Design</p>
+              <p class="resume-note">Freshman year GPA: 4.0</p>
+            </div>
+
+            <div class="resume-entry">
+              <div class="resume-row-top">
+                <h4>Woodside Priory School</h4>
+                <span class="resume-date">Graduated 2025</span>
+              </div>
+              <p class="resume-place">Portola Valley, CA &middot; GPA: 3.89</p>
+              <p class="resume-note">5 on AP Art &middot; Model UN &middot; Varsity Swim Team &middot; Varsity Water Polo</p>
+            </div>
+
+            <div class="resume-entry">
+              <div class="resume-row-top">
+                <h4>Maryland Institute College of Art</h4>
+                <span class="resume-date">Summer 2024</span>
+              </div>
+              <p class="resume-place">Baltimore, MD</p>
+              <p class="resume-note">Summer pre-college program in Graphic Design and Illustration</p>
+            </div>
+
+            <div class="resume-entry">
+              <div class="resume-row-top">
+                <h4>Experiment International Living</h4>
+                <span class="resume-date">Summer 2022</span>
+              </div>
+              <p class="resume-place">Paris &amp; Biarritz, France</p>
+              <p class="resume-note">Homestay exchange &middot; Language and Photography study abroad program</p>
+            </div>
+
+            <h3 class="resume-cat spaced">Tools &amp; Strengths</h3>
+            <div class="skill-list">
+              <span>Adobe Illustrator</span>
+              <span>Adobe InDesign</span>
+              <span>Adobe Photoshop</span>
+              <span>Procreate</span>
+              <span>Canva</span>
+              <span>HTML / CSS / JS</span>
+              <span>p5.js</span>
+              <span>Social Media</span>
+              <span>Leadership</span>
+              <span>Research</span>
+              <span>Visual Storytelling</span>
+              <span>CPR + AED Certified</span>
+            </div>
+          </div>
+
+          <div class="resume-col">
+            <h3 class="resume-cat">Experience</h3>
+
+            <div class="resume-entry">
+              <div class="resume-row-top">
+                <h4>LifeMoves: Program Lead</h4>
+                <span class="resume-date">Jun - Aug 2026</span>
+              </div>
+              <ul class="resume-bullets">
+                <li>Directed a 9-week summer program serving 35 children and led volunteer counselors to coordinate 5 field trips.</li>
+                <li>Managed a $3,000 program budget, delivering all planned activities on budget by sourcing donated materials.</li>
+                <li>Co-designed the curriculum with program staff, increasing positive feedback from families.</li>
+              </ul>
+            </div>
+
+            <div class="resume-entry">
+              <div class="resume-row-top">
+                <h4>Propel Earth: Social Media Manager / Graphic Designer</h4>
+                <span class="resume-date">Aug 2025 - Jan 2026</span>
+              </div>
+              <ul class="resume-bullets">
+                <li>Positioned Propel Earth at climate events including Davos Consortium Climate Week, helping grow the client base.</li>
+                <li>Managed social media strategy by creating ads and graphics to build brand awareness.</li>
+                <li>Delivered talks to partners and potential clients to promote the company's design services.</li>
+              </ul>
+            </div>
+
+            <div class="resume-entry">
+              <div class="resume-row-top">
+                <h4>PyBay: Merch &amp; Social Media Designer</h4>
+                <span class="resume-date">Jun 2024 - Sep 2025</span>
+              </div>
+              <ul class="resume-bullets">
+                <li>Designed graphics, merchandise, social media posts, and banners for PyBay Conferences.</li>
+                <li>Collaborated with event organizers to take designs from early concept through final production.</li>
+              </ul>
+            </div>
+
+            <div class="resume-entry">
+              <div class="resume-row-top">
+                <h4>Walking Tree Travel: Painter, Volunteer</h4>
+                <span class="resume-date">Mar - Apr 2024</span>
+              </div>
+              <ul class="resume-bullets">
+                <li>Volunteered in Maricao, Puerto Rico with Fundaci&oacute;n Bucarabon to rebuild and repaint homes damaged during Hurricane Maria for two local families.</li>
+              </ul>
+            </div>
+
+            <div class="resume-entry">
+              <div class="resume-row-top">
+                <h4>Woodside Priory School: Set Building / Muralist</h4>
+                <span class="resume-date">Dec 2022 - May 2025</span>
+              </div>
+              <ul class="resume-bullets">
+                <li>Built theatre sets across multiple stage productions and painted a public mural for the College Counseling Department.</li>
+              </ul>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ==================== RESUME VIEW ==================== -->
-    <section id="view-resume" class="page-view">
-      <div class="subpage-wrap">
-        <button type="button" class="back-btn" data-view-target="home">&larr; Back to Archive</button>
-
-        <div class="section-head">
-          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
-          <h2 class="section-title">Resume &amp; Practice</h2>
-          <p class="section-sub">Skills, Mediums &amp; Selected Archive Milestones</p>
-        </div>
-
-        <div class="prose-panel">
-          <h3>Core Disciplines</h3>
-          <p>
-            Brand Identity &amp; Logo Systems · Custom Typography &amp; Lettering · Editorial &amp; Poster Design · Album Packaging · Architectural &amp; Figurative Illustration · Front-End Web Development
-          </p>
-          <h3>Tools &amp; Technologies</h3>
-          <p>
-            Adobe Illustrator · Adobe Photoshop · Adobe InDesign · HTML5 / CSS3 / JavaScript · SVG Vector Illustration
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CONTACT VIEW ==================== -->
-    <section id="view-contact" class="page-view">
-      <div class="subpage-wrap">
-        <button type="button" class="back-btn" data-view-target="home">&larr; Back to Archive</button>
-
-        <div class="section-head">
-          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
-          <h2 class="section-title">Contact</h2>
-          <p class="section-sub">Commissions, Collaborations &amp; Inquiries</p>
-        </div>
-
-        <div class="contact-box">
-          <p class="contact-line">Available for freelance design, identity systems, and visual art commissions.</p>
-          <p class="contact-line">
-            <a href="mailto:conrad@brousseau.design" class="btn btn-blue">Get in Touch</a>
-          </p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
-  <!-- Site Footer -->
   <footer class="site-footer">
-    <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
-    <p>&copy; 2026 Conrad Brousseau. All Rights Reserved.</p>
+    <div class="flourish-wide" data-flourish="crown" aria-hidden="true"></div>
+    <p>Conrad Brousseau &middot; New York, NY &middot; 2026</p>
   </footer>
 
   <!-- Lightbox Modal -->
-  <div id="work-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div id="work-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-dialog">
-      <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+    <div class="modal-panel">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close modal">Close &times;</button>
 
       <div class="modal-media">
-        <button type="button" id="prev-work" class="modal-nav prev" aria-label="Previous work">&#8249;</button>
-        <img id="modal-img" src="" alt="" />
-        <button type="button" id="next-work" class="modal-nav next" aria-label="Next work">&#8250;</button>
+        <div class="modal-image-frame">
+          <img id="modal-img" src="" alt="" />
+        </div>
+        <div id="modal-variants" class="modal-variants"></div>
       </div>
 
-      <div class="modal-details">
-        <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
-        <div class="modal-meta">
-          <span id="modal-category" class="work-cat"></span>
-          <span id="modal-date" class="work-date"></span>
+      <div class="modal-sidebar">
+        <div class="modal-tabs" role="tablist">
+          <button class="modal-tab active" data-tab="details" type="button">About This Piece</button>
+          <button id="modal-about-jump" class="modal-tab" type="button">About Conrad &rarr;</button>
         </div>
-        <h2 id="modal-title" class="modal-title"></h2>
-        <p id="modal-medium" class="work-medium"></p>
-        <div id="modal-variants" class="modal-variants"></div>
-        <p id="modal-desc" class="modal-desc"></p>
-        <div class="modal-actions">
-          <button type="button" id="modal-about-jump" class="btn btn-white">About the Artist</button>
+
+        <div id="tab-details" class="modal-tab-content active">
+          <div class="modal-meta">
+            <span id="modal-category" class="blue-pill"></span>
+            <span id="modal-date" class="modal-date"></span>
+          </div>
+          <h2 id="modal-title" class="modal-title"></h2>
+          <p id="modal-medium" class="modal-medium"></p>
+          <div class="flourish-modal" data-flourish="medallion" aria-hidden="true"></div>
+          <p id="modal-desc" class="modal-desc"></p>
+
+          <div class="modal-nav">
+            <button id="prev-work" type="button">&larr; Previous</button>
+            <button id="next-work" type="button">Next &rarr;</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="style.js?v=15"></script>
+  <script src="style.js?v=16"></script>
 </body>
 </html>
