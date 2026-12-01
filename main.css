@@ -1,6 +1,6 @@
 /* =========================================================
    Conrad Brousseau — Minimal White & Three-Tone Blue System
-   PCMungjyo / Death Note Ultra-Thin Serif & Sparkling Lace
+   PCMungjyo / Serif & Baroque Acanthus Lace
    ========================================================= */
 
 :root {
@@ -9,10 +9,11 @@
   --surface-tint: #f7faff;
   --ink: #0f172a;
   --ink-muted: #526077;
+  --blue-black: #050811;
   --blue-light: #7ab8ff;
   --blue-mid: #1d6fe8;
   --blue-dark: #0b2e6b;
-  --turquoise-soft: rgba(45, 212, 191, 0.38);
+  --turquoise-soft: rgba(45, 212, 191, 0.25);
   --line: #dbe7fb;
   --line-strong: #9cc4ff;
   --max-w: 1120px;
@@ -33,7 +34,11 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  /* Subtle light-grey Baroque acanthus & lace watermark tiled across white background */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23e8eef7' stroke-width='0.9'%3E%3Cpath d='M110 18 C132 42, 152 68, 134 102 C120 128, 86 126, 78 102 C72 82, 92 68, 108 80 C118 88, 114 104, 102 104'/%3E%3Cpath d='M110 202 C88 178, 68 152, 86 118 C100 92, 134 94, 142 118 C148 138, 128 152, 112 140 C102 132, 106 116, 118 116'/%3E%3Cpath d='M18 110 C42 88, 68 68, 102 86 C128 100, 126 134, 102 142 C82 148, 68 128, 80 112'/%3E%3Cpath d='M202 110 C178 132, 152 152, 118 134 C92 120, 94 86, 118 78 C138 72, 152 92, 140 108'/%3E%3Ccircle cx='110' cy='110' r='16' stroke-dasharray='2 3'/%3E%3Ccircle cx='110' cy='110' r='4'/%3E%3Ccircle cx='0' cy='0' r='22' stroke-dasharray='2 4'/%3E%3Ccircle cx='220' cy='0' r='22' stroke-dasharray='2 4'/%3E%3Ccircle cx='0' cy='220' r='22' stroke-dasharray='2 4'/%3E%3Ccircle cx='220' cy='220' r='22' stroke-dasharray='2 4'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
   color: var(--ink);
   font-family: var(--font-serif);
   font-weight: 300;
@@ -59,69 +64,14 @@ button {
 }
 
 /* =========================================================
-   Keyframes for Sparkling & Breathing Blue Lace Filigree
-   ========================================================= */
-
-@keyframes laceGlowPulse {
-  0%, 100% {
-    filter:
-      drop-shadow(0 0 3px rgba(29, 111, 232, 0.45))
-      drop-shadow(0 0 9px rgba(45, 212, 191, 0.38))
-      drop-shadow(0 0 16px rgba(122, 184, 255, 0.32));
-  }
-  50% {
-    filter:
-      drop-shadow(0 0 6px rgba(29, 111, 232, 0.85))
-      drop-shadow(0 0 15px rgba(45, 212, 191, 0.72))
-      drop-shadow(0 0 26px rgba(122, 184, 255, 0.65));
-  }
-}
-
-@keyframes echoFloatVerticalLight {
-  0%, 100% { transform: translate(-6px, -2px); opacity: 0.62; }
-  50%      { transform: translate(-8px, 1px);  opacity: 0.92; }
-}
-
-@keyframes echoFloatVerticalTurq {
-  0%, 100% { transform: translate(6px, 2px);  opacity: 0.56; }
-  50%      { transform: translate(8px, -1px); opacity: 0.88; }
-}
-
-@keyframes echoFloatHorizLight {
-  0%, 100% { transform: translate(0, -3px); opacity: 0.62; }
-  50%      { transform: translate(0, -4.5px); opacity: 0.92; }
-}
-
-@keyframes echoFloatHorizTurq {
-  0%, 100% { transform: translate(0, 3px); opacity: 0.56; }
-  50%      { transform: translate(0, 4.5px); opacity: 0.88; }
-}
-
-@keyframes dotSparkle {
-  0%, 100% {
-    opacity: 0.78;
-    transform: scale(1);
-    box-shadow: none;
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.42);
-    background-color: #ffffff;
-    box-shadow:
-      0 0 4px #ffffff,
-      0 0 8px #7ab8ff,
-      0 0 13px #2dd4bf;
-  }
-}
-
-/* =========================================================
-   Full-Height Side Rails, Symmetrical Dividers & Neon Glow
+   Full-Height Side Rails, Symmetrical Dividers & Tight Glow
    ========================================================= */
 
 .side-rail {
   position: fixed;
-  top: 74px;
-  bottom: 18px;
+  top: 72px;
+  bottom: 14px;
+  width: 96px;
   z-index: 5;
   pointer-events: none;
   display: flex;
@@ -132,11 +82,11 @@ button {
 }
 
 .side-rail.left {
-  left: 18px;
+  left: 10px;
 }
 
 .side-rail.right {
-  right: 18px;
+  right: 10px;
 }
 
 .flourish-wide,
@@ -145,10 +95,11 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;
 }
 
 .flourish-wide {
-  margin: 20px 0;
+  margin: 22px 0;
 }
 
 .flourish-divider {
@@ -160,61 +111,35 @@ button {
   margin: 16px 0;
 }
 
-.flourish-stack {
-  position: relative;
-  display: inline-block;
-  animation: laceGlowPulse 4.2s ease-in-out infinite;
+/* Crisp SVG vector lace with tight, restrained blue glow (no heavy blur) */
+.lace-svg {
+  display: block;
+  overflow: visible;
+  filter:
+    drop-shadow(0 0 1.5px rgba(29, 111, 232, 0.35))
+    drop-shadow(0 0 4px rgba(122, 184, 255, 0.25));
 }
 
-.flourish-layer {
-  display: inline-grid;
-  pointer-events: none;
+.lace-svg.is-rail {
+  width: 88px;
+  height: auto;
+  flex-shrink: 0;
 }
 
-.flourish-layer.base {
-  position: relative;
-  z-index: 2;
-  filter: drop-shadow(0 0 3px rgba(29, 111, 232, 0.65));
+.lace-svg.is-wide {
+  width: 100%;
+  max-width: 860px;
+  height: auto;
 }
 
-.flourish-layer.echo-light,
-.flourish-layer.echo-turq {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
+.lace-svg.is-medallion {
+  width: 240px;
+  height: auto;
 }
 
-/* Individual twinkling sparkle dots injected by JS */
-.flourish-dot.is-sparkle {
-  animation: dotSparkle var(--sparkle-dur, 2.8s) ease-in-out infinite;
-  animation-delay: var(--sparkle-delay, 0s);
-}
-
-/* Vertical side rails: animated offset left and right */
-.flourish-stack.is-vertical .flourish-layer.echo-light {
-  transform: translate(-6px, -2px);
-  filter: drop-shadow(0 0 6px rgba(122, 184, 255, 0.8));
-  animation: echoFloatVerticalLight 5s ease-in-out infinite;
-}
-
-.flourish-stack.is-vertical .flourish-layer.echo-turq {
-  transform: translate(6px, 2px);
-  filter: drop-shadow(0 0 6px rgba(45, 212, 191, 0.8));
-  animation: echoFloatVerticalTurq 5s ease-in-out infinite;
-}
-
-/* Horizontal cross bars & medallions: symmetrical stack with animated top/bottom shimmer */
-.flourish-stack.is-horizontal .flourish-layer.echo-light {
-  transform: translate(0, -3px);
-  filter: drop-shadow(0 0 5px rgba(122, 184, 255, 0.8));
-  animation: echoFloatHorizLight 4.4s ease-in-out infinite;
-}
-
-.flourish-stack.is-horizontal .flourish-layer.echo-turq {
-  transform: translate(0, 3px);
-  filter: drop-shadow(0 0 5px rgba(45, 212, 191, 0.8));
-  animation: echoFloatHorizTurq 4.4s ease-in-out infinite;
+.lace-svg.is-corner {
+  width: 54px;
+  height: 54px;
 }
 
 @media (max-width: 1320px) {
@@ -324,14 +249,14 @@ button {
 .title-hero {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 68px 28px 56px;
+  padding: 64px 28px 54px;
   text-align: center;
   border-bottom: 1px solid var(--line);
 }
 
 .title-center {
   max-width: 780px;
-  margin: 26px auto;
+  margin: 22px auto;
 }
 
 .location-tag {
@@ -355,15 +280,13 @@ button {
   transform-origin: center;
   margin: 6px 0 12px;
   -webkit-text-stroke: 0.25px #ffffff;
-  text-shadow: 0 0 1px rgba(11, 46, 107, 0.15);
 }
 
 .blue-bar {
   width: 64px;
   height: 1px;
-  background: var(--blue-mid);
+  background: linear-gradient(90deg, #050811, #0b2e6b, #1d6fe8, #7ab8ff);
   margin: 26px auto;
-  box-shadow: 0 0 12px rgba(45, 212, 191, 0.75);
 }
 
 .discipline-line {
@@ -393,13 +316,12 @@ button {
   letter-spacing: 0.09em;
   text-transform: uppercase;
   border: 1px solid var(--blue-mid);
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .btn-blue {
   background: var(--blue-mid);
   color: #ffffff;
-  box-shadow: 0 2px 12px var(--turquoise-soft);
 }
 
 .btn-blue:hover {
@@ -408,7 +330,7 @@ button {
 }
 
 .btn-white {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.9);
   color: var(--blue-mid);
 }
 
@@ -437,7 +359,7 @@ button {
 }
 
 .back-btn {
-  background: none;
+  background: rgba(255, 255, 255, 0.9);
   border: 1px solid var(--line-strong);
   color: var(--blue-mid);
   padding: 8px 16px;
@@ -455,7 +377,7 @@ button {
 
 .section-head {
   text-align: center;
-  max-width: 700px;
+  max-width: 820px;
   margin: 0 auto 40px;
 }
 
@@ -496,7 +418,7 @@ button {
 
 .filter-btn,
 .sort-btn {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--line-strong);
   color: var(--blue-mid);
   padding: 8px 16px;
@@ -651,6 +573,7 @@ button {
 
 .contact-box {
   border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.85);
 }
 
 .contact-line {
@@ -711,13 +634,13 @@ button {
 }
 
 .coding-corner.tl {
-  top: 8px;
-  left: 8px;
+  top: 6px;
+  left: 6px;
 }
 
 .coding-corner.br {
-  bottom: 8px;
-  right: 8px;
+  bottom: 6px;
+  right: 6px;
   transform: rotate(180deg);
 }
 
@@ -850,6 +773,7 @@ button {
 
 .site-footer {
   border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
   padding: 34px 28px 46px;
   text-align: center;
   color: var(--ink-muted);
