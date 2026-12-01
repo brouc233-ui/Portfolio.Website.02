@@ -3,46 +3,215 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lace &amp; Baroque Frame Layout</title>
-  <link rel="stylesheet" href="main.css" />
+  <title>Conrad Brousseau — Graphic Design &amp; Visual Art</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="main.css?v=15" />
 </head>
 <body>
-  <!-- Subtle Central Stippled/Chantilly Lace Backdrop -->
-  <div class="lace-backdrop" aria-hidden="true"></div>
+  <!-- Decorative vertical Baroque acanthus & Chantilly lace flourishes on left and right margins -->
+  <div class="side-rail left" data-flourish="rail-left" aria-hidden="true"></div>
+  <div class="side-rail right" data-flourish="rail-right" aria-hidden="true"></div>
 
-  <!-- Left & Right Ornate Baroque + Lace Side Rails -->
-  <aside class="side-rail side-rail--left" aria-hidden="true">
-    <div class="rail-layer rail-layer--baroque"></div>
-    <div class="rail-layer rail-layer--lace"></div>
-    <div class="rail-corner rail-corner--top"></div>
-    <div class="rail-corner rail-corner--bottom"></div>
-  </aside>
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" data-view-target="home">Conrad Brousseau</a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <button type="button" class="nav-tab active" data-view-target="home">Archive</button>
+        <a href="#gallery-section" class="nav-link" data-jump-home="#gallery-section">Works</a>
+        <button type="button" class="nav-tab" data-view-target="coding">Coding</button>
+        <button type="button" class="nav-tab" data-view-target="about">About</button>
+        <button type="button" class="nav-tab" data-view-target="resume">Resume</button>
+        <button type="button" class="nav-tab" data-view-target="contact">Contact</button>
+      </nav>
+    </div>
+  </header>
 
-  <aside class="side-rail side-rail--right" aria-hidden="true">
-    <div class="rail-layer rail-layer--baroque"></div>
-    <div class="rail-layer rail-layer--lace"></div>
-    <div class="rail-corner rail-corner--top"></div>
-    <div class="rail-corner rail-corner--bottom"></div>
-  </aside>
+  <main id="top">
+    <!-- ==================== HOME / ARCHIVE VIEW ==================== -->
+    <section id="view-home" class="page-view active">
+      <div class="title-hero">
+        <div class="flourish-wide" data-flourish="crown" aria-hidden="true"></div>
 
-  <!-- Main Page Content -->
-  <main class="page-shell">
-    <header class="hero">
-      <p class="eyebrow">Atelier Collection</p>
-      <h1>Baroque &amp; Chantilly</h1>
-      <p class="subtitle">
-        Layered vector filigree rails framed in a deep obsidian-to-ice-blue gradient over a subtle woven lace ground.
-      </p>
-    </header>
+        <div class="title-center">
+          <p class="location-tag">New York · Portfolio Archive (2024 – 2026)</p>
+          <h1 class="site-title">Conrad Brousseau</h1>
+          <div class="blue-bar"></div>
+          <p class="discipline-line">Graphic Design · Typography · Visual Identity · Fine Art</p>
 
-    <section class="content-card">
-      <h2>Design Composition</h2>
-      <p>
-        Replace this placeholder section with your actual page content. The side rails and central lace watermark automatically adapt to scroll height and viewport width.
-      </p>
+          <div class="hero-actions">
+            <a href="#gallery-section" class="btn btn-blue" data-jump-home="#gallery-section">Explore Works</a>
+            <button type="button" class="btn btn-white" data-view-target="about">About &amp; Statement</button>
+          </div>
+        </div>
+
+        <div class="flourish-wide is-flipped" data-flourish="scroll-wide" aria-hidden="true"></div>
+      </div>
+
+      <!-- Archive Controls & Gallery -->
+      <section id="gallery-section" class="gallery-section">
+        <div class="section-head">
+          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
+          <h2 class="section-title">Selected Works</h2>
+          <p class="section-sub">Filter by discipline or toggle chronological order</p>
+        </div>
+
+        <div class="gallery-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter works">
+            <button type="button" class="filter-btn active" data-filter="all">All (14)</button>
+            <button type="button" class="filter-btn" data-filter="design">Design</button>
+            <button type="button" class="filter-btn" data-filter="artwork">Artwork</button>
+          </div>
+          <button type="button" id="sort-toggle" class="sort-btn">
+            Newest First (Dec 2026 → Jul 2024)
+          </button>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== CODING VIEW ==================== -->
+    <section id="view-coding" class="page-view">
+      <div class="subpage-wrap">
+        <button type="button" class="back-btn" data-view-target="home">&larr; Back to Archive</button>
+
+        <div class="section-head">
+          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
+          <h2 class="section-title">Creative Coding &amp; Web Systems</h2>
+          <p class="section-sub">Interactive interfaces, procedural SVG filigree, and front-end engineering</p>
+        </div>
+
+        <div class="coding-grid">
+          <article class="coding-card">
+            <span class="coding-corner tl" data-flourish="corner" aria-hidden="true"></span>
+            <span class="coding-corner br" data-flourish="corner" aria-hidden="true"></span>
+            <p class="coding-tag">SVG &amp; Generative Ornament</p>
+            <h3>Baroque &amp; Chantilly Lace Engine</h3>
+            <p>
+              Procedural vector system synthesizing traced Baroque acanthus curves and Chantilly lace motifs with multi-stop obsidian-to-ice-blue gradients.
+            </p>
+            <span class="coding-stack">HTML5 · CSS3 · Vanilla JavaScript · SVG</span>
+          </article>
+
+          <article class="coding-card">
+            <span class="coding-corner tl" data-flourish="corner" aria-hidden="true"></span>
+            <span class="coding-corner br" data-flourish="corner" aria-hidden="true"></span>
+            <p class="coding-tag">Information Architecture</p>
+            <h3>Multi-Edition Archive &amp; Lightbox</h3>
+            <p>
+              State-driven portfolio archive supporting real-time discipline filtering, chronological sorting, colorway switching, and keyboard navigation.
+            </p>
+            <span class="coding-stack">DOM State · Responsive Grid · Accessibility</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT VIEW ==================== -->
+    <section id="view-about" class="page-view">
+      <div class="subpage-wrap">
+        <button type="button" class="back-btn" data-view-target="home">&larr; Back to Archive</button>
+
+        <div class="section-head">
+          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
+          <h2 class="section-title">About Conrad Brousseau</h2>
+          <p class="section-sub">Graphic Designer &amp; Visual Artist</p>
+        </div>
+
+        <div class="prose-panel">
+          <p>
+            Conrad Brousseau is a graphic designer and visual artist whose work spans custom typography, brand identity, editorial posters, album packaging, and architectural illustration.
+          </p>
+          <p>
+            Drawing from both classical ornamental traditions—such as Gothic architecture and Baroque Chantilly lace—and contemporary digital subcultures, his practice explores the tension between intricate historical craft and stark modern geometry.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESUME VIEW ==================== -->
+    <section id="view-resume" class="page-view">
+      <div class="subpage-wrap">
+        <button type="button" class="back-btn" data-view-target="home">&larr; Back to Archive</button>
+
+        <div class="section-head">
+          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
+          <h2 class="section-title">Resume &amp; Practice</h2>
+          <p class="section-sub">Skills, Mediums &amp; Selected Archive Milestones</p>
+        </div>
+
+        <div class="prose-panel">
+          <h3>Core Disciplines</h3>
+          <p>
+            Brand Identity &amp; Logo Systems · Custom Typography &amp; Lettering · Editorial &amp; Poster Design · Album Packaging · Architectural &amp; Figurative Illustration · Front-End Web Development
+          </p>
+          <h3>Tools &amp; Technologies</h3>
+          <p>
+            Adobe Illustrator · Adobe Photoshop · Adobe InDesign · HTML5 / CSS3 / JavaScript · SVG Vector Illustration
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT VIEW ==================== -->
+    <section id="view-contact" class="page-view">
+      <div class="subpage-wrap">
+        <button type="button" class="back-btn" data-view-target="home">&larr; Back to Archive</button>
+
+        <div class="section-head">
+          <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
+          <h2 class="section-title">Contact</h2>
+          <p class="section-sub">Commissions, Collaborations &amp; Inquiries</p>
+        </div>
+
+        <div class="contact-box">
+          <p class="contact-line">Available for freelance design, identity systems, and visual art commissions.</p>
+          <p class="contact-line">
+            <a href="mailto:conrad@brousseau.design" class="btn btn-blue">Get in Touch</a>
+          </p>
+        </div>
+      </div>
     </section>
   </main>
 
-  <script src="style.js"></script>
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
+    <p>&copy; 2026 Conrad Brousseau. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="work-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+
+      <div class="modal-media">
+        <button type="button" id="prev-work" class="modal-nav prev" aria-label="Previous work">&#8249;</button>
+        <img id="modal-img" src="" alt="" />
+        <button type="button" id="next-work" class="modal-nav next" aria-label="Next work">&#8250;</button>
+      </div>
+
+      <div class="modal-details">
+        <div class="flourish-divider" data-flourish="medallion" aria-hidden="true"></div>
+        <div class="modal-meta">
+          <span id="modal-category" class="work-cat"></span>
+          <span id="modal-date" class="work-date"></span>
+        </div>
+        <h2 id="modal-title" class="modal-title"></h2>
+        <p id="modal-medium" class="work-medium"></p>
+        <div id="modal-variants" class="modal-variants"></div>
+        <p id="modal-desc" class="modal-desc"></p>
+        <div class="modal-actions">
+          <button type="button" id="modal-about-jump" class="btn btn-white">About the Artist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="style.js?v=15"></script>
 </body>
 </html>
