@@ -14,8 +14,8 @@
   --line: #dbe6f7;
   --line-strong: #9cc4ff;
   --max-w: 1120px;
-  --font-serif: "Cormorant Garamond", "Times New Roman", Georgia, serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  --font-serif: "EB Garamond", "Cormorant Garamond", Georgia, serif;
 }
 
 *,
@@ -39,9 +39,9 @@ body {
     radial-gradient(circle at 30% 76%, rgba(15, 23, 42, 0.04) 0%, transparent 50%),
     linear-gradient(180deg, rgba(15, 23, 42, 0.035) 0%, rgba(15, 23, 42, 0.01) 45%, rgba(15, 23, 42, 0.05) 100%);
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-weight: 400;
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -55,22 +55,22 @@ a {
 }
 
 button {
-  font-family: inherit;
+  font-family: var(--font-serif);
   cursor: pointer;
 }
 
 /* =========================================================
-   Single Long Skinny Side Rails & Uncropped Baroque Flourishes
+   Tall Skinny Unstretched Side Columns & Uncropped Flourishes
    ========================================================= */
 
 .side-rail {
   position: fixed;
   top: 48px;
-  bottom: 8px;
-  width: 64px;
+  bottom: 0;
+  width: 72px;
   z-index: 5;
   pointer-events: none;
-  display: block;
+  overflow: hidden;
 }
 
 .side-rail-left {
@@ -85,7 +85,7 @@ button {
   display: block;
 }
 
-/* Stretches a single vertical acanthus flourish down the entire screen height */
+/* Full-height continuous vine column rendered at natural aspect ratio */
 .lace-svg.is-rail {
   width: 100%;
   height: 100%;
@@ -93,29 +93,32 @@ button {
 
 .lace-svg.is-wide {
   width: 100%;
-  height: 92px;
+  height: auto;
+  max-height: 112px;
 }
 
-/* Thinner, uncropped horizontal flourish beneath the title */
+/* Thinner, unstretched & uncropped horizontal flourish beneath the title */
 .lace-svg.is-divider-thin {
   width: 100%;
-  height: 44px;
+  height: auto;
+  max-height: 52px;
 }
 
 .lace-svg.is-medallion {
   width: 240px;
-  height: 62px;
+  height: auto;
+  max-height: 68px;
 }
 
 .lace-svg.is-corner {
   width: 44px;
-  height: 64px;
+  height: auto;
 }
 
 @media (max-width: 1280px) {
   .side-rail {
-    width: 46px;
-    opacity: 0.82;
+    width: 52px;
+    opacity: 0.85;
   }
 }
 
@@ -149,8 +152,8 @@ button {
 }
 
 .brand-link {
-  font-family: var(--font-serif);
-  font-size: 1.28rem;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
   font-weight: 500;
   color: var(--ink);
   letter-spacing: 0.01em;
@@ -159,15 +162,16 @@ button {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
   flex-wrap: wrap;
 }
 
 .nav-tab {
-  font-size: 0.88rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
   font-weight: 400;
   color: var(--ink-muted);
-  padding: 3px 2px;
+  padding: 2px 2px;
   border-bottom: 1.5px solid transparent;
   transition: color 0.16s ease, border-color 0.16s ease;
 }
@@ -230,8 +234,9 @@ button {
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid #c9d5e8;
   color: var(--ink);
-  padding: 10px 14px;
-  font-size: 0.92rem;
+  padding: 9px 14px;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
   font-weight: 400;
   text-align: center;
   transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
@@ -248,9 +253,8 @@ button {
   padding: 2px 8px;
 }
 
-/* Tall condensed editorial serif matching mockup proportions */
 .hero-name {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(2.65rem, 5vw, 4.25rem);
   font-weight: 400;
   line-height: 0.96;
@@ -263,8 +267,8 @@ button {
 }
 
 .hero-disciplines {
-  font-family: var(--font-serif);
-  font-size: clamp(1.05rem, 1.75vw, 1.28rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 1.8vw, 1.32rem);
   font-weight: 400;
   color: var(--ink);
   letter-spacing: 0.01em;
@@ -323,8 +327,8 @@ button {
 }
 
 .gallery-heading {
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
   font-weight: 500;
   color: var(--ink);
   text-align: center;
@@ -350,8 +354,9 @@ button {
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid #c9d5e8;
   color: var(--ink);
-  padding: 6px 13px;
-  font-size: 0.84rem;
+  padding: 6px 14px;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
   transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
 }
 
@@ -415,11 +420,12 @@ button {
   position: absolute;
   bottom: 8px;
   right: 8px;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.96);
   border: 1px solid var(--blue-mid);
   color: var(--blue-dark);
-  font-size: 0.72rem;
-  padding: 2px 7px;
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  padding: 2px 8px;
 }
 
 .work-info {
@@ -430,7 +436,8 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.78rem;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
   margin-bottom: 4px;
 }
 
@@ -444,15 +451,16 @@ button {
 }
 
 .work-title {
-  font-family: var(--font-serif);
-  font-size: 1.24rem;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
   font-weight: 500;
   color: var(--ink);
   margin-bottom: 2px;
 }
 
 .work-medium {
-  font-size: 0.84rem;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
   color: var(--ink-muted);
 }
 
@@ -480,7 +488,8 @@ button {
   border: 1px solid #c9d5e8;
   color: var(--ink);
   padding: 7px 14px;
-  font-size: 0.86rem;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
   margin-bottom: 14px;
   transition: border-color 0.16s ease, color 0.16s ease;
 }
@@ -498,15 +507,16 @@ button {
 }
 
 .subpage-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(2.1rem, 4vw, 3rem);
   font-weight: 400;
   color: var(--ink);
 }
 
 .subpage-subtitle {
+  font-family: var(--font-serif);
   color: var(--ink-muted);
-  font-size: 0.96rem;
+  font-size: 1.04rem;
   margin-top: 4px;
 }
 
@@ -519,9 +529,9 @@ button {
 }
 
 .about-lead {
-  font-family: var(--font-serif);
-  font-size: 1.42rem;
-  line-height: 1.5;
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  line-height: 1.48;
   color: var(--ink);
   margin-bottom: 24px;
 }
@@ -541,16 +551,17 @@ button {
 }
 
 .about-col h2 {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
   font-weight: 500;
   color: var(--blue-dark);
   margin-bottom: 8px;
 }
 
 .about-col p {
+  font-family: var(--font-serif);
   color: var(--ink-muted);
-  font-size: 0.96rem;
+  font-size: 1.02rem;
 }
 
 .clean-list {
@@ -558,8 +569,9 @@ button {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  font-family: var(--font-serif);
   color: var(--ink-muted);
-  font-size: 0.94rem;
+  font-size: 1rem;
 }
 
 .clean-list li::before {
@@ -599,15 +611,16 @@ button {
 }
 
 .coding-meta {
-  font-size: 0.78rem;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
   color: var(--blue-mid);
   margin-bottom: 8px;
   padding-right: 48px;
 }
 
 .coding-card h2 {
-  font-family: var(--font-serif);
-  font-size: 1.38rem;
+  font-family: var(--font-display);
+  font-size: 1.44rem;
   font-weight: 500;
   margin-bottom: 8px;
   color: var(--ink);
@@ -620,14 +633,16 @@ button {
 }
 
 .coding-card p {
-  font-size: 0.92rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
   color: var(--ink-muted);
   margin-bottom: 18px;
 }
 
 .coding-cta {
   margin-top: auto;
-  font-size: 0.84rem;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
   font-weight: 500;
   color: var(--blue-dark);
 }
@@ -657,13 +672,15 @@ button {
 }
 
 .contact-label {
-  font-size: 0.9rem;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
   color: var(--ink-muted);
 }
 
 .contact-value,
 .contact-link {
-  font-size: 0.98rem;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
   color: var(--blue-dark);
 }
 
@@ -685,14 +702,15 @@ button {
 }
 
 .resume-header h2 {
-  font-family: var(--font-serif);
-  font-size: 1.8rem;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
   font-weight: 500;
 }
 
 .resume-header p {
+  font-family: var(--font-serif);
   color: var(--ink-muted);
-  font-size: 0.94rem;
+  font-size: 1rem;
 }
 
 .resume-header .hero-box-btn {
@@ -713,8 +731,8 @@ button {
 }
 
 .resume-section-heading {
-  font-family: var(--font-serif);
-  font-size: 1.45rem;
+  font-family: var(--font-display);
+  font-size: 1.52rem;
   font-weight: 500;
   color: var(--blue-dark);
   margin-bottom: 14px;
@@ -738,29 +756,34 @@ button {
 }
 
 .resume-entry-top strong {
+  font-family: var(--font-serif);
   font-weight: 500;
   color: var(--ink);
-  font-size: 1rem;
+  font-size: 1.08rem;
 }
 
 .resume-date {
-  font-size: 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
   color: var(--blue-mid);
 }
 
 .resume-place {
-  font-size: 0.9rem;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
   color: var(--ink);
   margin-bottom: 2px;
 }
 
 .resume-detail {
-  font-size: 0.9rem;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
   color: var(--ink-muted);
 }
 
 .resume-contact-note {
-  font-size: 0.94rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
   color: var(--ink-muted);
   margin-bottom: 12px;
 }
@@ -776,7 +799,8 @@ button {
   border: 1px solid #c9d5e8;
   color: var(--ink);
   padding: 5px 12px;
-  font-size: 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
 }
 
 /* =========================================================
@@ -872,29 +896,32 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.82rem;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
   color: var(--blue-mid);
   margin-bottom: 6px;
 }
 
 .modal-details h2 {
-  font-family: var(--font-serif);
-  font-size: 1.7rem;
+  font-family: var(--font-display);
+  font-size: 1.78rem;
   font-weight: 500;
   color: var(--ink);
   margin-bottom: 4px;
 }
 
 .modal-medium {
-  font-size: 0.9rem;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
   color: var(--blue-dark);
   margin-bottom: 14px;
 }
 
 .modal-desc {
-  font-size: 0.95rem;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
   color: var(--ink-muted);
-  line-height: 1.65;
+  line-height: 1.62;
   margin-bottom: 20px;
 }
 
@@ -909,8 +936,9 @@ button {
   background: #ffffff;
   border: 1px solid #c9d5e8;
   color: var(--ink);
-  padding: 5px 11px;
-  font-size: 0.8rem;
+  padding: 5px 12px;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
 }
 
 .variant-pill.active {
@@ -931,7 +959,8 @@ button {
   border: 1px solid #c9d5e8;
   color: var(--ink);
   padding: 8px 14px;
-  font-size: 0.84rem;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
 }
 
 .modal-nav-btn:hover {
