@@ -93,13 +93,13 @@ button {
 .lace-svg.is-wide {
   width: 100%;
   height: auto;
-  max-height: 116px;
+  max-height: 104px;
 }
 
 .lace-svg.is-divider-thin {
   width: 100%;
   height: auto;
-  max-height: 56px;
+  max-height: 48px;
 }
 
 .lace-svg.is-medallion {
@@ -197,12 +197,12 @@ button {
 }
 
 .hero-band {
-  padding: 16px 0 18px;
+  padding: 12px 0 12px;
 }
 
 .hero-top-crown {
-  max-width: 820px;
-  margin: 0 auto 8px;
+  max-width: 780px;
+  margin: 0 auto 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -210,12 +210,12 @@ button {
 
 .hero-center-title {
   text-align: center;
-  padding: 4px 8px 12px;
+  padding: 2px 8px 10px;
 }
 
 .hero-name {
   font-family: var(--font-display);
-  font-size: clamp(2.65rem, 5.4vw, 4.45rem);
+  font-size: clamp(2.6rem, 5.2vw, 4.3rem);
   font-weight: 400;
   line-height: 0.96;
   letter-spacing: -0.01em;
@@ -223,20 +223,20 @@ button {
   display: inline-block;
   transform: scaleX(0.88) scaleY(1.12);
   transform-origin: center;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .hero-disciplines {
   font-family: var(--font-display);
-  font-size: clamp(1.08rem, 1.9vw, 1.38rem);
+  font-size: clamp(1.06rem, 1.8vw, 1.32rem);
   font-weight: 400;
   color: var(--ink);
   letter-spacing: 0.01em;
 }
 
 .hero-single-divider {
-  max-width: 760px;
-  margin: 2px auto 0;
+  max-width: 740px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -249,51 +249,53 @@ button {
 }
 
 /* =========================================================
-   Immediate Intro & Resume Highlights Strip
+   Compact Editorial Intro Strip
    ========================================================= */
 
 .intro-strip {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: clamp(22px, 3.5vw, 44px);
   background: rgba(255, 255, 255, 0.95);
   border: 1px solid var(--line);
-  padding: clamp(22px, 3vw, 34px);
-  margin: 12px 0 42px;
+  padding: 18px clamp(20px, 3vw, 30px);
+  margin: 10px 0 28px;
+}
+
+.intro-bio-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .section-eyebrow {
   display: block;
   font-family: var(--font-serif);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--blue-mid);
-  margin-bottom: 8px;
 }
 
 .intro-statement {
   font-family: var(--font-display);
-  font-size: clamp(1.38rem, 2.2vw, 1.72rem);
+  font-size: clamp(1.24rem, 1.9vw, 1.48rem);
   font-weight: 400;
-  line-height: 1.36;
+  line-height: 1.38;
   color: var(--ink);
-  margin-bottom: 18px;
 }
 
 .intro-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
+  margin-top: 4px;
 }
 
 .editorial-link-btn {
   background: #ffffff;
   border: 1px solid #c9d5e8;
   color: var(--ink);
-  padding: 7px 15px;
+  padding: 5px 13px;
   font-family: var(--font-serif);
-  font-size: 0.96rem;
+  font-size: 0.92rem;
   transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
 }
 
@@ -303,62 +305,12 @@ button {
   background: rgba(29, 111, 232, 0.04);
 }
 
-.intro-highlights-col {
-  border-left: 1px solid var(--line);
-  padding-left: clamp(20px, 3vw, 34px);
-}
-
-.highlight-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-
-.highlight-list li {
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 9px;
-  border-bottom: 1px solid rgba(219, 230, 247, 0.7);
-}
-
-.highlight-list li:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.highlight-list strong {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: 1.02rem;
-  color: var(--ink);
-}
-
-.highlight-list span {
-  font-family: var(--font-serif);
-  font-size: 0.92rem;
-  color: var(--ink-muted);
-}
-
-@media (max-width: 820px) {
-  .intro-strip {
-    grid-template-columns: 1fr;
-  }
-
-  .intro-highlights-col {
-    border-left: none;
-    border-top: 1px solid var(--line);
-    padding-left: 0;
-    padding-top: 20px;
-  }
-}
-
 /* =========================================================
-   Selected Works: 3 High-Impact Featured Projects
+   Selected Works: 3 Sleek Featured Projects (Fast Scroll)
    ========================================================= */
 
 .featured-section {
-  padding: 6px 0 52px;
+  padding: 4px 0 36px;
 }
 
 .section-header-row {
@@ -366,15 +318,15 @@ button {
   justify-content: space-between;
   align-items: flex-end;
   flex-wrap: wrap;
-  gap: 12px;
-  padding-bottom: 14px;
-  margin-bottom: 24px;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
   border-bottom: 1px solid var(--line);
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  font-size: clamp(1.6rem, 2.7vw, 2.05rem);
   font-weight: 400;
   color: var(--ink);
   line-height: 1.1;
@@ -382,7 +334,7 @@ button {
 
 .section-jump-link {
   font-family: var(--font-serif);
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   color: var(--blue-dark);
   transition: color 0.16s ease;
 }
@@ -395,12 +347,12 @@ button {
 .featured-stack {
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 16px;
 }
 
 .featured-card {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 340px 1fr;
   background: rgba(255, 255, 255, 0.96);
   border: 1px solid var(--line);
   cursor: pointer;
@@ -412,12 +364,12 @@ button {
 .featured-card:focus-visible {
   transform: translateY(-2px);
   border-color: var(--line-strong);
-  box-shadow: 0 12px 28px rgba(11, 46, 107, 0.08);
+  box-shadow: 0 10px 24px rgba(11, 46, 107, 0.08);
   outline: none;
 }
 
 .featured-card-reverse {
-  grid-template-columns: 1fr 1.15fr;
+  grid-template-columns: 1fr 340px;
 }
 
 .featured-card-reverse .featured-media {
@@ -432,8 +384,7 @@ button {
 
 .featured-media {
   position: relative;
-  min-height: 290px;
-  max-height: 370px;
+  height: 215px;
   background: rgba(15, 23, 42, 0.045);
   border-right: 1px solid var(--line);
   overflow: hidden;
@@ -452,73 +403,23 @@ button {
 }
 
 .featured-card:hover .featured-media img {
-  transform: scale(1.025);
-}
-
-/* Custom Starry Night Keyboard Interactive Preview Card */
-.featured-media-code {
-  background: radial-gradient(circle at 30% 25%, #163b8c 0%, #091738 58%, #04070f 100%);
-}
-
-.code-preview-art {
-  width: 100%;
-  height: 100%;
-  min-height: 290px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 26px;
-  position: relative;
-}
-
-.code-preview-stars {
-  flex: 1;
-  background-image:
-    radial-gradient(2px 2px at 18% 24%, #ffffff 70%, transparent),
-    radial-gradient(2.5px 2.5px at 42% 18%, #7ab8ff 80%, transparent),
-    radial-gradient(2px 2px at 68% 32%, #2dd4bf 80%, transparent),
-    radial-gradient(3px 3px at 82% 20%, #ffffff 80%, transparent),
-    radial-gradient(1.5px 1.5px at 28% 58%, #7ab8ff 70%, transparent),
-    radial-gradient(2px 2px at 56% 52%, #ffffff 80%, transparent),
-    radial-gradient(2.5px 2.5px at 76% 64%, #7ab8ff 80%, transparent),
-    radial-gradient(18px 18px at 22% 28%, rgba(122, 184, 255, 0.25) 0%, transparent 70%),
-    radial-gradient(24px 24px at 74% 30%, rgba(45, 212, 191, 0.22) 0%, transparent 70%);
-}
-
-.code-preview-keys {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-  height: 82px;
-  padding-top: 12px;
-}
-
-.code-preview-keys span {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid #7ab8ff;
-  border-radius: 0 0 3px 3px;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.featured-card:hover .code-preview-keys span:nth-child(odd) {
-  background: #dbeafe;
-  transform: translateY(3px);
+  transform: scale(1.03);
 }
 
 .live-badge {
   position: absolute;
-  top: 12px;
-  left: 12px;
+  top: 10px;
+  left: 10px;
   background: rgba(255, 255, 255, 0.95);
   border: 1px solid var(--blue-mid);
   color: var(--blue-dark);
   font-family: var(--font-serif);
-  font-size: 0.86rem;
-  padding: 3px 10px;
+  font-size: 0.82rem;
+  padding: 2px 9px;
 }
 
 .featured-body {
-  padding: clamp(22px, 3vw, 34px);
+  padding: 18px 24px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -527,33 +428,33 @@ button {
 .featured-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
   font-family: var(--font-serif);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--blue-mid);
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .featured-title {
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 2.6vw, 2.05rem);
+  font-size: clamp(1.42rem, 2.2vw, 1.72rem);
   font-weight: 500;
   color: var(--ink);
-  line-height: 1.18;
-  margin-bottom: 12px;
+  line-height: 1.16;
+  margin-bottom: 6px;
 }
 
 .featured-desc {
   font-family: var(--font-serif);
-  font-size: 1.03rem;
+  font-size: 0.98rem;
   color: var(--ink-muted);
-  line-height: 1.62;
-  margin-bottom: 20px;
+  line-height: 1.5;
+  margin-bottom: 10px;
 }
 
 .featured-cta {
   font-family: var(--font-serif);
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   font-weight: 500;
   color: var(--blue-dark);
 }
@@ -563,7 +464,7 @@ button {
   text-decoration: underline;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 780px) {
   .featured-card,
   .featured-card-reverse {
     grid-template-columns: 1fr;
@@ -582,8 +483,7 @@ button {
   .featured-media {
     border-right: none;
     border-bottom: 1px solid var(--line);
-    min-height: 230px;
-    max-height: 300px;
+    height: 210px;
   }
 }
 
@@ -592,7 +492,7 @@ button {
    ========================================================= */
 
 .gallery-section {
-  padding: 12px 0 76px;
+  padding: 8px 0 76px;
 }
 
 .gallery-top-row {
