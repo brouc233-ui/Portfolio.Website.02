@@ -211,7 +211,7 @@ const WORKS = [
 
 /* =========================================================
    Illustrator Traced Baroque Acanthus Vector SVG System
-   Unstretched Surgery for Tall Skinny Columns & Thin Dividers
+   Unstretched Surgery + Subtle ~10% Grey Lace Background
    ========================================================= */
 
 let svgUid = 0;
@@ -269,6 +269,38 @@ const PATH_ACCENT_LEAVES = `
 `;
 
 const TRACED_ACANTHUS_PATHS = `${PATH_MAIN_SCROLL}${PATH_ACCENT_LEAVES}`;
+
+function mountBackgroundLace() {
+  const container = document.getElementById("bg-lace-layer");
+  if (!container) return;
+
+  const w = Math.max(window.innerWidth, 1200);
+  const h = Math.max(window.innerHeight, 800);
+
+  container.innerHTML = `
+    <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="grey-lace-tile" width="680" height="560" patternUnits="userSpaceOnUse">
+          <g fill="#64748b">
+            <g transform="translate(-30, 10) scale(0.92)">
+              ${TRACED_ACANTHUS_PATHS}
+            </g>
+            <g transform="translate(710, 40) scale(-0.92, 0.92)">
+              ${TRACED_ACANTHUS_PATHS}
+            </g>
+            <g transform="translate(340, 290) rotate(90) scale(0.68)">
+              ${PATH_ACCENT_LEAVES}
+            </g>
+            <g transform="translate(340, 270) rotate(-90) scale(0.68)">
+              ${PATH_ACCENT_LEAVES}
+            </g>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#grey-lace-tile)" />
+    </svg>
+  `;
+}
 
 function buildVerticalRailSVG(mirror = false) {
   const id = `lace-v-${++svgUid}`;
@@ -383,6 +415,8 @@ function buildCornerSVG() {
 }
 
 function mountFlourishes() {
+  mountBackgroundLace();
+
   document.querySelectorAll("[data-flourish]").forEach((el) => {
     const type = el.getAttribute("data-flourish");
     el.innerHTML = "";
