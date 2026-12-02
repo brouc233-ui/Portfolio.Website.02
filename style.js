@@ -4,43 +4,29 @@
 
 const WORKS = [
   {
-    id: "graffiti",
-    title: "GRAFFITI",
-    category: "design",
-    categoryLabel: "Design",
-    date: "December 2026",
-    sortOrder: 14,
-    medium: "Research Poster, Custom Typography & Timeline Design",
-    description:
-      "Research poster examining the history of graffiti and its legitimacy within the graphic design world. Features original custom graffiti lettering designed for the piece alongside an illustrated timeline of pivotal events, political movements, and artists tracing the medium's evolution from underground street tags to mainstream cultural and industry recognition.",
-    variants: [
-      { label: "Full Poster", src: "GRAFF.png" }
-    ]
-  },
-  {
     id: "mlnw-logo",
     title: "MLNW Logo",
     category: "design",
     categoryLabel: "Design",
     date: "November 2026",
-    sortOrder: 13,
+    sortOrder: 14,
     medium: "Logo & Brand Identity · Vector Design",
     description:
-      "Geometric monogram and identity mark designed for MLNW. Built around crisp linear geometry, balanced negative space, and modular letterforms that scale cleanly across digital platforms, print collateral, and apparel.",
+      "Geometric monogram and identity mark designed for MLNW (Make Love Not War). Built around crisp linear geometry, balanced negative space, and modular letterforms that scale cleanly across digital platforms, release artwork, and apparel.",
     variants: [
       { label: "Primary Mark", src: "MLNW.Logo.png" }
     ]
   },
   {
     id: "c0dergirl",
-    title: "c0dergirl (3 Editions)",
+    title: "C0DER GIRL (3 Editions)",
     category: "design",
     categoryLabel: "Design",
     date: "November 2026",
-    sortOrder: 12,
-    medium: "Typography & Digital Identity Series",
+    sortOrder: 13,
+    medium: "Publication Logo & Visual Identity",
     description:
-      "Y2K-inspired digital graphic series blending terminal culture, leetspeak typography, and stark monochromatic contrast across three variants: Black on White, Pure Black, and Full Color.",
+      "Logo design defining the visual direction of C0DER GIRL Magazine, a publication founded by fellow Parsons student Nanda Silva. Alongside developing the identity mark, I continue to collaborate with Nanda on the magazine and contribute my own work to its issues.",
     variants: [
       { label: "Black on White", src: "c0dergirl.white.png" },
       { label: "Pure Black", src: "c0dergirl.black.jpeg" },
@@ -53,10 +39,10 @@ const WORKS = [
     category: "design",
     categoryLabel: "Design",
     date: "November 2026",
-    sortOrder: 11,
-    medium: "Album Cover & Visual Identity Series",
+    sortOrder: 12,
+    medium: "Dual-Edition Single Cover Art",
     description:
-      "Atmospheric cover series exploring contrasting chromatic moods, deep cobalt blue and high-impact crimson red, pairing fluid ornamental rhythm with restrained typographic structure.",
+      "Dual-edition cover art for an upcoming single by MLNW (Make Love Not War). Archival Vietnam War photography sits beneath dense Art Nouveau flourishes, juxtaposing stark documentary imagery with intricate ornamental linework to reflect the band's psychedelic anti-war musical roots.",
     variants: [
       { label: "Blue", src: "somablue.jpeg" },
       { label: "Red", src: "somared.jpeg" }
@@ -68,10 +54,10 @@ const WORKS = [
     category: "design",
     categoryLabel: "Design",
     date: "October 2026",
-    sortOrder: 10,
-    medium: "Brand Identity & Apparel Graphic Series · Illustrator",
+    sortOrder: 11,
+    medium: "EP Cover Series · Illustrator",
     description:
-      "Multi-colorway graphic series exploring warmth, retro typography, and high-contrast color blocking across six editions: Dark Blue, Dark Orange, Orange, Blue, Magenta, and White.",
+      "Multi-variant cover series for MLNW's follow-up EP, Orange Sunshine. Drawing from the record's darkwave, psychedelic, and digital metal influences, the composition centers on a radiant sun built out of code suspended in a luminous sunset haze, explored across warm sunset tones as well as inverted blue and magenta editions.",
     variants: [
       { label: "Dark Blue", src: "osun.pruple.jpeg" },
       { label: "Dark Orange", src: "osun.pink.jpeg" },
@@ -83,16 +69,16 @@ const WORKS = [
   },
   {
     id: "in-ur-dreams",
-    title: "In Ur Dreams",
+    title: "inurdreams",
     category: "artwork",
     categoryLabel: "Artwork",
     date: "October 2026",
-    sortOrder: 9,
-    medium: "Digital Illustration",
+    sortOrder: 10,
+    medium: "EP Cover Art & Digital Illustration",
     description:
-      "Surreal figurative illustration exploring dream logic, saturated color relationships, and expressive character silhouettes.",
+      "Cover art for MLNW's upcoming EP, inurdreams. A luminous digital cheetah constructed from code is layered inside a spiral over a night sky, visually translating the dark vaporwave textures and dreamlike atmosphere sampled throughout the EP's production.",
     variants: [
-      { label: "Artwork", src: "inurdreams.png" }
+      { label: "Cover Art", src: "inurdreams.png" }
     ]
   },
   {
@@ -101,10 +87,10 @@ const WORKS = [
     category: "design",
     categoryLabel: "Design",
     date: "September 2026",
-    sortOrder: 8,
-    medium: "Information Design & Cartography · Digital",
+    sortOrder: 9,
+    medium: "Information Design & Speculative Cartography",
     description:
-      "Speculative cartography visualizing digital networks, hyperlinked spaces, and online subcultures as an interconnected geographic terrain.",
+      "Speculative map charting the emotional experience of inhabiting the internet as an alternate cosmos of galaxies and planets. Each planetary body doubles as a watching eye—reflecting the constant interplay of observation, surveillance, and performance online—while the entire universe is rendered out of code.",
     variants: [
       { label: "Full Map", src: "internetmap.jpg" }
     ]
@@ -115,10 +101,10 @@ const WORKS = [
     category: "artwork",
     categoryLabel: "Artwork",
     date: "September 2025",
-    sortOrder: 7,
+    sortOrder: 8,
     medium: "Digital Art",
     description:
-      "A digital art self-portrait of me composed entirely of layered circles.",
+      "A digital art self-portrait composed entirely of layered circles, building facial structure, light, and tonal depth through recursive circular geometry.",
     variants: [
       { label: "Artwork", src: "circles.png" }
     ]
@@ -129,7 +115,7 @@ const WORKS = [
     category: "artwork",
     categoryLabel: "Artwork",
     date: "July 2025",
-    sortOrder: 6,
+    sortOrder: 7,
     medium: "Architectural Drawing",
     description:
       "Detailed architectural rendering capturing Gothic verticality, ribbed vaulting, and intricate facade stonework through disciplined linework.",
@@ -143,7 +129,7 @@ const WORKS = [
     category: "artwork",
     categoryLabel: "Artwork",
     date: "December 2024",
-    sortOrder: 5,
+    sortOrder: 6,
     medium: "Portraiture & Chiaroscuro Study",
     description:
       "High-contrast portrait study focused on dramatic point-source illumination, shadow modeling, and intimate facial expression.",
@@ -157,7 +143,7 @@ const WORKS = [
     category: "artwork",
     categoryLabel: "Artwork",
     date: "September 2024",
-    sortOrder: 4,
+    sortOrder: 5,
     medium: "Architectural & Mixed Media Drawing",
     description:
       "Observational study of weathered urban surfaces, structural tension, and layered textures across city architecture.",
@@ -171,12 +157,26 @@ const WORKS = [
     category: "artwork",
     categoryLabel: "Artwork",
     date: "June - August 2024",
-    sortOrder: 3,
+    sortOrder: 4,
     medium: "Architectural & Conceptual Drawing",
     description:
       "Large-scale architectural study examining monumental form, sacred geometry, and dramatic light across towering structural elevations.",
     variants: [
       { label: "Artwork", src: "monumentsofworship.JPG" }
+    ]
+  },
+  {
+    id: "straight-off-the-street",
+    title: "Straight Off the Street (SOTS)",
+    category: "design",
+    categoryLabel: "Design",
+    date: "July 2024",
+    sortOrder: 3,
+    medium: "Logo & Mascot Identity Design",
+    description:
+      "Logo and mascot design for the Straight Off the Street (SOTS) street-interview video series, inspired by the on-the-ground journalism of Channel 5 with Andrew Callaghan. Illustrated as a wartime photojournalist icon, the mark anchors the project's gritty, unfiltered, real-world documentary direction.",
+    variants: [
+      { label: "Logo Mark", src: "sots.png" }
     ]
   },
   {
@@ -266,13 +266,13 @@ const TRACED_ACANTHUS_PATHS = `
   <path d="M233.27,309.69l4.83-2.38c10.15-3.58,27.13-5.5,37.42-2.16,1.69.55,3.79,1.01,3.79,3.21,0,4.2-7-1.07-9.57-1.71-7.41-1.85-17.33-1.41-24.82,0-3.98.75-7.66,2.45-11.65,3.05Z"/>
 `;
 
-// Vertical side rail using your exact Illustrator traced vector
+// Single long, skinny full-height vertical side rail (preserveAspectRatio="none" stretches cleanly without repeating)
 function buildVerticalRailSVG(mirror = false) {
   const id = `lace-v-${++svgUid}`;
   const flipAttr = mirror ? `transform="translate(358.04, 0) scale(-1, 1)"` : "";
 
   return `
-    <svg class="lace-svg is-rail" viewBox="0 0 358.04 527.41" xmlns="http://www.w3.org/2000/svg">
+    <svg class="lace-svg is-rail" viewBox="0 0 358.04 527.41" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       ${createGradientDefs(id, true)}
       <g fill="url(#${id})" ${flipAttr}>
         ${TRACED_ACANTHUS_PATHS}
@@ -281,12 +281,29 @@ function buildVerticalRailSVG(mirror = false) {
   `;
 }
 
-// Symmetrical horizontal crossbar built by rotating & mirroring your Illustrator trace
+// Wide uncropped top horizontal crown
 function buildWideHorizontalSVG() {
   const id = `lace-h-${++svgUid}`;
 
   return `
-    <svg class="lace-svg is-wide" viewBox="0 0 1054.82 358.04" xmlns="http://www.w3.org/2000/svg">
+    <svg class="lace-svg is-wide" viewBox="0 0 1054.82 358.04" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      ${createGradientDefs(id, false)}
+      <g fill="url(#${id})" transform="translate(0, 358.04) rotate(-90)">
+        ${TRACED_ACANTHUS_PATHS}
+      </g>
+      <g fill="url(#${id})" transform="translate(1054.82, 0) scale(-1, 1) translate(0, 358.04) rotate(-90)">
+        ${TRACED_ACANTHUS_PATHS}
+      </g>
+    </svg>
+  `;
+}
+
+// Thinner, uncropped horizontal flourish divider below title
+function buildThinHorizontalDividerSVG() {
+  const id = `lace-dt-${++svgUid}`;
+
+  return `
+    <svg class="lace-svg is-divider-thin" viewBox="0 0 1054.82 358.04" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       ${createGradientDefs(id, false)}
       <g fill="url(#${id})" transform="translate(0, 358.04) rotate(-90)">
         ${TRACED_ACANTHUS_PATHS}
@@ -303,7 +320,7 @@ function buildMedallionSVG() {
   const id = `lace-m-${++svgUid}`;
 
   return `
-    <svg class="lace-svg is-medallion" viewBox="0 0 1054.82 358.04" xmlns="http://www.w3.org/2000/svg">
+    <svg class="lace-svg is-medallion" viewBox="0 0 1054.82 358.04" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       ${createGradientDefs(id, false)}
       <g fill="url(#${id})" transform="translate(0, 358.04) rotate(-90)">
         ${TRACED_ACANTHUS_PATHS}
@@ -315,7 +332,7 @@ function buildMedallionSVG() {
   `;
 }
 
-// Corner ornament for coding project cards using your Illustrator trace
+// Corner ornament for coding project cards
 function buildCornerSVG() {
   const id = `lace-c-${++svgUid}`;
 
@@ -336,14 +353,11 @@ function mountFlourishes() {
 
     if (type === "rail-left" || type === "rail-right") {
       const isRight = type === "rail-right";
-      const unitHeight = 122;
-      const availableHeight = Math.max(window.innerHeight - 46, unitHeight);
-      const repeats = Math.max(5, Math.ceil(availableHeight / unitHeight));
-      for (let i = 0; i < repeats; i++) {
-        el.insertAdjacentHTML("beforeend", buildVerticalRailSVG(isRight));
-      }
+      el.innerHTML = buildVerticalRailSVG(isRight);
     } else if (type === "crown" || type === "scroll-wide") {
       el.innerHTML = buildWideHorizontalSVG();
+    } else if (type === "divider-thin") {
+      el.innerHTML = buildThinHorizontalDividerSVG();
     } else if (type === "medallion") {
       el.innerHTML = buildMedallionSVG();
     } else if (type === "corner") {
@@ -353,7 +367,7 @@ function mountFlourishes() {
 }
 
 /* =========================================================
-   View Switcher (Gallery / About / Coding / Contact / Resume)
+   View Switcher (Gallery / About Me / Coding / Contact / Resume)
    ========================================================= */
 
 let currentView = "home";
@@ -515,7 +529,6 @@ function closeModal() {
 document.addEventListener("DOMContentLoaded", () => {
   mountFlourishes();
   renderGallery();
-  window.addEventListener("resize", mountFlourishes);
 
   // View navigation buttons & anchor links
   document.querySelectorAll("[data-view-target]").forEach((btn) => {
@@ -552,8 +565,8 @@ document.addEventListener("DOMContentLoaded", () => {
     sortBtn.addEventListener("click", () => {
       newestFirst = !newestFirst;
       sortBtn.textContent = newestFirst
-        ? "Newest First (Dec 2026 → Jul 2024)"
-        : "Oldest First (Jul 2024 → Dec 2026)";
+        ? "Newest First (Nov 2026 → Jul 2024)"
+        : "Oldest First (Jul 2024 → Nov 2026)";
       renderGallery();
     });
   }
