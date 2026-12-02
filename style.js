@@ -90,7 +90,7 @@ const WORKS = [
     sortOrder: 9,
     medium: "Information Design & Speculative Cartography",
     description:
-      "Speculative map of the emotional experience of being online, imagined as a separate universe filled with galaxies and planets. Each planet is also an eye, capturing the constant feeling of watching, being watched, and performing on the internet, while the entire cosmos is built out of code.",
+      "An emotional map of being on the internet, imagined as a separate universe filled with galaxies and planets. Each planet is also an eye, reflecting the constant experience of watching, being watched, surveyed, and performing online, while the entire universe is constructed out of code.",
     variants: [
       { label: "Full Map", src: "internetmap.jpg" }
     ]
@@ -160,7 +160,7 @@ const WORKS = [
     sortOrder: 4,
     medium: "Architectural & Conceptual Drawing",
     description:
-      "Large-scale architectural study examining monumental form, sacred geometry, and dramatic light across towering structural elevations.",
+      "A monolithic temple combining religious architectural styles from cultures around the world. While the surrounding facades reflect outward complexity and cultural difference, the empty circle at the center represents the simple shared ideas of community, belief, and morality at the core of all faiths.",
     variants: [
       { label: "Artwork", src: "monumentsofworship.JPG" }
     ]
