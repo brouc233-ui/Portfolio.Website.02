@@ -176,7 +176,7 @@ const WORKS = [
     description:
       "Logo and mascot design for the Straight Off the Street (SOTS) video interview project, inspired by the street journalism of Channel 5 with Andrew Callaghan. Illustrated as a wartime photojournalist character, the icon anchors the brand's gritty, honest, and unfiltered direction.",
     variants: [
-      { label: "Logo Mark", src: "sots.png" }
+      { label: "Logo Mark", src: "sots.jpeg" }
     ]
   },
   {
@@ -275,7 +275,6 @@ const TRACED_ACANTHUS_PATHS = `${PATH_MAIN_SCROLL}${PATH_ACCENT_LEAVES}`;
 function buildVerticalRailSVG(mirror = false) {
   const id = `lace-v-${++svgUid}`;
   const railHeight = Math.max(window.innerHeight - 48, 700);
-  // Natural width of the slender column in viewBox units is 210, height matches viewport ratio
   const vbWidth = 210;
   const vbHeight = Math.round((railHeight / 72) * vbWidth);
   const flipAttr = mirror ? `transform="translate(${vbWidth}, 0) scale(-1, 1)"` : "";
@@ -287,7 +286,6 @@ function buildVerticalRailSVG(mirror = false) {
   for (let i = 0; i < count; i++) {
     const y = i * stepY;
     const isEven = i % 2 === 0;
-    // Alternate mirrored orientation and vary scale slightly so tendrils weave continuously down the spine
     if (isEven) {
       nodes += `
         <g transform="translate(-52, ${y}) scale(0.76)">
@@ -337,7 +335,6 @@ function buildWideHorizontalSVG() {
 }
 
 // Thinner, unstretched & uncropped horizontal flourish divider below title
-// Surgically weaves twin horizontal tendrils in a wide, slender 1480 x 210 viewBox
 function buildThinHorizontalDividerSVG() {
   const id = `lace-dt-${++svgUid}`;
 
